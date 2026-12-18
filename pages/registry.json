@@ -1,0 +1,128 @@
+{
+  "policy": "2026 frontend (owner, 2026-11-26): every page is a live roblox.com capture (reference/captures/2026-live, tools/capture_2026.py, captured as the owner's alt and scrubbed of its identity), served whole by Site/Live2026Controller.cs with the viewer and the page subject filled from this server's data. The earlier 2025 captures and page controllers remain in the tree but are superseded (their routes are overridden).",
+  "pages": [
+    {
+      "route": "(all www.roblox.com pages)",
+      "era": "2026-11 (live)",
+      "source": "reference/captures/2026-live/<name>/page.html + manifest.json",
+      "status": "served whole; host rewrite (www = this site, APIs = /_h/{service}, CDN/static hosts = /cdn/...); Roblox's own 2026 bundles",
+      "api": "shapes recorded from roblox.com by tools/record_2026_api.js into research/2026-api (reference only)"
+    },
+    {
+      "route": "/home",
+      "file": "home/index.html",
+      "era": "2025-06",
+      "source": "reference/captures/2025-06-home/g3jmjxG9.html",
+      "sha256": "678dca9913bf4094279e3e5a63e1040f94ba4c02a38d9b76f4c0a5a0a99604ab",
+      "status": "served from the stored capture with hosts rewritten at request time (stored file unchanged; raw copy at /home/original). Capturer id/username/display name are replaced with the signed-in user's. Signed-out visitors are redirected to /login?ReturnUrl=%2Fhome.",
+      "bundles": "original Roblox JS/CSS fetched once from js/css/static/images.rbxcdn.com into pages/cache/ and served from /cdn/; only host strings are rewritten (Site/SiteRewrite.cs)",
+      "api": "every Roblox API host the page calls is routed to /_h/{service}/ on this server (Site/PlatformController.cs); unimplemented calls are logged and answered 404",
+      "identity": "capturer's id/username/display name and the user-data meta tag (created, under-13, premium, verified badge) are filled with the signed-in user's values; the navbar/sidebar verified badge is Roblox's own, driven by that tag"
+    },
+    {
+      "route": "/users/{id}/profile",
+      "era": "2025-05",
+      "source": "reference/captures/arquivo-2025/profile/page.html (Arquivo.pt raw id_ of /users/5720061387/profile, 2025-05-02; a 2025-09 capture needs newer core bundles than the 2025-06 shell)",
+      "build": "python3 -I tools/build_profile_template.py",
+      "not_reproducible": [
+        "avatar/item/group images until rendering exists"
+      ],
+      "removed_from_capture": [
+        "ad iframes point to about:blank (no ad system)"
+      ]
+    },
+    {
+      "route": "/users/friends, /users/{id}/friends (tabs #!/friends, #!/following, #!/followers, #!/friend-requests)",
+      "era": "2025-05",
+      "source": "reference/captures/arquivo-2025/friends/page.html (Arquivo.pt raw id_ of /users/5720061387/friends, 2025-05-02)",
+      "build": "python3 -I tools/build_page_template.py friends reference/captures/arquivo-2025/friends/page.html",
+      "people_you_may_know": "friends of friends, most mutual friends first; users with no friends get random site users (banned users never suggested)",
+      "heading": "'People You May Know' reads 'People You Should Add' (owner's wording, applied to the served translation file in Site/SiteRewrite.cs)"
+    },
+    {
+      "route": "/games/{placeId}/{slug} (wrong/missing slug redirects to the canonical one)",
+      "era": "2025-05",
+      "source": "reference/captures/arquivo-2025/game/page.html (Arquivo.pt raw id_ of /games/15101393044/PETAL-UPDATE-Dress-To-Impress, 2025-05-02; a 2025-09 capture needs newer core bundles)",
+      "build": "python3 -I tools/build_game_template.py",
+      "legacy_partials": {
+        "/games/votingservice/{placeId}": "markup from research/hamblo/votingservice (archived 2022 web.roblox.com partials, identical across 7 copies); vote text formatting from the same copies",
+        "/games/getgamepassesinnerpartial": "empty (no game passes yet); the page shows its own 'No passes available.'"
+      },
+      "api_shape_references": "research/hamblo/games-api (archived games/badges responses)",
+      "play": "original launch dialog ('Roblox is now loading. Get ready!'); auth ticket is random and accepted nowhere; client-status stays 'Unknown' (no game client/servers)",
+      "voting": "Roblox's rule: only players who have played can vote; without game servers the page shows its own 'Join Experience' dialog"
+    },
+    {
+      "route": "/charts (#/sortName/{sortId} for See All); /discover redirects here",
+      "era": "2025-05",
+      "source": "reference/captures/arquivo-2025/charts/page.html (Arquivo.pt raw id_ of /charts, 2025-05-02)",
+      "build": "python3 -I tools/build_page_template.py charts reference/captures/arquivo-2025/charts/page.html",
+      "sorts": "Roblox's own row catalogue: pages/charts/sorts.json, built from the archived explore-api get-sorts responses of 2025-02-24 (research/arquivo/explore-api, Arquivo.pt; 27 rows: ids, names, order, subtitles, info texts, device/location pills). Archived games are never served; each row is filled from our experiences by the closest rule our data supports (see Site/ExploreApiController.cs); rows whose data does not exist yet (play sessions, in-experience spending, paid access, subscriptions, music) stay hidden until it does. Genre rows use the new Experience.Genre.",
+      "row_order": "as archived, 6 rows per get-sorts page"
+    },
+    {
+      "route": "/groups/{id}/{slug} (#!/about, #!/store, #!/affiliates)",
+      "era": "2024-05",
+      "source": "reference/captures/arquivo-2024/group/page.html (raw id_ copy from Arquivo.pt of /groups/6734135/Parlo-Fan-Group, captured 2024-05-22)",
+      "build": "python3 -I tools/build_group_template.py -> pages/group/*.tpl.html",
+      "shell": "2025 Home capture's navbar/sidebar/chat/footer; <main>, page template block and page bundles are the capture's; the capture's legacy 'page' bundle replaces the shell's",
+      "behaviors": "group-details-ui from research/hamblo/behaviors/group-details-ui.json (archived Roblox response; shows shout, description, members, wall, rank)",
+      "ads": "right ad slot cut to pages/group/ad-right.tpl.html and hidden; content uses 970px while hidden (our rule, as on the game page)",
+      "removed": "Arkose Labs third-party captcha loader in <main>",
+      "works": "info, owner, members by role, rank, shout (post/clear by role), wall (post/delete/delete-all-by-user), join (public / manual request), leave, make primary, funds + payouts (owner), store (group items), affiliates, experiences",
+      "not_available": "Configure Group (/groups/configure): no capture or reference image found (Arquivo.pt: signed-out redirects only)"
+    },
+    {
+      "route": "/groups/create",
+      "era": "RECONSTRUCTED",
+      "source": "owner's reference screenshots (chat images 17-18): layout from the newer one (centred form, character counters, Cover Photo drop area with the dimension note, Settings, Cancel + Robux price button); heading/Name label from the older one. Emblem upload left out and cover photo required, at the owner's request. Cover/upload texts are read from the screenshot and unverified.",
+      "files": "pages/group-create/{main,head,scripts}.tpl.html (all labelled RECONSTRUCTED)",
+      "texts": "Roblox's own Feature.Groups strings where they exist",
+      "server": "POST /_h/groups/v1/groups/create (configured fee, default 100 Robux)",
+      "images": "cover photo (required; 720x228 or 1440x456): plain PNG/JPEG, type and size read from the file header, stored under Uploads:Dir/group-images as Pending, served only after approval: `--group-images-pending`, `--review-group-image <id> approve|reject`. The 2024 group page has no cover display."
+    },
+    {
+      "route": "/catalog (Marketplace)",
+      "era": "2025-02",
+      "source": "reference/captures/arquivo-2025/catalog/page.html (Arquivo.pt raw id_ of /catalog, 2025-02-24; a 2026-05 React rebuild exists, not used: 2025 site)",
+      "build": "python3 -I tools/build_page_template.py catalog reference/captures/arquivo-2025/catalog/page.html",
+      "archived_api": "pages/catalog/archived-api: Roblox's 2025 navigation menu, catalog metadata, categories/subcategories, asset-to-category/subcategory (Arquivo.pt), served unchanged",
+      "search": "category/subcategory via the archived maps, Limited (salesTypeFilter 2), creator, price range, sorts 0-5 per the archived sort menu"
+    },
+    {
+      "route": "/catalog/{id}/{slug}, /bundles/{id}/{slug}",
+      "era": "2025-02",
+      "source": "reference/captures/arquivo-2025/item/page.html (Arquivo.pt raw id_ of /catalog/90578650939367/Yes-King, 2025-02-24)",
+      "build": "python3 -I tools/build_page_template.py item reference/captures/arquivo-2025/item/page.html",
+      "works": "details (2025 fields; shape research/arquivo/catalog-api/item-details-single.json), buy (original Buy Item / Purchase Complete dialogs), favorites, recommendations, is-owned",
+      "not_available": "3D/thumbnails (rendering on hold), try-on (no avatar system), resale (no collectibles), configure/sponsor (no creator/ad tools)"
+    },
+    {
+      "route": "/login, / (landing)",
+      "era": "2025-12",
+      "source": "reference/captures/arquivo-2025/{login,landing}/page.html (Arquivo.pt raw id_, 2025-12-29), served whole with hosts rewritten"
+    },
+    {
+      "route": "/my/avatar",
+      "era": "2025 (RECONSTRUCTED menus)",
+      "source": "Roblox's own current Avatar bundle (research/avatar-2025/live-bundles), menus set to the 2025 ones by tools/build_avatar_2025.py; evidence in research/avatar-2025/SOURCE.md",
+      "status": "no 2025 capture exists; the editor's code, CSS and translations are Roblox's own, the category menu table is the 2025 one (user's 2025 screenshots + Roblox's still-shipped 2025 translation keys); Recent sub-menu reconstructed",
+      "api": "Site/AvatarEditorApiController.cs (v4/avatar GET/PATCH, avatar-inventory, avatar-rules, metadata, wear/remove, set-body-colors); thumbnails from the rendering service"
+    },
+    {
+      "route": "/trades",
+      "era": "2026-03 (RECONSTRUCTED)",
+      "source": "owner's reference screenshots; Roblox's Feature.Trades wording; research/trades-2026/SOURCE.md",
+      "status": "hand-written page (pages/trades + Site/trades.js); Roblox's current Trades bundle is a later redesign and was not used",
+      "api": "Controllers/TradesController.cs (trades.roblox.com v1/v2 shapes)"
+    }
+  ],
+  "skipped_no_reference": [
+    "messages",
+    "inventory",
+    "search",
+    "trades",
+    "settings"
+  ],
+  "captures_available_not_built": {}
+}

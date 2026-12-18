@@ -1,0 +1,9 @@
+[Unit]
+Description=Ryzon group-up (party) shim
+After=network.target
+[Service]
+ExecStart=/usr/bin/python3 /opt/ryzon/groupup.py
+Restart=always
+User=nobody
+[Install]
+WantedBy=multi-user.target

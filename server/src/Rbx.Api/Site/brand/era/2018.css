@@ -1,0 +1,273 @@
+/* Website year 2018: Roblox web, June 2018 (docs/era/2018.md). Main source LB-JUN = leanbase___964aab9c (Wayback /games 20180613);
+   screenshots SS-PROFILE 20180626; signed-in left nav/header markup checked against the April 2018 Home page save on
+   archive.miikart.co/2018 (AprHomepage.html, "Egg Hunt 2018"). Roblox had no web dark theme until 2019; the dark look here is ours (owner asked, 2026-12-17), in the 2019 greys.
+   Font: Source Sans Pro (OFL) as its successor Source Sans 3, variable latin subset (fontsource), one file for weights 300-600. */
+@font-face{font-family:Rz2018;src:url(/brand/era/2018/source-sans.woff2) format("woff2");font-weight:200 900;font-display:swap}
+
+/* Tokens. 2018 used weights 300/400/600 only: body light 300, labels 400, bold 600 (LB-JUN) */
+html[data-era="2018"],html[data-era="2018"] [class*="theme-"]{--config-theme-text-font:"Source Sans Pro",Rz2018,Arial,Helvetica,sans-serif;--config-theme-text-font-weight-400:300;--config-theme-text-font-weight-500:400;--config-theme-text-font-weight-700:600;--config-theme-text-font-weight-800:600;--radius-small:3px;--radius-medium:3px;--radius-large:5px}
+/* Every themed colour below goes through these */
+html[data-era="2018"] .light-theme{--e-page:#e3e3e3;--e-panel:#fff;--e-nav:#fff;--e-hover:#f2f2f2;--e-soft:#e3e3e3;--e-line:#b8b8b8;--e-faint:#b8b8b8;--e-text:#191919;--e-sec:#757575}
+html[data-era="2018"] .dark-theme{--e-page:#232527;--e-panel:#393b3d;--e-nav:#191b1d;--e-hover:#4b4d50;--e-soft:#4b4d50;--e-line:#656668;--e-faint:#bdbebe;--e-text:#fff;--e-sec:#bdbebe}
+html[data-era="2018"] :is(.light-theme,.dark-theme){--color-surface-0:var(--e-panel);--color-surface-100:var(--e-panel);--color-surface-200:var(--e-hover);--color-surface-300:var(--e-page);--color-content-emphasis:var(--e-text);--color-content-default:var(--e-text);--color-content-muted:var(--e-sec);--color-content-link:#00a2ff;--color-stroke-default:var(--e-line);--color-stroke-muted:var(--e-soft);--color-stroke-emphasis:#00a2ff /* approx: 2018 hover/focus borders were blue */;--color-action-emphasis-background:#02b757;--color-action-emphasis-foreground:#fff;--color-action-emphasis-border:#02b757;--color-action-standard-background:var(--e-panel);--color-action-standard-foreground:var(--e-text);--color-action-standard-border:var(--e-line);--color-system-emphasis:#00a2ff;--color-system-success:#02b757;--color-system-alert:#d86868;--color-system-warning:#f68802}
+/* Shifts use 2018's rgba(25,25,25,x) hover basis (approx: the 2026 light shifts are rgba(27,37,75,.04-.16)); dark keeps 2026's */
+html[data-era="2018"] .light-theme{--color-shift-100:rgba(25,25,25,.04);--color-shift-200:rgba(25,25,25,.08);--color-shift-300:rgba(25,25,25,.12);--color-shift-400:rgba(25,25,25,.16);--color-stroke-contrast-alpha:rgba(25,25,25,.5);--color-action-utility-foreground:#191919;--color-action-subtle-foreground:#191919;--color-action-link-foreground:#00a2ff;--color-action-alert-background:rgba(25,25,25,.12);--color-inline-challenge-content-background:#fff;--color-security-questions-placeholder-background:#fff}
+html[data-era="2018"] body{background:var(--e-page);color:var(--e-text);font-family:var(--config-theme-text-font);font-weight:300}
+html[data-era="2018"] :is(#wrap,#container-main,#content){background:transparent}
+html[data-era="2018"] #content:has(#user-account,#HomeContainer){padding-top:12px /* .content padding-top 12px; other pages keep 2026 spacing */}
+
+/* Header: 40px solid #0074BD, no border/shadow; white 16px/400 links, hover rgba(25,25,25,.1) r5 (doc sec. 3) */
+html[data-era="2018"] #header{height:40px;background:#0074bd;border:0;box-shadow:none;color:#fff}
+html[data-era="2018"] #header>*{background:transparent}
+html[data-era="2018"] #header :is(.icon-logo,.icon-logo-r){filter:brightness(0) invert(1) /* Ryzon logo kept, white on blue like 2018 */}
+html[data-era="2018"] #header .nav-menu-title{font:400 16px/1.42857 var(--config-theme-text-font);padding:6px 9px;color:#fff;background:none;border-radius:5px}
+html[data-era="2018"] #header .nav-menu-title:is(:hover,:focus){background:rgba(25,25,25,.1);color:#fff}
+html[data-era="2018"] #header .input-field{height:28px;background:var(--e-panel);border:1px solid var(--e-line);border-radius:3px;color:var(--e-text);font:300 16px/100% var(--config-theme-text-font);box-shadow:none}
+html[data-era="2018"] #header .input-field::placeholder{color:var(--e-faint)}
+html[data-era="2018"] #header .input-field:focus{border-color:#00a2ff;outline:0}
+html[data-era="2018"] #header .input-field~*{color:var(--e-text)}
+html[data-era="2018"] .rbx-navbar-right{color:#fff}
+html[data-era="2018"] #header .rbx-navbar-right :is(a,button,span):not(:is(.popover,.dropdown-menu,[role="menu"]) *){color:#fff}
+html[data-era="2018"] .notification-red{background:#e2231a;color:#fff;border-radius:12px;font-size:12px;font-weight:400}
+/* Sprite navigation_06282017.svg, 28px rows, hover = column 2 (-28px). Header rows are white: robux -28, settings -84, stream -476;
+   left-nav rows are dark with coloured hover (doc sec. 4, 11). Replaces 2026's Foundation mask icons */
+html[data-era="2018"] .rbx-navbar-right :is(.icon-regular-bell,.icon-regular-robux,.icon-regular-gear),html[data-era="2018"] .left-nav li+li .icon{-webkit-mask:none;mask:none;width:28px;height:28px;background:url(/brand/era/2018/nav.svg) 0 -140px/56px 504px no-repeat}
+html[data-era="2018"] .rbx-navbar-right .icon-regular-robux{background-position-y:-28px}
+html[data-era="2018"] .rbx-navbar-right .icon-regular-gear{background-position-y:-84px}
+html[data-era="2018"] .rbx-navbar-right .icon-regular-bell{background-position-y:-476px}
+html[data-era="2018"] :is(.rbx-navbar-right :hover>*>.icon,.left-nav a:hover .icon){background-position-x:-28px}
+
+/* Left nav: white, 175px, shadow 0 0 3px rgba(25,25,25,.3), no border; ul padding 5px 10px; li margin 5px, 16px/400 #191919, 28px sprite
+   icons + 3px gap (labels at x=41); username row 18px/400 (.text-lead) over a 1px #B8B8B8 divider; ~36px item pitch (LB-JUN; AprHomepage
+   1920px save). No active-page state and no avatar in the 2018 nav.
+   approx: 2018 pinned it only at >=1688px (hamburger overlay below); kept docked from 2026's 1141px breakpoint since the overlay needs JS */
+@media (min-width:1141px){html[data-era="2018"] :is(body,#wrap){--left-nav-reserved-width:175px}html[data-era="2018"] #content{margin-left:12px /* sit beside the nav (12px gutter), no centring strip */}}
+html[data-era="2018"] .left-nav{width:175px;background:var(--e-nav);box-shadow:0 0 3px 0 rgba(25,25,25,.3);border:0}
+html[data-era="2018"] .left-nav>div,html[data-era="2018"] .left-nav>div>div{width:175px}
+html[data-era="2018"] .left-nav>div>.stroke-default{display:none /* 2026's 289px divider line */}
+html[data-era="2018"] .left-nav>div>div>div{padding:5px 10px 0;gap:10px}
+html[data-era="2018"] .left-nav ul{gap:0;padding:0}
+html[data-era="2018"] .left-nav li{margin:0 0 5px;width:155px}
+html[data-era="2018"] .left-nav li a{height:31px;min-height:0;padding:0;gap:3px;font:400 16px/1.42857 var(--config-theme-text-font);color:var(--e-text);background:none;border-radius:0}
+html[data-era="2018"] .left-nav li a:is(:hover,:focus){color:var(--e-text)}
+html[data-era="2018"] .left-nav a>[role="presentation"],html[data-era="2018"] .left-nav li:first-child a :is(.size-1800,.icon,.text-body-medium){display:none}
+html[data-era="2018"] .left-nav .size-1000{width:28px;height:28px;background:none}
+html[data-era="2018"] .left-nav li:first-child{margin:0 0 10px;padding:4px 0 6px;border-bottom:1px solid var(--e-line)}
+html[data-era="2018"] .left-nav li:is(:first-child,:has(img)) a{height:auto /* user row; event banner (2018 "Events" banners) */}
+html[data-era="2018"] .left-nav li:first-child .text-title-medium{font:400 18px/1.42857 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2018"] .left-nav a[href*="/profile"] .icon{background-position-y:-168px}
+html[data-era="2018"] .left-nav a[href*="/plus"] .icon{background-position-y:-448px /* approx: Builders Club had no nav row; 2018 shop bag */}
+html[data-era="2018"] .left-nav a[href*="/messages"] .icon{background-position-y:-196px}
+html[data-era="2018"] .left-nav a[href*="/friends"] .icon{background-position-y:-224px}
+html[data-era="2018"] .left-nav a[href*="/avatar"] .icon{background-position-y:-252px}
+html[data-era="2018"] .left-nav a[href*="/inventory"] .icon{background-position-y:-280px}
+html[data-era="2018"] .left-nav a[href*="/trade"] .icon{background-position-y:-308px}
+html[data-era="2018"] .left-nav a:is([href*="/communities"],[href*="/groups"]) .icon{background-position-y:-336px}
+
+/* Typography: h1 36/400, h3 24/300, .text-lead 18/400, .text-secondary 12/400 #757575, links #00A2FF (LB-JUN) */
+html[data-era="2018"] :is(#user-account,#HomeContainer) h1{font:400 36px/1em var(--config-theme-text-font);padding:5px 0;margin:0 0 6px;color:var(--e-text)}
+html[data-era="2018"] #content h1{font-weight:400 /* 2018 headings were never bold */}
+html[data-era="2018"] :is(.container-header h2,.container-header h3){font-size:24px;font-weight:300}
+html[data-era="2018"] .text-lead{font-size:18px;font-weight:400}
+html[data-era="2018"] .text-secondary{font-size:12px;font-weight:400;color:var(--e-sec)}
+html[data-era="2018"] .text-link{color:#00a2ff;font-weight:400}
+html[data-era="2018"] .text-link:hover{text-decoration:underline}
+html[data-era="2018"] .text-error{color:#d86868}
+html[data-era="2018"] .rbx-divider{background:var(--e-line);height:1px}
+
+/* Buttons: 1px border, line-height 100%, r3; md 9px/18px, sm 7px/16px, xs 4px/14px; hover = lighter fill + 0 1px 3px shadow, 200ms (LB-JUN) */
+html[data-era="2018"] .rbx-body :is(.btn-primary-md,.btn-secondary-md,.btn-control-md,.btn-alert-md,.btn-cta-md,.btn-growth-md,.btn-buy-md){padding:9px;font:400 18px/100% var(--config-theme-text-font);height:auto;border:1px solid;border-radius:3px;box-shadow:none;transition:box-shadow .2s ease-in-out}
+html[data-era="2018"] .rbx-body :is(.btn-primary-sm,.btn-secondary-sm,.btn-control-sm,.btn-alert-sm,.btn-cta-sm,.btn-growth-sm){padding:7px;font:400 16px/100% var(--config-theme-text-font);height:auto;border:1px solid;border-radius:3px;box-shadow:none;transition:box-shadow .2s ease-in-out}
+html[data-era="2018"] .rbx-body :is(.btn-primary-xs,.btn-secondary-xs,.btn-control-xs,.btn-alert-xs){padding:4px;font:400 14px/100% var(--config-theme-text-font);border:1px solid;border-radius:3px}
+html[data-era="2018"] .rbx-body :is(.btn-primary-lg,.btn-secondary-lg,.btn-control-lg,.btn-growth-lg,.btn-cta-lg,.btn-buy-lg){padding:15px;font:400 21px/100% var(--config-theme-text-font);height:auto;border:1px solid;border-radius:5px;box-shadow:none;transition:box-shadow .2s ease-in-out}
+html[data-era="2018"] .rbx-body :is([class*="btn-primary-"],[class*="btn-secondary-"],[class*="btn-control-"],[class*="btn-alert-"],[class*="btn-cta-"],[class*="btn-growth-"]):hover{box-shadow:0 1px 3px rgba(150,150,150,.74)}
+html[data-era="2018"] .rbx-body :is(.btn-primary-md,.btn-primary-sm,.btn-primary-xs,.btn-cta-md,.btn-cta-sm,.btn-growth-md,.btn-growth-sm,.btn-buy-md,.btn-primary-lg,.btn-growth-lg,.btn-cta-lg,.btn-buy-lg){background:#02b757;border-color:#02b757;color:#fff}
+html[data-era="2018"] .rbx-body :is(.btn-primary-md,.btn-primary-sm,.btn-primary-xs,.btn-cta-md,.btn-cta-sm,.btn-growth-md,.btn-growth-sm,.btn-buy-md,.btn-primary-lg,.btn-growth-lg,.btn-cta-lg,.btn-buy-lg):hover{background:#3fc679;border-color:#3fc679;color:#fff}
+html[data-era="2018"] .rbx-body :is(.btn-secondary-md,.btn-secondary-sm,.btn-secondary-xs,.btn-secondary-lg){background:#00a2ff;border-color:#00a2ff;color:#fff}
+html[data-era="2018"] .rbx-body :is(.btn-secondary-md,.btn-secondary-sm,.btn-secondary-xs,.btn-secondary-lg):hover{background:#32b5ff;border-color:#32b5ff;color:#fff}
+html[data-era="2018"] .rbx-body :is(.btn-control-md,.btn-control-sm,.btn-control-xs,.btn-control-lg),html[data-era="2018"] .rbx-body :is(.btn-control-md,.btn-control-sm,.btn-control-xs,.btn-control-lg):hover{background:var(--e-panel);border-color:var(--e-line);color:var(--e-text)}
+html[data-era="2018"] .rbx-body :is(.btn-alert-md,.btn-alert-sm,.btn-alert-xs){background:#d86868;border-color:#d86868;color:#fff}
+html[data-era="2018"] .rbx-body :is(.btn-alert-md,.btn-alert-sm,.btn-alert-xs):hover{background:#e27676;border-color:#e27676;color:#fff}
+html[data-era="2018"] .rbx-body :is(.btn-primary-md,.btn-primary-sm,.btn-growth-md,.btn-cta-md,.btn-primary-lg,.btn-growth-lg):disabled{background:#a3e2bd;border-color:#a3e2bd;box-shadow:none}
+html[data-era="2018"] .rbx-body :is(.btn-secondary-md,.btn-secondary-sm):disabled{background:#99daff;border-color:#99daff;box-shadow:none}
+html[data-era="2018"] .rbx-body :is(.btn-control-md,.btn-control-sm):disabled{color:var(--e-faint);box-shadow:none}
+html[data-era="2018"] .rbx-body [class*="btn-"]:active{box-shadow:none}
+html[data-era="2018"] .rbx-body .btn-more:is(:link,:visited,:hover){color:#fff /* See All = 2018 blue btn-secondary-xs; 2026 recolours its :link */}
+html[data-era="2018"] .rbx-body :is(.info-tooltip-container,.games-info-tooltip){color:var(--e-sec)}
+/* 2026 pill chips (Trades tabs, filters): 2018 had no pills, drawn as btn-control-sm with the selected one as blue btn-secondary (approx) */
+html[data-era="2018"] button.radius-circle.height-800{border:1px solid var(--e-line);border-radius:3px;background:var(--e-panel);color:var(--e-text);font:400 16px/100% var(--config-theme-text-font);transition:box-shadow .2s ease-in-out}
+html[data-era="2018"] button.radius-circle.height-800:hover{box-shadow:0 1px 3px rgba(150,150,150,.74)}
+html[data-era="2018"] button.radius-circle.height-800:is(.bg-inverse-surface-0,[aria-pressed="true"],[aria-selected="true"]){background:#00a2ff;border-color:#00a2ff;color:#fff}
+/* Edit: Settings drew a bare 28px pencil from generic_09152017.svg (0 -84px; filled variant -28px) (PB-2016 + LB-JUN) */
+html[data-era="2018"] .btn-generic-edit-sm{margin-left:auto;width:28px;height:28px;min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+html[data-era="2018"] .btn-generic-edit-sm .icon-edit{display:inline-block;-webkit-mask:none;mask:none;width:28px;height:28px;background:url(/brand/era/2018/edit.svg) 0 0/56px 28px no-repeat}
+html[data-era="2018"] .btn-generic-edit-sm:hover .icon-edit{background-position:-28px 0}
+
+/* Inputs: 38px, 1px #B8B8B8, r3, padding 5px 12px, 16px/300; focus = blue border, no glow; disabled #F2F2F2 (doc sec. 7) */
+html[data-era="2018"] :is(.light-theme,.dark-theme) :is(.input-field,.form-control){height:38px;font:300 16px/100% var(--config-theme-text-font);background:var(--e-panel);border:1px solid var(--e-line);border-radius:3px;color:var(--e-text);box-shadow:none}
+html[data-era="2018"] textarea:is(.input-field,.form-control){height:auto;line-height:1.5}
+html[data-era="2018"] .rbx-body .friends-filter .friends-filter-searchbar-container{border-color:var(--e-line)}
+html[data-era="2018"] :is(.input-field,.form-control):focus{border-color:#00a2ff;outline:0;box-shadow:none}
+html[data-era="2018"] :is(.input-field,.form-control)::placeholder{color:var(--e-faint);font-weight:300}
+html[data-era="2018"] :is(.input-field,.form-control):is(:disabled,[readonly]){background:var(--e-hover)}
+/* Selects / comboboxes = .rbx-select: 38px, r3, white, icon_downarrow chevron; hover fills #00A2FF with white text (doc sec. 8) */
+html[data-era="2018"] :is(.rbx-select,button[role="combobox"].foundation-web-input){height:38px;padding:0 8px 0 12px;border:1px solid var(--e-line);border-radius:3px;background-color:var(--e-panel);color:var(--e-text);font:300 16px/18px var(--config-theme-text-font);box-shadow:none;outline:0}
+html[data-era="2018"] :is(.rbx-select,button[role="combobox"].foundation-web-input):is(:hover,[aria-expanded="true"]){background-color:#00a2ff;border-color:#00a2ff;color:#fff}
+html[data-era="2018"] button[role="combobox"].foundation-web-input .icon{--svg:url(/brand/era/2018/arrow.svg);width:28px;height:28px;color:inherit;transform:none}
+html[data-era="2018"] :is(.dropdown-menu,[role="listbox"],[role="menu"]){background:var(--e-panel);color:var(--e-text);border:0;border-radius:4px;box-shadow:0 -5px 20px rgba(25,25,25,.15)}
+html[data-era="2018"] :is(.dropdown-menu li a,[role="option"],[role="menuitem"]){padding:10px 6px;color:var(--e-text);font-size:16px;font-weight:400;border-radius:0}
+html[data-era="2018"] :is(.dropdown-menu li a,[role="option"],[role="menuitem"]):is(:hover,[aria-selected="true"]){background:var(--e-hover);box-shadow:inset 4px 0 0 0 #00a2ff;color:var(--e-text)}
+/* Popover r4 + 0 1px 4px shadow; tooltip #757575 square 14px; modal Bootstrap r6 (LB-JUN) */
+html[data-era="2018"] .popover{background:var(--e-panel);color:var(--e-text);border:0;border-radius:4px;box-shadow:0 1px 4px 0 rgba(25,25,25,.3)}
+html[data-era="2018"] .notification-stream-base{background:var(--e-panel);box-shadow:0 1px 4px 0 rgba(25,25,25,.3)}
+html[data-era="2018"] :is(.notification-stream-header,.notification-stream-scroll){background:var(--e-panel)}
+html[data-era="2018"] .notification-stream-header{border-bottom:1px solid var(--e-soft)}
+html[data-era="2018"] .react-chat-root>section{box-shadow:0 0 3px 0 rgba(25,25,25,.3) /* 2018 chat: white panel on a soft shadow */}
+html[data-era="2018"] :is(.tooltip-inner,[role="tooltip"]){background:#757575;color:#f2f2f2;border-radius:0;padding:6px;font:400 14px/1.3em var(--config-theme-text-font);box-shadow:none}
+html[data-era="2018"] .modal-content{background:var(--e-panel);color:var(--e-text);border:1px solid rgba(0,0,0,.2);border-radius:6px;box-shadow:0 5px 15px rgba(0,0,0,.5)}
+html[data-era="2018"] .modal-header{padding:15px;border-bottom:1px solid var(--e-soft)}
+html[data-era="2018"] .modal-body{padding:12px}
+
+/* Panels square, white, shadow-not-border; tabs with 4px blue inset bars; toggle 40x24 grey/green (doc sec. 9, 13, 14) */
+html[data-era="2018"] .section-content{background:var(--e-panel);color:var(--e-text);border:0;border-radius:0;box-shadow:0 1px 4px 0 rgba(25,25,25,.3)}
+html[data-era="2018"] .rbx-tabs-horizontal .nav-tabs{background:var(--e-panel);border:0;border-radius:0;box-shadow:0 1px 3px rgba(150,150,150,.74)}
+html[data-era="2018"] .rbx-tab-heading{color:var(--e-text);background:var(--e-panel);border:0;border-radius:0;font-weight:400 /* sizes left as 2026 so profile tabs keep their layout */}
+html[data-era="2018"] .rbx-body .rbx-tab .rbx-tab-heading:hover{background:var(--e-hover)}
+html[data-era="2018"] .rbx-body .rbx-tabs-horizontal .rbx-tab :is(.rbx-tab-heading.active,.rbx-tab-heading:hover),html[data-era="2018"] .rbx-body .rbx-tab.active .rbx-tab-heading{box-shadow:inset 0 -4px 0 0 #00a2ff}
+html[data-era="2018"] [role="tablist"][data-orientation="horizontal"]{background:var(--e-panel);box-shadow:0 1px 3px rgba(150,150,150,.74) /* Foundation (Radix) tabs drawn as .rbx-tabs-horizontal */}
+html[data-era="2018"] [role="tab"][data-orientation="horizontal"]{font:400 18px/1 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2018"] [role="tab"][data-orientation="horizontal"]:hover{background:var(--e-hover)}
+html[data-era="2018"] [role="tab"][data-orientation="horizontal"]:is([data-state="active"],:hover){box-shadow:inset 0 -4px 0 0 #00a2ff}
+html[data-era="2018"] .private-message-row{background:var(--e-panel)}
+html[data-era="2018"] .btn-toggle{width:40px;height:24px;border-radius:12px;padding:2px;background:var(--e-line);border:0}
+html[data-era="2018"] .btn-toggle.on{background:#02b757}
+html[data-era="2018"] .btn-toggle .toggle-flip{width:20px;height:20px;border-radius:10px;background:#fff}
+
+/* Settings (/my/account). Vertical tabs in the 2018 .menu-vertical idiom: 160px white, 0 1px 3px shadow, 10px 12px options, 4px blue inset
+   bar on hover/active (LB-JUN; doc sec. 14 option 1). Sections = h3 24/300 over white square shadow panels; labels #B8B8B8 400 */
+html[data-era="2018"] .rbx-body .menu-vertical{background:var(--e-panel);border:0;border-radius:0;padding:0;margin:0;box-shadow:0 1px 3px rgba(150,150,150,.74)}
+html[data-era="2018"] .settings-left-navigation .menu-vertical{width:160px}
+html[data-era="2018"] .rbx-body .menu-vertical li{margin:0;padding:0;background:none;box-shadow:none}
+html[data-era="2018"] .menu-vertical .menu-option .menu-option-content{height:auto;padding:10px 12px;color:var(--e-text);background:transparent;border-radius:0;box-shadow:none}
+html[data-era="2018"] .menu-vertical .menu-option .menu-option-content:is(:hover,:focus,.active),html[data-era="2018"] .menu-vertical .menu-option.active>.menu-option-content{background:var(--e-hover);color:var(--e-text);box-shadow:inset 4px 0 0 0 #00a2ff}
+html[data-era="2018"] .menu-vertical .font-caption-header{font:400 16px/1.42857 var(--config-theme-text-font) /* approx: menu-vertical labels inherit 16px */;color:inherit}
+html[data-era="2018"] #settings-container .rbx-tab-content{margin:0 0 0 12px}
+html[data-era="2018"] :is(.settings-v2-header h2,.setting-section-header,.settings-container-v2 section h3){font:300 24px/1em var(--config-theme-text-font);padding:5px 0;color:var(--e-text)}
+html[data-era="2018"] .settings-container-v2 .container-header{margin:3px 0 6px}
+html[data-era="2018"] :is(.setting-section,.passkey-upsell-banner){background:var(--e-panel);border:0;border-radius:0;box-shadow:0 1px 4px 0 rgba(25,25,25,.3);padding:15px;margin-bottom:18px}
+html[data-era="2018"] .settings-text-field-container{margin:0 0 10px}
+html[data-era="2018"] .settings-text-field-container:last-child{margin-bottom:0}
+html[data-era="2018"] .account-settings-text-field{align-items:center}
+html[data-era="2018"] .account-info-inline-label{font:400 16px/1.5 var(--config-theme-text-font);color:var(--e-faint)}
+html[data-era="2018"] .collapsible-user-input .account-info-inline-label{color:var(--e-sec) /* approx: these rows sit on the page grey, where #B8B8B8 is unreadable */}
+html[data-era="2018"] .settings-text-span-visible{font:300 16px/1.5 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2018"] #gender-selector{gap:0}
+html[data-era="2018"] .gender-button{height:38px;border:1px solid var(--e-line);border-radius:0;background:var(--e-panel);color:var(--e-text)}
+html[data-era="2018"] .gender-button:first-child{border-radius:3px 0 0 3px}
+html[data-era="2018"] .gender-button:last-child{border-radius:0 3px 3px 0;border-left-width:0}
+html[data-era="2018"] .gender-button:is(:hover,[aria-pressed="true"],.selected){background:var(--e-hover)}
+html[data-era="2018"] .settings-list-item-container{background:var(--e-panel);border:0;border-bottom:1px solid var(--e-soft);border-radius:0;padding:0 15px /* approx: 2018 Privacy used selects; rows drawn as panel rows */}
+html[data-era="2018"] .settings-list-item-container:hover{background:var(--e-hover)}
+html[data-era="2018"] .setting-name{font:400 16px/1.5 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2018"] .settings-container-v2 .content-muted{color:var(--e-sec)}
+html[data-era="2018"] [data-testid="app-theme-card"]{background:var(--e-panel);border:1px solid var(--e-line);border-radius:3px /* approx: no 2018 equivalent */}
+html[data-era="2018"] .settings-container-v2 button.radius-circle{border-radius:3px /* 2018 had no pill buttons */}
+html[data-era="2018"] .settings-container-v2 button.radius-circle[aria-pressed="false"]{background:var(--e-panel);color:var(--e-text);border:1px solid var(--e-line) /* white btn-control look; under .dark-theme the 2026 pill kept white text on the light fill */}
+html[data-era="2018"] .rz-era-card{background:var(--e-panel);border:0;border-radius:3px;box-shadow:0 1px 4px 0 rgba(25,25,25,.3);transition:box-shadow .2s ease-in-out /* game-card look */}
+html[data-era="2018"] .rz-era-card:hover{box-shadow:0 1px 6px 0 rgba(25,25,25,.75)}
+html[data-era="2018"] .rz-era-card[aria-checked="true"]{box-shadow:0 1px 4px 0 rgba(25,25,25,.3),inset 0 -4px 0 0 #00a2ff /* approx: 2018 selection bar */}
+html[data-era="2018"] .rz-era-label{font-weight:400}
+
+/* Home tiles = 2018 game card: white, r3, 0 1px 4px shadow deepening to .75 on hover; name 16px/400 padded 6px (PG-JUN).
+   approx: thumbnails keep 2026's 16:9 size (2018: square 150px) so the SDUI rows don't reflow */
+html[data-era="2018"] .sdui-game-tile{background:var(--e-panel);color:var(--e-text);border-radius:3px;box-shadow:0 1px 4px 0 rgba(25,25,25,.3);gap:4px;padding-bottom:6px;transition:box-shadow .2s ease-in-out}
+html[data-era="2018"] .sdui-game-tile:hover{box-shadow:0 1px 6px 0 rgba(25,25,25,.75)}
+html[data-era="2018"] .sdui-tile-image-container{border-radius:3px 3px 0 0}
+html[data-era="2018"] .sdui-game-tile-primary>div:not(.sdui-tile-image-container){margin-top:2px;padding:0 6px;font-size:16px;font-weight:400}
+html[data-era="2018"] .sdui-game-tile-footer-row{padding:0 6px;color:var(--e-sec)}
+/* Charts/Games legacy cards keep their 2018 class names: .game-card-container white r3 shadow, 150px thumb, name margin-top 6px (PG-JUN) */
+html[data-era="2018"] .game-card-container{background:var(--e-panel);border-radius:3px;box-shadow:0 1px 4px 0 rgba(25,25,25,.3);padding-bottom:4px;transition:box-shadow .2s ease}
+html[data-era="2018"] .game-card-container:hover{box-shadow:0 1px 6px 0 rgba(25,25,25,.75)}
+html[data-era="2018"] :is(.game-card-thumb-container,.game-card-thumb){border-radius:3px 3px 0 0}
+html[data-era="2018"] :is(.game-card-name,.game-card-info){margin-top:6px;padding:0 6px;color:var(--e-text)}
+html[data-era="2018"] .game-card-name{font-weight:400}
+html[data-era="2018"] .game-card-info{font-size:12px;font-weight:400;color:var(--e-sec)}
+/* Robux icons: green / grey R$ from branded_06282017.svg (rows 112, 168) cut into robux.svg; white = nav sprite row 28 at 16px (LB-JUN
+   .icon-robux-16x16 0 -64px @32px). !important only because brand.css forces its 2026 Robux icon with !important */
+html[data-era="2018"] .rbx-body :is(.icon-robux-16x16,.icon-robux-gray-16x16,.icon-robux-gold-16x16,.icon-robux-white-16x16,.icon-robux-28x28){background:url(/brand/era/2018/robux.svg) 0 0/16px 32px no-repeat!important;width:16px!important;height:16px!important}
+html[data-era="2018"] .rbx-body .icon-robux-gray-16x16{background-position:0 -16px!important}
+html[data-era="2018"] .rbx-body .icon-robux-white-16x16{background:url(/brand/era/2018/nav.svg) 0 -16px/32px 288px no-repeat!important}
+html[data-era="2018"] .rbx-body .icon-robux-28x28{background-size:28px 56px!important;width:28px!important;height:28px!important}
+html[data-era="2018"] :is(.text-robux,.text-robux-tile,.text-robux-lg):not(.text-label){color:#02b757;font-weight:400}
+
+/* Catalog (2018 Catalog.css page bundle 063450a6): grey page, white r3 item cards, 1px #E3E3E3 under the thumb, caption padding 6px.
+   Search = .input-field + .input-dropdown-btn + .input-addon-btn joined (LB-JUN input-group). Filter pills -> 2018 dropdown buttons */
+html[data-era="2018"] #catalog-react-container .catalog-revamp :is(.catalog-header,.search-bars,.topic-container){background:var(--e-page)}
+html[data-era="2018"] #catalog-react-container .catalog-revamp .catalog-item-container .item-card-thumb-container{background:var(--e-panel)}
+html[data-era="2018"] #catalog-react-container .catalog-revamp .item-card-thumb-container::before{background:none}
+html[data-era="2018"] #catalog-react-container .search-container .input-group .input-rounded{border-radius:3px 0 0 3px}
+html[data-era="2018"] .item-card-container{background:var(--e-panel);color:var(--e-text);border-radius:3px;padding:0 0 5px;box-shadow:none}
+html[data-era="2018"] .rbx-body .item-card-thumb-container{border-radius:3px 3px 0 0;border-bottom:1px solid var(--e-soft);background:var(--e-panel)}
+html[data-era="2018"] .item-card-caption{padding:6px 6px 0}
+html[data-era="2018"] .item-card-name{font-weight:400;color:var(--e-text)}
+html[data-era="2018"] .rbx-body .input-dropdown-btn,html[data-era="2018"] #catalog-react-container .filter-select.btn-secondary-md{height:38px;padding:5px 12px;background:var(--e-panel);border:1px solid var(--e-line);border-radius:3px;color:var(--e-text);font:400 16px/18px var(--config-theme-text-font);box-shadow:none}
+html[data-era="2018"] .rbx-body .input-dropdown-btn:is(:hover,:focus,[aria-expanded="true"]),html[data-era="2018"] #catalog-react-container .catalog-revamp .filter-select.btn-secondary-md:is(:hover,:focus){background:#00a2ff;border-color:#00a2ff;color:#fff;box-shadow:0 1px 3px rgba(150,150,150,.74)}
+html[data-era="2018"] .input-group :is(.input-field,.form-control){border-radius:3px 0 0 3px}
+html[data-era="2018"] .rbx-body .input-group .input-dropdown-btn{border-radius:0;border-left:0}
+/* Item page (2018 ItemPage.css 01b92f80): 420px thumb with 1px #ddd border, name 30/400 over a 1px #E3E3E3 rule, field labels .text-label
+   #B8B8B8 16/400, values 400, joined resellers list. approx: top block drawn as a white .section-content panel so labels stay readable */
+html[data-era="2018"] #item-details-container .clearfix:has(>#item-info-container-frontend){background:var(--e-panel);box-shadow:0 1px 4px 0 rgba(25,25,25,.3);padding:15px;margin-bottom:18px}
+html[data-era="2018"] .thumbnail-holder{background:var(--e-panel);border:1px solid var(--e-soft)}
+html[data-era="2018"] .item-name-container{border-color:var(--e-soft)}
+html[data-era="2018"] .item-details-name-row h1{font:400 30px/1.2 var(--config-theme-text-font)}
+html[data-era="2018"] #item-details .text-label{font:400 16px/1.5 var(--config-theme-text-font);color:var(--e-faint)}
+html[data-era="2018"] #item-details :is(.row-content,.font-body){font-weight:400;color:var(--e-text)}
+html[data-era="2018"] .rbx-body .shopping-cart-add-remove-btn-container :is(.btn-primary-lg,.btn-primary-lg:hover){background:var(--e-panel);border-color:var(--e-line);color:var(--e-text) /* 2018 had no cart: drawn as btn-control */}
+html[data-era="2018"] .rbx-body .text-favorite{color:var(--e-sec)}
+html[data-era="2018"] .rbx-body .reseller-item{background:var(--e-panel);border:0;border-bottom:1px solid var(--e-soft);padding:12px 15px}
+html[data-era="2018"] .rbx-body .legend-text{color:var(--e-sec)}
+/* Game page: description + stats in one white panel with #E3E3E3 rules (miikart 2018 game page capture); browser-play = blue btn-secondary */
+html[data-era="2018"] .game-description-container{background:var(--e-panel);box-shadow:0 1px 4px 0 rgba(25,25,25,.3);padding:15px}
+html[data-era="2018"] .rbx-body :is(.border-top,.border-bottom,.border-left,.border-right){border-color:var(--e-soft)}
+/* web-blox (MUI) buttons ignore the CSS tokens and follow their own dark palette: 2018 green primary / white control secondary */
+html[data-era="2018"] .MuiButton-root{border-radius:3px;font-family:var(--config-theme-text-font);font-weight:400;text-transform:none;box-shadow:none}
+html[data-era="2018"] .MuiButton-containedPrimary{background:#02b757;color:#fff}
+html[data-era="2018"] .MuiButton-containedPrimary:hover{background:#3fc679;box-shadow:0 1px 3px rgba(150,150,150,.74)}
+html[data-era="2018"] :is(.MuiButton-containedSecondary,.MuiButton-outlined){background:var(--e-panel);color:var(--e-text);border:1px solid var(--e-line)}
+html[data-era="2018"] :is(.MuiButton-containedSecondary,.MuiButton-outlined):hover{background:var(--e-panel);box-shadow:0 1px 3px rgba(150,150,150,.74)}
+html[data-era="2018"] #ryzon-play-web{background:#00a2ff;border-radius:3px;font-weight:400;font-size:18px}
+html[data-era="2018"] #ryzon-play-web:hover{background:#32b5ff}
+/* Buy Robux page (Ryzon daily reward): its .dark-theme rules use fixed white text/fills; 2018 renders them light, claim = green */
+html[data-era="2018"] .rbx-body .buy-robux-section-header{color:var(--e-text);font-weight:400}
+html[data-era="2018"] .rbx-body .ryzon-daily-state{background:var(--e-hover);border-radius:3px;font-weight:400}
+html[data-era="2018"] .rbx-body .ryzon-daily-state.go{background:#02b757;color:#fff}
+html[data-era="2018"] .rbx-body .ryzon-daily-chip{background:rgba(0,0,0,.05)}
+html[data-era="2018"] .rbx-body [data-testid^="subscription-tile-"]{border-color:var(--e-soft)}
+html[data-era="2018"] #catalog-react-container .input-addon-btn{height:38px;background:var(--e-panel);border:1px solid var(--e-line);border-left:0;border-radius:0 3px 3px 0;color:var(--e-text);box-shadow:none}
+
+/* Footer: white, links #B8B8B8 21px/300, hover #191919 (LB-JUN .container-footer/.text-footer-nav) */
+html[data-era="2018"] .container-footer{background:var(--e-nav);color:var(--e-text);border:0}
+html[data-era="2018"] .rbx-body .copyright-container{border-color:var(--e-soft)}
+html[data-era="2018"] .container-footer a{color:var(--e-faint);font-weight:300}
+html[data-era="2018"] .container-footer a:hover{color:var(--e-text)}
+html[data-era="2018"] .text-footer-nav{font-size:21px}
+html[data-era="2018"] .text-footer{font-size:12px;font-weight:400;color:var(--e-faint)}
+
+/* Center the page column in the space beside the nav, as roblox.com did (owner: pages sat to the left) */
+html[data-era="2018"] #content{margin-left:auto!important;margin-right:auto!important}
+/* Live fix: Roblox's "Check out Plus Days" event banner (Navigation bundle: li>a>img built from <meta name="event-data" data-purple>) never shows */
+html[data-era="2018"] .left-nav li:has(>a>img){display:none}
+/* Trades filter chips: wrap instead of scrolling under a white fade (the 2026 pills overflowed the 970px column) */
+html[data-era="2018"] .trade-filter-chips-scroll{flex-wrap:wrap;gap:5px;overflow:visible}
+html[data-era="2018"] .trade-filter-chips-fade-end{display:none}
+html[data-era="2018"] .trade-filter-chips-scroll>button.radius-circle.height-800{padding:0 8px;font-size:14px}
+/* .content steps 1338/1154/970px (doc: .content max-width), keyed to the width left beside the 175px nav */
+@media (max-width:1527px){html[data-era="2018"] #content{max-width:1154px}}
+@media (max-width:1343px){html[data-era="2018"] #content{max-width:970px}}
+html[data-era="2018"] #left-navigation-container .left-nav{transition:none /* no nav colour animation in 2018 */}
+html[data-era="2018"] #item-details .text-label .font-body{color:inherit /* Holding Period label took the value colour */}
+
+/* Dark: the sprite rows drawn for a white page are flipped; their coloured hover column stays */
+html[data-era="2018"] .dark-theme :is(.left-nav li+li a:not(:hover) .icon,.btn-generic-edit-sm:not(:hover) .icon-edit){filter:invert(1)}
+/* The header paints every span white, the verified plate included: keep it 2018 blue */
+html[data-era="2018"] .icon-filled-verified-backplate{color:#00a2ff!important}

@@ -1,0 +1,2 @@
+tools/launcher/releases/**/*.zip filter=lfs diff=lfs merge=lfs -text
+tools/launcher/releases/**/*.exe filter=lfs diff=lfs merge=lfs -text

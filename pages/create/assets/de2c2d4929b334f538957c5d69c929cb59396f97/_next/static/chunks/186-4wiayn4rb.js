@@ -1,0 +1,19 @@
+__turbopack_load_page_chunks__("/dashboard/group/revenue-share-agreements", [
+  "static/chunks/3aoca-_eog-r1.js",
+  "static/chunks/2o58v2sla7lb2.js",
+  "static/chunks/2xezjitmhsi-q.js",
+  "static/chunks/2tbpe4i0piwij.js",
+  "static/chunks/38_x0sgujeib9.js",
+  "static/chunks/2l0wrwoj0ygri.js",
+  "static/chunks/3v59_826-elx-.js",
+  "static/chunks/0plmfll-v839z.js",
+  "static/chunks/3i66g1eakbx88.js",
+  "static/chunks/3x355821yg2y5.js",
+  "static/chunks/2443bfzhxligp.js",
+  "static/chunks/2nv85wi_9b46t.js",
+  "static/chunks/0_u1kkuzpi0q2.js",
+  "static/chunks/2t8pcr14yyi8z.js",
+  "static/chunks/3o5ogbt-atsg0.js",
+  "static/chunks/0pxp-n64v281-.css",
+  "static/chunks/turbopack-3cct4_tbr79pb.js"
+])

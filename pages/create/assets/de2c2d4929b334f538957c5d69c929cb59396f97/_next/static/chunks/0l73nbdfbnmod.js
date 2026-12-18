@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="a945bdac-407e-bed9-59c9-d2e48df2f6dd")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,623020,(e,s,i)=>{let a="/dashboard/creations/experiences/[id]/passes/[passId]/sales";(window.__NEXT_P=window.__NEXT_P||[]).push([a,()=>e.r(119302)]),s.hot&&s.hot.dispose(function(){window.__NEXT_P.push([a])})},119302,e=>{"use strict";var s=e.i(785517),i=e.i(79187),a=e.i(568894),t=e.i(97795),o=e.i(477749),r=e.i(92653);let n=()=>{let{universeId:e}=(0,r.f)(),{passId:i}=(0,o.f)();return e&&i?(0,s.jsx)(t.U,{universeId:e,passId:i,pageType:t.a.Sales}):null};n.getPageLayout=e=>(0,a.f)(e,{title:(0,s.jsx)(i.c,{namespace:"CreatorDashboard.Navigation",translationKey:"Heading.Sales"})}),n.loggerConfig={rosId:"3598",priority:"P0"},e.s(["default",0,n])}]);
+
+//# debugId=a945bdac-407e-bed9-59c9-d2e48df2f6dd
+//# sourceMappingURL=2eohdaizy3pc8.js.map

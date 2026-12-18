@@ -1,0 +1,6 @@
+/* 2018: #e3e3e3 page, solid #0074bd 40px header, white 175px left nav with a soft shadow, white r3 shadowed game cards (docs/era/2018.md) */
+.rz-era-card[data-year="2018"] .rz-era-prev { background: #e3e3e3; }
+.rz-era-card[data-year="2018"] .rz-era-prev .h { height: 7px; background: #0074bd; }
+.rz-era-card[data-year="2018"] .rz-era-prev .n { top: 7px; width: 13px; background: #fff; box-shadow: 0 0 2px rgba(25,25,25,.3); }
+.rz-era-card[data-year="2018"] .rz-era-prev .c { left: 19px; top: 12px; }
+.rz-era-card[data-year="2018"] .rz-era-prev .c b { height: 28px; background: #fff; border-radius: 1px; box-shadow: 0 1px 2px rgba(25,25,25,.3); }

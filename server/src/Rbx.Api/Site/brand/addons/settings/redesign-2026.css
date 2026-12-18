@@ -1,0 +1,48 @@
+/* Settings redesign, 2026 look: every group becomes a card with a heading, consistent spacing and dividers.
+   Only Foundation tokens, so Light/Dark and the app themes keep working. Older years keep their own era CSS. */
+html[data-era="2026"] #settings-container {
+  --rz-card-bg: var(--color-surface-100);
+  --rz-card-line: var(--color-stroke-muted, var(--color-stroke-default));
+}
+html[data-era="2026"] #settings-container :is(
+  .settings-container-v2 > .setting-section,
+  .settings-container-v2 > nav,
+  .rz-set-card,
+  #notifications-settings-tab .group-wrapper,
+  .payment-methods-settings-container,
+  section.settings-container-v2 > section) {
+  background: var(--rz-card-bg);
+  border: 1px solid var(--rz-card-line);
+  border-radius: var(--radius-large, 12px);
+  padding: 16px 20px;
+  margin: 0 0 16px;
+}
+html[data-era="2026"] #settings-container .settings-v2-header { margin-bottom: 20px; }
+html[data-era="2026"] #settings-container .setting-section .container-header { margin: 0 0 8px; padding: 0; }
+html[data-era="2026"] #settings-container .setting-section-header { font-size: 18px; font-weight: 700; margin: 0; }
+html[data-era="2026"] #settings-container .rz-set-card-desc { margin: -2px 0 12px; }
+
+/* Account info: the first, untitled block gets a heading; its rows get dividers. */
+html[data-era="2026"] #rbx-account-info-header::before {
+  content: "Account"; display: block; margin: 0 0 4px; font-size: 18px; font-weight: 700; color: var(--color-content-emphasis);
+}
+html[data-era="2026"] #settings-container .setting-section .settings-text-field-container { padding: 10px 0; margin: 0; border-bottom: 1px solid var(--rz-card-line); }
+html[data-era="2026"] #settings-container .setting-section .settings-text-field-container:last-child { border-bottom: 0; }
+html[data-era="2026"] #settings-container .passkey-upsell-banner { margin: 8px 0; }
+
+/* Privacy list and notification groups: rows inside one card, no loose dividers. */
+html[data-era="2026"] #settings-container .settings-container-v2 > nav { padding: 4px 8px; }
+html[data-era="2026"] #settings-container .settings-container-v2 > nav .settings-list-item-container { border-radius: var(--radius-medium, 8px); }
+html[data-era="2026"] #notifications-settings-tab .group-divider { display: none; }
+html[data-era="2026"] #notifications-settings-tab .group-wrapper { padding: 4px 16px; margin-bottom: 12px; }
+html[data-era="2026"] #notifications-settings-tab .title-wrapper { margin-bottom: 16px; }
+
+/* Browser preferences: the tab is already a flex column with gaps; cards replace them. */
+html[data-era="2026"] #settings-container section.settings-container-v2 { gap: 0; }
+html[data-era="2026"] #settings-container section.settings-container-v2 > section { margin: 0 0 16px; }
+
+@media (max-width: 767px) {
+  html[data-era="2026"] #settings-container :is(.settings-container-v2 > .setting-section, .settings-container-v2 > nav, .rz-set-card,
+    #notifications-settings-tab .group-wrapper, .payment-methods-settings-container, section.settings-container-v2 > section) { padding: 12px 14px; }
+  html[data-era="2026"] #settings-container section.settings-container-v2 > section { flex-direction: column; align-items: stretch; }
+}

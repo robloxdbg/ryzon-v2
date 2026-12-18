@@ -1,0 +1,10 @@
+/* Roblox website, 2026 (reference: December 2026, docs/era/2026.md).
+   Intentionally empty. Ryzon's base bundles are roblox.com's own 2026-12-02 bundles: FoundationCss e1fd6307
+   and Navigation 05493ea6 match byte for byte, StyleGuide 221ade87 differs only in a line ending. So the base
+   already shows the 2026 look: 40px #f7f7f8 header, 289px white left nav, Builder Sans, #272930 primary buttons,
+   8px radii, 4px inset tab bars, and both light and dark themes. The Navigation bundle that Ryzon's shell loads
+   (867646fb) differs from 05493ea6 only by a few extra icon/utility rules, a missing nav-setting-highlight rule and
+   five unused `large:` utilities, so there is no visible difference to correct. */
+
+/* Roblox event promo (Plus Days banner) that the 2026 Navigation bundle draws under Communities from <meta name="event-data">: Ryzon runs no such events. */
+html[data-era="2026"] #left-navigation-container li:has(>a>img){display:none}

@@ -1,0 +1,356 @@
+{
+  "home": {
+    "url": "https://www.roblox.com/home",
+    "final": "https://www.roblox.com/home",
+    "anon": false,
+    "title": "Home - Ryzon",
+    "captured": "2026-11-26T18:18:28.811093+00:00",
+    "sha256": "6b2d4c4362ab2d3f26e7e497ac12557a8972a9266a00649877fafad35104237a",
+    "bytes": 241847
+  },
+  "charts": {
+    "url": "https://www.roblox.com/charts",
+    "final": "https://www.roblox.com/charts",
+    "anon": false,
+    "title": "Top Ryzon Games",
+    "captured": "2026-11-26T18:18:29.390342+00:00",
+    "sha256": "4a7095b8850f228e4319d7b55df474a798bbf3c857f43b666a57414c69bbe9f3",
+    "bytes": 236463
+  },
+  "catalog": {
+    "url": "https://www.roblox.com/catalog",
+    "final": "https://www.roblox.com/catalog",
+    "anon": false,
+    "title": "Shop Ryzon Catalog, Marketplace &amp; Avatar Store | Ryzon",
+    "captured": "2026-11-26T18:18:30.287861+00:00",
+    "sha256": "3a4ef9a06198353e204e5f444e44c3ae91c798241d0b5184ff11c036cde57995",
+    "bytes": 237482
+  },
+  "item": {
+    "url": "https://www.roblox.com/catalog/1365767/Valkyrie-Helm",
+    "final": "https://www.roblox.com/catalog/1365767/Valkyrie-Helm",
+    "anon": false,
+    "title": "[[RBX:PAGENAME]] - Ryzon",
+    "captured": "2026-11-26T18:18:30.743833+00:00",
+    "sha256": "35c1b23f44bb73314a1bffcd1de5f22661f4bd79a94a4fcacd09a63b238b21ad",
+    "bytes": 244152
+  },
+  "profile": {
+    "url": "https://www.roblox.com/users/{me}/profile",
+    "final": "https://www.roblox.com/users/{me}/profile",
+    "anon": false,
+    "title": "[[RBX:USERNAME]] - Ryzon",
+    "captured": "2026-11-26T18:18:31.129422+00:00",
+    "sha256": "0c2c7cb84791270d526baca7accd6e031c2ec4f466a12a6c260dfbf8c737bb4d",
+    "bytes": 81201
+  },
+  "friends": {
+    "url": "https://www.roblox.com/users/friends",
+    "final": "https://www.roblox.com/users/friends",
+    "anon": false,
+    "title": "Friends - Ryzon",
+    "captured": "2026-11-26T18:18:31.491470+00:00",
+    "sha256": "81ecf64e82f898e6df934bec553308676fdc78b3660a0eab21eac625145c2200",
+    "bytes": 74327
+  },
+  "avatar": {
+    "url": "https://www.roblox.com/my/avatar",
+    "final": "https://www.roblox.com/my/avatar",
+    "anon": false,
+    "title": "Avatar - Ryzon",
+    "captured": "2026-11-26T18:18:31.858442+00:00",
+    "sha256": "cdd253f77c3d965107dd97da60b0ac7cea108e4711d2c1b74e00fe6b3d5f0232",
+    "bytes": 77060
+  },
+  "trades": {
+    "url": "https://www.roblox.com/trades",
+    "final": "https://www.roblox.com/trades",
+    "anon": false,
+    "title": "Trade - Ryzon",
+    "captured": "2026-11-26T18:18:32.215497+00:00",
+    "sha256": "59d46059d8e4d36141adb0c34f094de96b7f446421c736d569892715a84ee359",
+    "bytes": 73947
+  },
+  "inventory": {
+    "url": "https://www.roblox.com/users/{me}/inventory",
+    "final": "https://www.roblox.com/users/{me}/inventory",
+    "anon": false,
+    "title": "Inventory - Ryzon",
+    "captured": "2026-11-26T18:18:32.607942+00:00",
+    "sha256": "1c0436f7cee45c4ec8dc598df9428b57f5f2337ec63b3ae0d6bda86be673d883",
+    "bytes": 78314
+  },
+  "game": {
+    "url": "https://www.roblox.com/games/1818/Crossroads",
+    "final": "https://www.roblox.com/games/1818/Crossroads",
+    "anon": false,
+    "title": "[[RBX:PAGENAME]] | Play on Ryzon",
+    "captured": "2026-11-26T19:01:03.756915+00:00",
+    "sha256": "25eb12a191b67277f9c6e58cfc6de94a75d3925342375841c108b9c69df123ff",
+    "bytes": 94775
+  },
+  "communities": {
+    "url": "https://www.roblox.com/search/communities",
+    "final": "https://www.roblox.com/search/communities",
+    "anon": false,
+    "title": "Communities - Ryzon",
+    "captured": "2026-11-26T18:18:33.476789+00:00",
+    "sha256": "1c495f05080418a51c99f0ebb64bf60ddbacfae281c1659f9df825caac955ae3",
+    "bytes": 74187
+  },
+  "transactions": {
+    "url": "https://www.roblox.com/transactions",
+    "final": "https://www.roblox.com/transactions",
+    "anon": false,
+    "title": "My Transactions - Ryzon",
+    "captured": "2026-11-26T18:18:33.726076+00:00",
+    "sha256": "fa75cfbe6edcc7cf667c2d7e60a1b19c1b3c4e41887aa1b5a67c189192eb3f8e",
+    "bytes": 73037
+  },
+  "settings": {
+    "url": "https://www.roblox.com/my/account",
+    "final": "https://www.roblox.com/my/account",
+    "anon": false,
+    "title": "Settings - Ryzon",
+    "captured": "2026-12-02T13:09:28.345039+00:00",
+    "sha256": "68244a53adeb52224a27c33de77e66bf7193263e001669c81e31eeab40ef32d3",
+    "bytes": 84415
+  },
+  "messages": {
+    "url": "https://www.roblox.com/my/messages",
+    "final": "https://www.roblox.com/my/messages",
+    "anon": false,
+    "title": "Ryzon",
+    "captured": "2026-11-26T18:18:34.347489+00:00",
+    "sha256": "2d69e95eca75d5126712789c61f95382aa4464c291daef0bf40cef10e72a7755",
+    "bytes": 72447
+  },
+  "robux": {
+    "url": "https://www.roblox.com/upgrades/robux",
+    "final": "https://www.roblox.com/upgrades/robux",
+    "anon": false,
+    "title": "Buy Robux",
+    "captured": "2026-11-26T18:18:34.820157+00:00",
+    "sha256": "19a451c9dc546c9ce5ca32656a903f0631ec12c2564e80fac3479d080cf111a8",
+    "bytes": 78678
+  },
+  "landing": {
+    "url": "https://www.roblox.com/",
+    "final": "https://www.roblox.com/",
+    "anon": true,
+    "title": "Ryzon: Play Free Online Games - Sign Up to Play!",
+    "captured": "2026-11-26T18:19:05.459904+00:00",
+    "sha256": "b15c16e347e6f2249c6431251755b390b46d5aeb33f9735d75b37814b5988fbd",
+    "bytes": 103355
+  },
+  "login": {
+    "url": "https://www.roblox.com/login",
+    "final": "https://www.roblox.com/login",
+    "anon": true,
+    "title": "Log in to Ryzon",
+    "captured": "2026-11-26T18:19:06.144081+00:00",
+    "sha256": "118f6ea283299dd15d1d9c7adc42e7a2e82b404cf844fd73f2041f208160c913",
+    "bytes": 69760
+  },
+  "forgot": {
+    "url": "https://www.roblox.com/login/forgot-password-or-username",
+    "final": "https://www.roblox.com/login/forgot-password-or-username",
+    "anon": true,
+    "title": "Ryzon",
+    "captured": "2026-11-26T18:19:07.545858+00:00",
+    "sha256": "808944ee02a41cd8a8ffa8d71b79f86a266abcfc9518da749fbc1efe9f3a26e9",
+    "bytes": 68212
+  },
+  "community": {
+    "url": "https://www.roblox.com/communities/{groupId}/{slug}",
+    "final": "https://www.roblox.com/communities/{groupId}/{slug}",
+    "anon": false,
+    "title": "[[RBX:PAGENAME]] - Ryzon",
+    "captured": "2026-11-26T18:19:17.579753+00:00",
+    "sha256": "42591af19a607c446dc6d4a3ac38582e0b22314c3964ed3c773d8aa19ae2863c",
+    "bytes": 244257,
+    "source": "Authenticated owned and non-owned community captures with current site shell; page bundles and markup retained"
+  },
+  "bundle": {
+    "url": "https://www.roblox.com/bundles/192/Korblox-Deathspeaker",
+    "final": "https://www.roblox.com/bundles/192/Korblox-Deathspeaker",
+    "anon": false,
+    "title": "[[RBX:PAGENAME]]",
+    "captured": "2026-11-26T18:19:18.757588+00:00",
+    "sha256": "c4ce05029f15102241b2ec10d9bc1b01cbc5aad4fa116002f6b21555d6a55754",
+    "bytes": 243868
+  },
+  "badge": {
+    "url": "https://www.roblox.com/badges/4036544995812202/",
+    "final": "https://www.roblox.com/badges/4036544995812202/Combat-Initiation-The-Hunt-Roblox-20-Main-Quest",
+    "anon": false,
+    "title": "[[RBX:PAGENAME]] - Ryzon",
+    "captured": "2026-11-26T18:19:19.760119+00:00",
+    "sha256": "61dc77632b4aabc1bc6b7bdb4765b828639c540a373044a54096425d12b8d623",
+    "bytes": 81235
+  },
+  "users-search": {
+    "url": "https://www.roblox.com/search/users?keyword=builderman",
+    "final": "https://www.roblox.com/search/users?keyword=builderman",
+    "anon": false,
+    "title": "People - Ryzon",
+    "captured": "2026-11-26T18:19:20.056313+00:00",
+    "sha256": "63d6928bd35e76e0508416ef45d424819d35bb70fdd591432b853027af1a733b",
+    "bytes": 73762
+  },
+  "favorites": {
+    "url": "https://www.roblox.com/users/{me}/favorites",
+    "final": "https://www.roblox.com/users/{me}/favorites",
+    "anon": false,
+    "title": "Favorites - Ryzon",
+    "captured": "2026-11-26T18:19:20.358176+00:00",
+    "sha256": "e4a019dc561edf954a326ec9e6db0603db78f99cf9258fe11ddc9a0a56ffeb09",
+    "bytes": 74130
+  },
+  "community-create": {
+    "url": "https://www.roblox.com/communities/create",
+    "final": "https://www.roblox.com/communities/create",
+    "anon": false,
+    "title": "Create Community - Ryzon",
+    "captured": "2026-11-26T18:19:20.627621+00:00",
+    "sha256": "c331b40ad86c830f88f69767d734923668a80ccca5637a5d83bf4c40920b8e97",
+    "bytes": 74227
+  },
+  "premium": {
+    "url": "https://www.roblox.com/plus",
+    "final": "https://www.roblox.com/plus",
+    "anon": false,
+    "title": "Ryzon Subscription",
+    "captured": "2026-11-26T18:19:20.922747+00:00",
+    "sha256": "5275baf558e7907fc9751902acf0e9b7fa57ac0e8d45549daf34c68baa310b11",
+    "bytes": 72834
+  },
+  "redeem": {
+    "url": "https://www.ryzon.wtf/redeem",
+    "final": "https://www.ryzon.wtf/redeem",
+    "anon": false,
+    "title": "Redeem Ryzon Gift Cards and Codes",
+    "captured": "2026-11-26T18:19:21.201448+00:00",
+    "sha256": "785fcd6d2bf15898407289fc8c1ba75ce4a5a161730a0e762415fe2354ac0fde",
+    "bytes": 56133
+  },
+  "giftcards": {
+    "url": "https://www.roblox.com/giftcards",
+    "final": "https://www.roblox.com/giftcards",
+    "anon": false,
+    "title": "Buy Ryzon &amp; Robux Gift Cards Online",
+    "captured": "2026-11-26T18:19:24.043836+00:00",
+    "sha256": "8f5be2e5bbf3c0cc4fe5cc7e8a5a5d524b809417cecbd33fc5bd79699ca76b75",
+    "bytes": 745282
+  },
+  "download": {
+    "url": "https://www.roblox.com/download",
+    "final": "https://www.roblox.com/download",
+    "anon": false,
+    "title": "Download Ryzon",
+    "captured": "2026-11-26T18:19:24.429782+00:00",
+    "sha256": "a4bf37ed69844553ab22f48fb06cf260415bef85922230bb371bfa1ee51e4ff0",
+    "bytes": 669158
+  },
+  "games-search": {
+    "url": "https://www.roblox.com/discover/?Keyword=obby",
+    "final": "https://www.roblox.com/discover/?Keyword=obby",
+    "anon": false,
+    "title": "Explore &quot;obby&quot; on Ryzon",
+    "captured": "2026-11-26T18:19:29.881579+00:00",
+    "sha256": "d9e8012bf205f8822b2c229ab2f59c63dbb359fba4e38786180d402174644291",
+    "bytes": 74426
+  },
+  "createaccount": {
+    "url": "https://www.roblox.com/CreateAccount",
+    "final": "https://www.roblox.com/CreateAccount",
+    "anon": true,
+    "title": "Ryzon",
+    "captured": "2026-11-27T04:38:40.146252+00:00",
+    "sha256": "84dc9e042d2a894cc999fe9b1c3cd3a9333f9f8a4f6c43edd07826fadf88ca2e",
+    "bytes": 60652
+  },
+  "notfound": {
+    "url": "https://www.roblox.com/this-page-does-not-exist-9f3a2b",
+    "final": "https://www.roblox.com/this-page-does-not-exist-9f3a2b",
+    "anon": false,
+    "title": "Ryzon",
+    "captured": "2026-11-27T04:55:42.241403+00:00",
+    "sha256": "9fdbb5425b099002f12c8cfdd9ef5730503ed4e6067f16efa93642d6b2b696dd",
+    "bytes": 69611
+  },
+  "notfound-anon": {
+    "url": "https://www.roblox.com/this-page-does-not-exist-9f3a2b",
+    "final": "https://www.roblox.com/this-page-does-not-exist-9f3a2b",
+    "anon": true,
+    "title": "Ryzon",
+    "captured": "2026-11-27T04:58:11.038312+00:00",
+    "sha256": "324af2a289234f13054697856c92e77ef96afb5c81e21fa2b46caafd728ad143",
+    "bytes": 65464
+  },
+  "not-approved": {
+    "url": "https://www.roblox.com/not-approved",
+    "final": "https://www.roblox.com/not-approved",
+    "anon": false,
+    "title": "Ryzon",
+    "source": "User-provided browser capture (notapproved2026L.zip)",
+    "sha256": "900caad2c8599db2e45239957022d707cb7c36680b4abde54ed05c54fa3f05c1",
+    "bytes": 73912
+  },
+  "community-configure": {
+    "url": "https://www.roblox.com/communities/configure?id={groupId}",
+    "source": "Authenticated read-only capture; original page content and bundles inside the current site shell",
+    "anon": false,
+    "title": "Configure Community - Ryzon",
+    "sha256": "466628f0316c40931d3aa0f9f6a2a86755708af9e995143736de88eb4d9d5752",
+    "bytes": 244504
+  },
+  "profile-edit": {
+    "url": "https://www.roblox.com/users/profile/edit",
+    "final": "https://www.roblox.com/users/profile/edit",
+    "anon": false,
+    "title": "Ryzon",
+    "captured": "2026-12-08T01:56:56.892557+00:00",
+    "sha256": "9b6bb0a358fd9bdb93bf2a33e0fe2ef6b938a0ada02455f02bdbe9fcdd64de93",
+    "bytes": 76398
+  },
+  "login-roblox": {
+    "url": "https://www.roblox.com/login",
+    "final": "https://www.roblox.com/login",
+    "anon": true,
+    "title": "Log in to Ryzon",
+    "captured": "2026-11-26T18:19:06.144081+00:00",
+    "sha256": "118f6ea283299dd15d1d9c7adc42e7a2e82b404cf844fd73f2041f208160c913",
+    "bytes": 69760,
+    "note": "Roblox's own login page (ReactLogin), for the signed-in Add Account iframe"
+  },
+  "login-studio": {
+    "url": "https://www.roblox.com/login",
+    "final": "https://www.roblox.com/login",
+    "anon": true,
+    "title": "Log in to Ryzon",
+    "captured": "2026-12-09T12:43:07.827981+00:00",
+    "sha256": "d7b8e865426154973d12578d8afb1676675de07a6ad44e22eb6d692ce8e34f5a",
+    "bytes": 63862,
+    "note": "Roblox's login page as Studio's embedded web view gets it (RobloxStudio user agent: in-app, data-is-studio=true, no site chrome), for Studio sign-in on the client domain"
+  },
+  "gift-robux": {
+    "url": "https://www.roblox.com/gift-robux",
+    "final": "https://www.roblox.com/gift-robux",
+    "anon": false,
+    "title": "Gift Robux on Ryzon",
+    "captured": "2026-12-10T14:10:02.405Z",
+    "sha256": "e27efd9c5f64f7268f1a9a8e14e622ab85f882238109e2023a3bac181db4f3de",
+    "bytes": 74805
+  },
+  "challenge-hybrid": {
+    "url": "https://www.roblox.com/challenge/cdn/hybrid",
+    "final": "https://www.roblox.com/challenge/cdn/hybrid",
+    "anon": true,
+    "title": "Roblox",
+    "captured": "2026-12-17T00:50:34.822565+00:00",
+    "sha256": "bd501f1f76fc6422e8015361f899800fc32efa77c410ed1fa79884c200b12761",
+    "bytes": 21514,
+    "note": "Roblox's hybrid challenge page, which the iOS/Android apps open in a web view for rblx-challenge-* responses (two-step at sign-in); fetched with the iOS app's agent, csrf token blanked"
+  }
+}

@@ -1,0 +1,15 @@
+/* Settings › Account info › Username Market (usernames-market.js). Foundation classes carry colours; this lays out rows. */
+[data-rz-section="username-market"] { display: flex; flex-direction: column; gap: 8px; }
+[data-rz-section="username-market"] .rz-um-h { margin-top: 12px; }
+[data-rz-section="username-market"] .rz-um-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; flex-wrap: wrap; }
+[data-rz-section="username-market"] .rz-um-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+[data-rz-section="username-market"] .rz-um-price { width: 110px; }
+[data-rz-section="username-market"] .rz-um-search,
+[data-rz-section="username-market"] .rz-um-offer { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+[data-rz-section="username-market"] .rz-um-search input,
+[data-rz-section="username-market"] .rz-um-want { flex: 1; min-width: 160px; }
+[data-rz-section="username-market"] .rz-um-give { min-width: 150px; }
+[data-rz-section="username-market"] .rz-um-robux-in { width: 110px; }
+[data-rz-section="username-market"] .rz-um-robux { display: inline-flex; align-items: center; gap: 2px; font-weight: 600; }
+[data-rz-section="username-market"] .rz-um-error { color: var(--color-system-alert, #d63c3c); }
+[data-rz-section="username-market"] .rz-um-ok { color: var(--color-system-success, #2e9e4f); }

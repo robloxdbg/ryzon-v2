@@ -1,0 +1,164 @@
+/* The 2021 theme's own pages, laid out after screenshots of the 2021 site. Fonts and base controls come from the
+   archived 2021 stylesheets already on the page. */
+#rz-page { --box: #fff; --ink: #393b3d; --muted: #757575; --line: #e3e3e3; --tile: #e3e5e7; --page: #f2f4f5; }
+.dark-theme #rz-page { --box: #393b3d; --ink: #fff; --muted: #bdbebe; --line: rgba(255,255,255,.2); --tile: #393b3d; --page: #232527; }
+#rz-page { max-width: 970px; margin: 0 auto; color: var(--ink); min-height: 500px; font-weight: 500; }
+#rz-page a { color: inherit; text-decoration: none; }
+#rz-page ul { list-style: none; padding: 0; margin: 0; }
+#rz-page h1 { font-size: 32px; font-weight: 800; margin: 0; padding: 5px 0; }
+#rz-page .section-content { margin-bottom: 12px; border-radius: 0; box-shadow: none; }
+#rz-page textarea { width: 100%; }
+#rz-page button[disabled] { opacity: .4; }
+.rz-title { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.rz-title > div { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+.rz-sub { margin: 14px 0 8px; font-size: 20px; font-weight: 700; padding: 0; }
+.rz-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 8px; }
+.rz-head h3 { font-size: 20px; font-weight: 700; margin: 0; padding: 0; }
+.rz-head a { font-size: 16px; font-weight: 600; }
+.rz-crumb { font-size: 16px; font-weight: 500; margin: 10px 0; }
+.rz-crumb b { margin: 0 6px; font-weight: 400; }
+.rz-none { text-align: center; padding: 30px 0; color: var(--muted); }
+.rz-pager { display: flex; justify-content: center; align-items: center; gap: 14px; margin: 24px 0; font-size: 16px; }
+.rz-pager button { width: 32px; height: 32px; padding: 0; font-size: 20px; line-height: 1; }
+
+/* home */
+.rz-hello { display: flex; align-items: center; gap: 24px; margin: 0 0 20px; }
+.rz-bighead { width: 150px; height: 150px; border-radius: 50%; overflow: hidden; background: #d4d5d7; flex: none; }
+.rz-bighead img { width: 100%; height: 100%; }
+#rz-page .rz-faces { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 4px; }
+.rz-faces li { width: 90px; flex: none; text-align: center; position: relative; }
+.rz-pic { display: block; width: 90px; height: 90px; border-radius: 50%; overflow: hidden; background: #d4d5d7; }
+.rz-pic img { width: 100%; height: 100%; }
+.rz-pname { display: block; font-size: 14px; font-weight: 600; margin-top: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rz-state { position: absolute; right: 2px; top: 66px; width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--page); }
+.rz-state.online { background: #00a2ff; }
+.rz-state.ingame { background: #02b757; border-radius: 7px; }
+.rz-track { position: relative; display: flex; align-items: stretch; margin: 0 -18px; }
+.rz-track > button { width: 18px; flex: none; border: 0; background: transparent; color: var(--ink); font-size: 24px; opacity: 0; cursor: pointer; }
+.rz-track:hover > button { opacity: 1; background: rgba(128,128,128,.18); }
+#rz-page .rz-row { display: flex; gap: 14px; overflow: hidden; flex: 1; padding-bottom: 6px; }
+.rz-game { width: 150px; flex: none; }
+.rz-game img { width: 150px; height: 150px; border-radius: 8px; display: block; background: var(--tile); }
+.rz-game-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 16px; font-weight: 600; line-height: 1.3; height: 2.6em; margin: 8px 0 4px; }
+.rz-game-info { display: flex; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
+.rz-i-up, .rz-i-people { display: inline-block; width: 14px; height: 14px; background: currentColor; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.rz-i-up { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 10h4v12H2zM8 10l5-8c3 0 3 3 2 7h6c2 0 2 3 1 4l-3 8c-.4 1-1 1-2 1H8z'/%3E%3C/svg%3E"); }
+.rz-i-people { --m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='7' r='5'/%3E%3Cpath d='M3 22c0-6 4-8 9-8s9 2 9 8z'/%3E%3C/svg%3E"); margin-left: 10px; }
+
+/* avatar editor */
+.rz-editor { display: flex; gap: 20px; align-items: flex-start; }
+.rz-editor-side { width: 277px; flex: none; }
+.rz-preview { position: relative; background: var(--tile); border-radius: 8px; overflow: hidden; }
+.rz-preview img { width: 100%; aspect-ratio: 1 / 1.15; object-fit: contain; display: block; }
+.rz-rig { position: absolute; right: 12px; top: 12px; display: flex; background: rgba(0,0,0,.45); border-radius: 8px; padding: 2px; }
+.rz-rig button { border: 0; background: transparent; color: #fff; border-radius: 6px; padding: 3px 10px; font-size: 13px; font-weight: 600; }
+.rz-rig button.on { background: #fff; color: #191b1d; }
+.rz-scale { margin: 18px 0; }
+.rz-scale label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+.rz-scale em { font-style: normal; }
+.rz-scale input { width: 100%; accent-color: currentColor; }
+.rz-redraw { text-align: right; font-size: 14px; }
+.rz-redraw a { font-weight: 700; }
+#rz-page .rz-cattabs { display: flex; border-bottom: 0; }
+.rz-cattabs > li { flex: 1; position: relative; text-align: center; box-shadow: inset 0 -2px 0 transparent; }
+.rz-cattabs > li.active { box-shadow: inset 0 -2px 0 var(--ink); }
+.rz-cattabs > li > a { display: block; padding: 10px 4px; font-size: 15px; font-weight: 600; }
+.rz-caret { display: inline-block; width: 6px; height: 6px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 0 3px 3px; }
+#rz-page .rz-drop { position: absolute; left: 0; top: 100%; z-index: 30; min-width: 170px; background: var(--box); box-shadow: 0 6px 18px rgba(0,0,0,.4); border-radius: 8px; text-align: left; overflow: hidden; }
+.rz-drop a { display: block; padding: 10px 14px; font-size: 14px; }
+.rz-drop a:hover { background: rgba(128,128,128,.25); }
+.rz-skin { display: flex; flex-wrap: wrap; gap: 10px; }
+.rz-skin button { width: 56px; height: 56px; border-radius: 50%; border: 3px solid transparent; cursor: pointer; }
+.rz-skin button.on { border-color: #02b757; }
+.rz-newoutfit { margin-bottom: 10px; }
+
+/* grids of items */
+#rz-page .rz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 18px 10px; }
+.rz-item { position: relative; cursor: pointer; }
+.rz-item > a { display: block; }
+.rz-item img, .rz-card img { width: 100%; aspect-ratio: 1; display: block; border-radius: 8px; background: var(--tile); }
+.rz-item > span, .rz-item a > span, .rz-cname { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; font-weight: 600; line-height: 1.3; margin-top: 6px; }
+.rz-item b { display: block; font-size: 13px; color: var(--muted); }
+.rz-check { display: none; position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 5px; background: #fff; }
+.rz-check::after { content: ''; position: absolute; left: 8px; top: 4px; width: 5px; height: 11px; border: solid #191b1d; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.rz-item.selected .rz-check { display: block; }
+.rz-by, .rz-price { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+/* two columns, side menus */
+.rz-cols { display: flex; gap: 14px; align-items: flex-start; }
+.rz-side { width: 250px; flex: none; }
+.rz-side.rz-narrow { width: 180px; }
+.rz-main { flex: 1; min-width: 0; }
+.rz-cat { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+#rz-page .rz-menu { background: var(--box); }
+.rz-menu li { border-left: 4px solid transparent; }
+.rz-menu li.on { border-left-color: var(--ink); font-weight: 800; }
+.rz-menu a { display: block; padding: 11px 14px; font-size: 14px; }
+.rz-menu img { width: 30px; height: 30px; margin-right: 10px; vertical-align: middle; border-radius: 4px; }
+.rz-menu small { color: var(--muted); }
+
+/* tabs */
+#rz-page .nav-tabs { display: flex; flex-wrap: nowrap; background: var(--box); border: 0; margin-bottom: 6px; }
+#rz-page .nav-tabs > li { flex: 1; width: auto !important; text-align: center; float: none; }
+#rz-page .nav-tabs > li > a { display: block; padding: 10px; font-weight: 600; border: 0; background: transparent; }
+#rz-page .nav-tabs > li.active > a { box-shadow: inset 0 -2px 0 var(--ink); }
+
+/* item page */
+.rz-item-page { display: flex; gap: 24px; align-items: flex-start; }
+.rz-item-thumb { width: 420px; max-width: 45%; flex: none; position: relative; }
+.rz-item-thumb > img { width: 100%; aspect-ratio: 1; background: rgba(128,128,128,.18); }
+.rz-thumbbtns { position: absolute; right: 10px; top: 0; margin-top: calc(100% - 48px); }
+.rz-star { margin-top: 10px; font-size: 18px; }
+.rz-item-info { flex: 1; min-width: 0; }
+.rz-item-info hr { border-color: var(--line); }
+.rz-have { font-size: 16px; }
+.rz-pricerow { display: flex; justify-content: space-between; align-items: center; }
+.rz-big { font-size: 24px; }
+.rz-field { display: flex; gap: 12px; margin: 12px 0; font-size: 16px; }
+.rz-field > span { width: 120px; flex: none; color: var(--muted); }
+.rz-field > div { flex: 1; min-width: 0; }
+.rz-buy { min-width: 180px; }
+.rz-select { max-width: 220px; }
+
+/* messages */
+.rz-bar { display: flex; align-items: center; gap: 8px; padding: 10px 8px; }
+.rz-bar label { display: flex; align-items: center; gap: 6px; margin: 0 10px 0 0; font-weight: 500; }
+.rz-bar input, .rz-mail input { width: 17px; height: 17px; margin: 0; }
+.rz-mail li { display: flex; align-items: center; gap: 12px; padding: 0 12px; background: var(--box); border-bottom: 1px solid var(--line); }
+.rz-mail li > a { flex: 1; min-width: 0; display: grid; grid-template-columns: 44px 1fr auto; grid-template-rows: auto auto; column-gap: 12px; padding: 9px 0; font-size: 14px; }
+.rz-mail img { grid-row: 1 / 3; width: 44px; height: 44px; border-radius: 50%; background: #d4d5d7; }
+.rz-from { font-weight: 600; }
+.rz-mail em { font-style: normal; font-size: 12px; color: var(--muted); }
+.rz-subject { grid-column: 2 / 4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rz-mail li.unread { box-shadow: inset 4px 0 0 #00a2ff; }
+.rz-mail li.unread .rz-from { font-weight: 800; }
+.rz-readbar .rz-back { background: transparent; border: 0; color: var(--ink); font-size: 22px; cursor: pointer; }
+.rz-letter h3 { margin-top: 0; }
+.rz-sender { display: flex; gap: 12px; align-items: center; margin-bottom: 14px; }
+.rz-sender img { width: 44px; height: 44px; border-radius: 50%; }
+.rz-sender span, .rz-sender small { color: var(--muted); }
+.rz-sender small { display: block; }
+.rz-body { white-space: pre-wrap; }
+.rz-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+
+/* groups and people */
+.rz-group { display: flex; gap: 16px; align-items: flex-start; }
+.rz-group > img { width: 128px; height: 128px; border-radius: 8px; }
+.rz-group h2 { margin: 0; font-weight: 800; }
+.rz-group-actions { margin-left: auto; }
+.rz-desc { padding: 0 0 10px; font-size: 15px; }
+.rz-shout { display: flex; gap: 12px; }
+.rz-shout img { width: 48px; height: 48px; border-radius: 50%; }
+.rz-shout small { color: var(--muted); }
+.rz-more { font-weight: 600; }
+.rz-post { display: flex; gap: 8px; margin-bottom: 8px; }
+.rz-post input { flex: 1; }
+#rz-page .rz-rows li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.rz-rows li:last-child { border-bottom: 0; }
+.rz-rows img { width: 40px; height: 40px; border-radius: 50%; background: #d4d5d7; flex: none; }
+.rz-rows span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rz-rows em { font-style: normal; color: var(--muted); font-size: 12px; }
+
+.rz-toast { position: fixed; left: 50%; top: 48px; transform: translateX(-50%); z-index: 6000; background: #111213; color: #fff; padding: 10px 24px; border-radius: 4px; font-size: 14px; box-shadow: 0 4px 16px rgba(0,0,0,.4); }
+@media (max-width: 767px) { .rz-cols, .rz-item-page, .rz-editor { display: block; } .rz-side, .rz-side.rz-narrow, .rz-item-thumb, .rz-editor-side { width: auto; max-width: none; margin-bottom: 10px; } }
+.rz-cattabs > li > a { white-space: nowrap; font-size: 14px; }

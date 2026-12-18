@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>RyzonRCCService</AssemblyName>
+    <RootNamespace>RyzonRCC</RootNamespace>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <DefaultItemExcludes>$(DefaultItemExcludes);reference/**;tools/**;keys/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ZstdSharp.Port" Version="0.9.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ExtraContent\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="tools\luauc\ryzon-luauc.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <Content Include="tools\luauvm\ryzon-luau.dll" Link="ryzon-luau.dll">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+    <EmbeddedResource Include="World\ServerLuau\Prelude.luau" LogicalName="RyzonRCC.Prelude.luau" />
+    <EmbeddedResource Include="World\ServerLuau\ApiClasses.tsv" LogicalName="RyzonRCC.ApiClasses.tsv" />
+    <EmbeddedResource Include="World\ServerLuau\ApiEnums.tsv" LogicalName="RyzonRCC.ApiEnums.tsv" />
+    <EmbeddedResource Include="World\ServerLuau\ApiFunctions.tsv" LogicalName="RyzonRCC.ApiFunctions.tsv" />
+    <EmbeddedResource Include="World\ServerLuau\ApiServices.tsv" LogicalName="RyzonRCC.ApiServices.tsv" />
+    <Content Include="tools\luauc\signer\tables\*.bin">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

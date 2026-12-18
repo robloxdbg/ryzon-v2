@@ -1,0 +1,11 @@
+reference/
+relay.txt
+bin/
+obj/
+keys/
+logs/
+__pycache__/
+*.obj
+*.exp
+*.lib
+*.pdb

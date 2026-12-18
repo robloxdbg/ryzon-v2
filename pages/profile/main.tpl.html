@@ -1,0 +1,109 @@
+<main class="container-main content-no-ads" id="container-main" tabindex="-1">
+<script type="text/javascript">
+            if (top.location != self.location) {
+                top.location = self.location.href;
+            }
+        </script>
+<div class="alert-container">
+<noscript><div><div class="alert-info" role="alert">Please enable Javascript to use all the features on this site.</div></div></noscript>
+
+</div>
+<div class="content" id="content">
+<script type="text/javascript">
+    var Roblox = Roblox || {};
+    Roblox.I18nData = Roblox.I18nData || {};
+    Roblox.I18nData.isI18nEnabledForGroups = true;
+</script>
+<div class="profile-container" ng-modules="robloxApp, profile, angularLazyImg, peopleList, aliases, groupList, userDescription">
+<div ng-controller="profileBaseController">
+<div class="section profile-header" data-mayimpersonate="false" data-profileuserid="[[RBX:USERID]]" id="profile-header-container" profile-header-data=""></div>
+<script type="text/javascript">
+            var Roblox = Roblox || {};
+            Roblox.ProfileHeaderData = [[RBX:HEADERDATAJSON]];
+        </script>
+<div ng-include="'system-feedback'"></div>
+<div class="rbx-tabs-horizontal">
+<ul class="nav nav-tabs" id="horizontal-tabs" profile-tab-click="" role="tablist">
+<li class="rbx-tab active">
+<a class="rbx-tab-heading" href="#about" id="tab-about">
+<span class="text-lead">About</span>
+<span class="rbx-tab-subtitle"></span>
+</a>
+</li>
+<li class="rbx-tab">
+<a class="rbx-tab-heading" href="#creations" id="tab-creations">
+<span class="text-lead">Creations</span>
+<span class="rbx-tab-subtitle"></span>
+</a>
+</li>
+</ul>
+<div class="tab-content rbx-tab-content">
+<div class="tab-pane active" id="about">
+<div class="section profile-about" ng-controller="profileUtilitiesController">
+<div class="container-header">
+<h2>About</h2>
+<social-link-icon-list target-id="[[RBX:USERID]]" target-type="user"></social-link-icon-list>
+</div>
+<div class="section-content remove-panel">
+[[RBX:DESCRIPTION]]</div>
+<div class="section-content remove-panel">
+<div id="aliases-container">
+<div class="border-top" ng-hide="isAliasesLoaded">
+<span class="spinner spinner-default"></span>
+</div>
+<div aliases-container=""></div>
+</div>
+<div class="border-top profile-about-footer">
+<a class="abuse-report-link abuse-report-modal" href="https://www.roblox.com/abusereport/UserProfile?id=[[RBX:USERID]]&amp;redirectUrl=https%3a%2f%2fwww.roblox.com%2fusers%2f[[RBX:USERID]]%2fprofile">
+<span class="text-error" ng-bind="'Label.ReportAbuse' | translate"></span>
+</a>
+</div>
+</div>
+</div>
+<div class="section profile-avatar" id="profile-current-wearing-avatar"></div>[[RBX:FRIENDSCAROUSEL]]
+<div display-user-id="[[RBX:USERID]]" groups-showcase=""></div>
+[[RBX:FAVSECTION]]
+<div class="section" id="roblox-badges-container"></div>
+<div class="section" id="player-badges-container"></div>
+<div class="section profile-statistics" id="profile-statistics-container"></div>
+</div>
+<div class="tab-pane" id="creations" profile-empty-tab="">
+<div class="profile-game" ng-class="{'section': !isGridOn,
+                    'container-list': isGridOn}" ng-controller="profileGridController" ng-init="init('game-cards','game-container')">
+<div class="container-header">
+<h3 ng-non-bindable="">Experiences</h3>
+<div class="container-buttons">
+<button class="profile-view-selector" ng-class="{'btn-secondary-xs btn-generic-slideshow-xs': !isGridOn, 'btn-control-xs btn-generic-slideshow-xs': isGridOn}" ng-click="updateDisplay(false)" title="Slideshow View" type="button">
+<span class="icon-slideshow" ng-class="{'selected': !isGridOn}"></span>
+</button>
+<button class="profile-view-selector" ng-class="{'btn-secondary-xs btn-generic-grid-xs': isGridOn, 'btn-control-xs btn-generic-grid-xs': !isGridOn}" ng-click="updateDisplay(true)" title="Grid View" type="button">
+<span class="icon-grid" ng-class="{'selected': isGridOn}"></span>
+</button>
+</div>
+</div>
+<div class="game-grid" ng-show="isGridOn">
+<ul class="hlist game-cards" horizontal-scroll-bar="loadMore()" style="max-height: {{containerHeight}}px">[[RBX:GAMECARDS]]</ul>
+<a class="btn btn-control-xs load-more-button" ng-click="loadMore()" ng-show="[[RBX:GAMECOUNT]] &gt; 6 * NumberOfVisibleRows">Load More</a>
+</div>
+<div class="switcher slide-switcher games" currpage="switcher.games.currPage" id="games-switcher" itemscount="switcher.games.itemsCount" ng-hide="isGridOn" switcher="">
+<ul class="slide-items-container switcher-items hlist">[[RBX:GAMESLIDES]]</ul>
+</div>
+</div>
+<div class="section" ng-controller="profileUtilitiesController" ng-init="getPlayerAssets('10')">
+<div ng-if="assets.length &gt; 0" ng-include="'profile-player-assets'"></div>
+</div>
+<div class="section" ng-controller="profileUtilitiesController" ng-init="getPlayerAssets('11')">
+<div ng-if="assets.length &gt; 0" ng-include="'profile-player-assets'"></div>
+</div>
+<div class="col-xs-12 section-content-off section-content" ng-if="profileLayout.userHasNoCreations">
+<span ng-non-bindable="">[[RBX:USERNAME]] has no creations.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div>
+</div>
+</div>
+</main>

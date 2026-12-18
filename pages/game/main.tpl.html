@@ -1,0 +1,176 @@
+<main class="container-main content-no-ads" id="container-main" tabindex="-1">
+<script type="text/javascript">
+            if (top.location != self.location) {
+                top.location = self.location.href;
+            }
+        </script>
+<div class="alert-container">
+<noscript><div><div class="alert-info" role="alert">Please enable Javascript to use all the features on this site.</div></div></noscript>
+
+</div>
+<div class="content" id="content">
+<div class="row page-content inline-social" data-place-id="[[RBX:PLACEID]]" id="game-detail-page">
+<div class="hidden" data-ar-revamp-allow-list='""' data-can-copy-place="False" data-can-create-server="False" data-experience-invite-link-id="" data-experience-invite-status="" data-is-ar-revamp-enabled="False" data-page-id="[[RBX:PAGEID]]" data-place-id="[[RBX:PLACEID]]" data-place-name="[[RBX:NAME]]" data-preopen-create-private-server-modal="False" data-private-server-limit="0" data-private-server-link-code="" data-private-server-price="0" data-private-server-product-id="0" data-root-place-id="[[RBX:PLACEID]]" data-seller-id="0" data-seller-name="" data-show-shut-down-all-button="False" data-universe-id="[[RBX:UNIVERSEID]]" data-user-can-manage-place="False" id="game-detail-meta-data"></div>
+<div class="system-feedback">
+<div class="alert-system-feedback">
+<div class="alert alert-success">Purchase Completed</div>
+</div>
+<div class="alert-system-feedback">
+<div class="alert alert-warning">Error occurred</div>
+</div>
+</div>
+<div class="col-xs-12 section-content game-main-content remove-panel follow-button-enabled">
+<div class="game-details-carousel-container" id="game-details-carousel-container"></div>
+<div class="game-calls-to-action">
+<div class="game-title-container">
+<h1 class="game-name" title="[[RBX:NAME]]">[[RBX:NAME]]</h1>
+<div class="game-creator with-verified-badge"><span class="text-label">By</span> <a class="text-name text-overflow" href="[[RBX:CREATORURL]]">[[RBX:CREATORLABEL]]</a>
+<span class="verified-badge-icon [[RBX:VERIFIEDHIDDEN]]" data-creatorid="[[RBX:CREATORID]]" data-overrideimgclass="verified-badge-icon-experience-creator" data-size="Subheader" data-surface="Web_ExperienceDetailsPage_NameUnderExperienceTitle" data-universeid="[[RBX:UNIVERSEID]]"></span>
+</div>
+<div id="game-age-recommendation-container"></div>
+<span id="2sv-popup-container"></span>
+</div>
+<div class="game-buttons-container">
+<div class="game-details-play-button-container" id="game-details-play-button-container">
+<span class="spinner spinner-default"></span>
+</div>
+<!-- New Favorite/Follow/Vote/Share section -->
+<ul class="favorite-follow-vote-share">
+<li class="game-favorite-button-container">
+<div class="tooltip-container" data-original-title="Add to Favorites" data-toggle="tooltip" title="">
+<div class="favorite-button">
+<a data-assetid="[[RBX:PLACEID]]" data-isguest="False" data-signin-url="https://www.roblox.com/NewLogin?returnUrl=/games/[[RBX:PLACEID]]/[[RBX:SLUG]]" data-toggle-url="/favorite/toggle" id="toggle-game-favorite">
+<div class="icon-favorite [[RBX:FAVORITED]]" id="game-favorite-icon"></div>
+<div class="icon-label" id="game-favorite-icon-label">Favorite</div>
+</a>
+</div>
+</div>
+</li>
+<li class="voting-panel" id="voting-panel-container">
+<span class="game-voting-panel spinner spinner-default"></span>
+</li>
+<li class="social-media-share">
+</li><!-- .social-media-share -->
+</ul>
+</div>
+</div>
+<div id="game-details-invite-link-expired-modal-container"></div>
+</div>
+<div class="game-details-feedback-banner-container" id="game-details-feedback-banner-container"></div>
+<div class="col-xs-12 rbx-tabs-horizontal" data-place-id="[[RBX:PLACEID]]">
+<ul class="nav nav-tabs" id="horizontal-tabs" role="tablist">
+<li class="rbx-tab tab-about active" id="tab-about">
+<a class="rbx-tab-heading" href="#about">
+<span class="text-lead">About</span>
+</a>
+</li>
+<li class="rbx-tab tab-store" id="tab-store">
+<a class="rbx-tab-heading" href="#store">
+<span class="text-lead">Store</span>
+</a>
+</li>
+<li class="rbx-tab tab-game-instances" id="tab-game-instances">
+<a class="rbx-tab-heading" href="#game-instances">
+<span class="text-lead">Servers</span>
+</a>
+</li>
+</ul>
+<div class="tab-content rbx-tab-content">
+<div class="tab-pane active" id="about">
+<div class="game-details-about-tab-container" id="game-details-about-tab-container">
+<span class="spinner spinner-default"></span>
+</div>
+</div>
+<div class="tab-pane store" id="store">
+<div id="rbx-subscriptions-container"></div>
+<div class="container-list game-dev-store game-passes" id="rbx-game-passes">
+<div class="container-header">
+<h3>Passes</h3>
+</div>
+<ul class="hlist store-cards gear-passes-container" id="rbx-passes-container">
+</ul>
+</div>
+<li class="list-item rbx-passes-item-container rbx-gear-passes-item-add" id="spinner" style="display: none;">
+<span class="spinner spinner-default"></span>
+</li>
+<script>
+    $(function() {
+        Roblox.GamePassJSData = Roblox.GamePassJSData || {};
+        Roblox.GamePassJSData.PlaceID = [[RBX:PLACEID]];
+        Roblox.GamePassJSData.GamePassesPerPlaceLimit = 50;
+
+        Roblox.GamePassJSData.LabelBuy = "Buy";
+        Roblox.GamePassJSData.LabelOwned = "Owned";
+        Roblox.GamePassJSData.DataAssetType = "Game Pass";
+
+        var purchaseConfirmationCallback = function(obj) {
+            var originalContainer = $('.PurchaseButton[data-item-id=' + obj.AssetID + ']').parent('.store-card-caption');
+            originalContainer.find('.rbx-purchased').hide();
+            originalContainer.find('.rbx-item-buy').show();
+
+        };
+        Roblox.GamePassItemPurchase = new Roblox.ItemPurchase(purchaseConfirmationCallback);
+
+        $("#store #rbx-game-passes, #all-purchasable-items #rbx-game-passes").on("click",
+            ".PurchaseButton",
+            function(e) {
+                Roblox.GamePassItemPurchase.openPurchaseVerificationView($(this), 'game-pass');
+            });
+
+        $("#store #rbx-game-passes .btn-more, #all-purchasable-items #rbx-game-passes .btn-more").on("click",
+            function(e) {
+                $("#rbx-game-passes #rbx-passes-container").toggleClass("collapsed");
+            });
+
+        $(".rbx-tab a[href='#store']").one('shown.bs.tab',
+            function() {
+                Roblox.GamePassLazyLoading.init();
+            });
+
+        var checkForImmediateLoading = function () {
+            var loadImmediatelyData = $("#all-purchasable-items").data('load-immediately');
+            if (parseInt(loadImmediatelyData) > 0) {
+                Roblox.GamePassLazyLoading.init();
+            }
+        }
+
+        checkForImmediateLoading();
+    });
+</script> <div id="game-store-container"></div>
+</div>
+<div class="tab-pane game-instances" id="game-instances">
+<div class="col-xs-12 section-content-off">There are currently no running experiences.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="GenericModal modalPopup unifiedModal smallModal" style="display:none;">
+<div class="Title"></div>
+<div class="GenericModalBody">
+<div>
+<div class="ImageContainer">
+<img alt="generic image" class="GenericModalImage"/>
+</div>
+<div class="Message"></div>
+</div>
+<div class="clear"></div>
+<div class="GenericModalButtonContainer" id="GenericModalButtonContainer">
+<a class="ImageButton btn-neutral btn-large roblox-ok">OK</a>
+</div>
+</div>
+</div>
+<div data-alerturl="https://images.rbxcdn.com/b7353602bbf9b927d572d5887f97d452.svg" data-authenticateduser-isnull="False" data-continueshopping-url="https://www.roblox.com/games/[[RBX:PLACEID]]/[[RBX:SLUG]]" data-currency-service-error-message="" data-has-currency-service-error="False" data-imageurl="" data-insufficentfundsurl="https://images.rbxcdn.com/b80339ddf867ccfe6ab23a2c263d8000.png" data-is-bc-only-requirement-enabled="False" data-is-modal-footer-centered-enabled="True" data-is-plugins-purchasing-enabled="True" data-user-balance-robux="[[RBX:ROBUX]]" data-user-bc="0" id="ItemPurchaseAjaxData">
+</div>
+<script type="text/javascript">
+var Roblox = Roblox || {};
+Roblox.GamePassJSData = Roblox.GamePassJSData || {};
+Roblox.GamePassJSData.LabelGameDoesNotSell = "No passes available.";
+
+    $(function() {
+        if (Roblox.Voting) {
+            Roblox.Voting.LoadVotingService($("#voting-container"), [[RBX:PLACEID]]);
+        }
+    });
+</script>
+</div>
+</main>

@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="e22dff17-7ac0-cfb5-d9a7-7555bfca6a60")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,894901,(i,e,t)=>{let o="/dashboard/rights-manager/claims/[caseId]/items/[claimItemId]";(window.__NEXT_P=window.__NEXT_P||[]).push([o,()=>i.r(963711)]),e.hot&&e.hot.dispose(function(){window.__NEXT_P.push([o])})},963711,i=>{"use strict";var e=i.i(785517),t=i.i(138726),o=i.i(862958),s=i.i(67298);let d=()=>(0,e.jsx)(t.f,{children:(0,e.jsx)(s.U,{})});d.getPageLayout=i=>(0,e.jsx)(o.U,{requireRightsAccount:!0,children:i}),d.loggerConfig={rosId:"3515"},i.s(["default",0,d])}]);
+
+//# debugId=e22dff17-7ac0-cfb5-d9a7-7555bfca6a60
+//# sourceMappingURL=3ps96mkp51s67.js.map

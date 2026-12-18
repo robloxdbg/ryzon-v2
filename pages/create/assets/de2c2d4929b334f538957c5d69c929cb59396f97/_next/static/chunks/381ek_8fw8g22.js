@@ -1,0 +1,23 @@
+__turbopack_load_page_chunks__("/dashboard/rights-manager/matches", [
+  "static/chunks/3row60x38y4ls.js",
+  "static/chunks/0qw0vsijegyue.js",
+  "static/chunks/3n-jcp5qnk-wa.js",
+  "static/chunks/2xezjitmhsi-q.js",
+  "static/chunks/3zfzeod6f9jr5.js",
+  "static/chunks/2tbpe4i0piwij.js",
+  "static/chunks/3c_nxu1i9eq8y.js",
+  "static/chunks/1q36faskmr4gt.js",
+  "static/chunks/30qwnx9a0bh_u.js",
+  "static/chunks/1afzo_pjm7i26.js",
+  "static/chunks/3i66g1eakbx88.js",
+  "static/chunks/04hl2y50udo0l.js",
+  "static/chunks/3wwid-w4iyfog.js",
+  "static/chunks/2crdsj6u_kd7n.js",
+  "static/chunks/127mjiyc8-ws0.js",
+  "static/chunks/2eqwh88fuwd8e.js",
+  "static/chunks/0g5eq545munk8.js",
+  "static/chunks/1vetafy22y7p7.js",
+  "static/chunks/2wove1btmk3x7.js",
+  "static/chunks/3qqik2kfx13tx.js",
+  "static/chunks/turbopack-1djejwk_6_eyt.js"
+])

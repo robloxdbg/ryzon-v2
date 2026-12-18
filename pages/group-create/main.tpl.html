@@ -1,0 +1,56 @@
+<!--
+  RECONSTRUCTED: /groups/create. No capture of this page exists (Arquivo.pt has only signed-out redirects; no cached bundle
+  renders it). Built from the owner's reference screenshots (chat images 17-18): the newer one for the layout (centred
+  form, character counters, the "Cover Photo" drop area with its dimension note, Settings, and the bottom row with Cancel
+  and a Robux price button); the screenshot's Emblem upload is left out and the cover photo is required, at the owner's
+  request (the "*" follows the screenshot's own required-field mark on Emblem); the older one for the "Create Group" heading and Name label. Texts are
+  Roblox's own Feature.Groups strings where they exist (Label.CreateGroupName, Label.CreateGroupDescription,
+  Label.AnyoneCanJoin, Label.ManualApproval, Action.Cancel). UNVERIFIED, read by eye from the
+  small newer screenshot (no 2025 translation file is available to confirm them): "Cover Photo",
+  "Cover photo must be one of the available dimensions: 720x228, 1440x456" (also enforced server-side), "Drag a file
+  here.", "- Or -", "Select an image from your computer" (the older screenshot shows the same button text). Classes are Roblox StyleGuide classes, so the site theme styles it. The submit script is ours.
+-->
+<main class="container-main" id="container-main" tabindex="-1">
+  <div class="content">
+    <div id="create-group-page" class="section">
+      <div class="container-header"><h1>Create Group</h1></div>
+      <form id="create-group-form" class="section-content remove-panel" novalidate>
+        <div class="form-group">
+          <label class="text-label" for="create-group-name">Name</label>
+          <input id="create-group-name" class="form-control input-field" type="text" maxlength="50" placeholder="Name your group" autocomplete="off">
+          <div class="create-group-counter text-secondary"><span data-count-for="create-group-name">0</span> / 50</div>
+        </div>
+        <div class="form-group">
+          <label class="text-label" for="create-group-description">Description</label>
+          <textarea id="create-group-description" class="form-control input-field" rows="5" maxlength="1000" placeholder="Description (optional)"></textarea>
+          <div class="create-group-counter text-secondary"><span data-count-for="create-group-description">0</span> / 1000</div>
+        </div>
+        <div class="form-group">
+          <label class="text-label">Cover Photo*</label>
+          <div class="create-group-note text-secondary">Cover photo must be one of the available dimensions: 720x228, 1440x456</div>
+          <div class="create-group-drop" data-input="create-group-cover-file">
+            <div class="create-group-drop-preview"><img alt="" hidden></div>
+            <div class="create-group-drop-picker">
+              <div>Drag a file here.</div>
+              <div>- Or -</div>
+              <button type="button" class="btn-control-xs create-group-drop-button">Select an image from your computer</button>
+              <input id="create-group-cover-file" type="file" accept="image/png,image/jpeg" hidden>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <h3>Settings</h3>
+          <ul class="create-group-settings">
+            <li class="radio"><input type="radio" name="create-group-join" id="create-group-public" value="public" checked><label for="create-group-public">Anyone Can Join</label></li>
+            <li class="radio"><input type="radio" name="create-group-join" id="create-group-manual" value="manual"><label for="create-group-manual">Manual Approval</label></li>
+          </ul>
+        </div>
+        <div class="create-group-purchase">
+          <a id="create-group-cancel" class="btn-control-md" href="javascript:history.back()">Cancel</a>
+          <button type="submit" id="create-group-submit" class="btn-control-md" title="Group Creation Fee"><span class="icon-robux-16x16"></span><span class="text-robux" id="create-group-fee">[[RBX:FEE]]</span></button>
+        </div>
+        <p id="create-group-error" class="text-error" role="alert"></p>
+      </form>
+    </div>
+  </div>
+</main>

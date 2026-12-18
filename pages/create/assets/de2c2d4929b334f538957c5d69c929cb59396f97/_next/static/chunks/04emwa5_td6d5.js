@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="5e1dbd0a-33a8-8af5-13b4-97bc584bcd45")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,767981,(e,t,o)=>{let s="/dashboard/rights-manager/accounts";(window.__NEXT_P=window.__NEXT_P||[]).push([s,()=>e.r(128453)]),t.hot&&t.hot.dispose(function(){window.__NEXT_P.push([s])})},128453,e=>{"use strict";var t=e.i(785517),o=e.i(341260),s=e.i(79187),a=e.i(862958);let r=()=>((0,o.useRouter)().push("/dashboard/rights-manager/removal-requests"),null);r.getPageLayout=e=>(0,t.jsx)(a.U,{defaultTitle:(0,t.jsx)(s.c,{namespace:"CreatorDashboard.RightsPortal",translationKey:"Heading.RemovalRequests"}),children:e}),r.loggerConfig={rosId:"3515"},e.s(["default",0,r])}]);
+
+//# debugId=5e1dbd0a-33a8-8af5-13b4-97bc584bcd45
+//# sourceMappingURL=31w56n9iiqnyv.js.map

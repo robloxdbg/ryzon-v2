@@ -1,0 +1,12 @@
+.secrets/
+*.token
+pages/webclient/
+
+# Generated .NET build output
+**/bin/
+**/obj/
+*.bak-*
+
+# Node dependencies (the creator dashboard builds into server/src/Rbx.Api/Site/create-app, which is committed)
+node_modules/
+tools/launcher/releases/

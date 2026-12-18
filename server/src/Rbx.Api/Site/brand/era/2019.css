@@ -1,0 +1,213 @@
+/* Website year 2019: Roblox web, October 2019 "grey" look (StyleGuide 84088d1b, Wayback 20191001000711; in force ~late Aug-Oct 2019).
+   Sources: docs/era/2019.md (SG-OCT; DF366060 2019-10-10 Settings shots; DF253288 2019-10-17 nav; DF342743 2019-09-02 header) and the
+   2019 AccountSettings bundle page___0ef335e3 (Wayback; linked from the 2019M Settings page on archive.miikart.co/2019; copy in docs/era/scratch/2019/build/miik/page-0ef3.css).
+   Font: HCo Gotham SSm is commercial (not redistributable), so Montserrat (OFL, vendored latin subset) stands in for it. */
+@font-face{font-family:Rz2019;src:url(/brand/era/2019/montserrat.woff2) format("woff2");font-weight:400 800;font-display:swap;size-adjust:95% /* approx: Montserrat runs larger than Gotham SSm */}
+
+/* Palette. Light is the default; the opt-in dark theme existed from Feb 2019 (DF237352, NEWS 2019-09-27) */
+html[data-era="2019"] .light-theme{--e-page:#f2f4f5;--e-chrome:#eaedef;--e-chrome-bd:#d8dbde;--e-panel:#fff;--e-text:#393b3d;--e-sec:#606162;--e-muted:rgba(0,0,0,.6);--e-line:#bdbebe;--e-btn:#393b3d;--e-btn-fg:#fff;--e-out:#606162;--e-in-bg:hsla(0,0%,100%,.9);--e-in-fg:#606162;--e-focus:rgba(0,0,0,.3);--e-hover:rgba(0,0,0,.1);--e-shadow:rgba(0,0,0,.1);--e-thumb:rgba(216,219,222,.7);--e-tip:#fff /* approx: tooltip = popover colours */;--color-shift-100:rgba(0,0,0,.04);--color-shift-200:rgba(0,0,0,.07);--color-shift-300:rgba(0,0,0,.1);--color-shift-400:rgba(0,0,0,.13) /* approx: 2019 overlays were neutral black, 2026's are blue-tinted */}
+html[data-era="2019"] .dark-theme{--e-page:#232527;--e-chrome:#191b1d;--e-chrome-bd:#161719;--e-panel:#393b3d;--e-text:#fff;--e-sec:#bdbebe;--e-muted:hsla(0,0%,100%,.7);--e-line:#656668;--e-btn:#fff;--e-btn-fg:#393b3d;--e-out:#bdbebe;--e-in-bg:rgba(0,0,0,.7);--e-in-fg:#bdbebe;--e-focus:hsla(0,0%,100%,.3);--e-hover:hsla(0,0%,100%,.1);--e-shadow:rgba(0,0,0,.3);--e-thumb:rgba(57,59,61,.5);--e-tip:#393b3d /* approx */}
+/* Foundation tokens -> 2019 values. The font is re-declared on .theme-* holders so the typography tokens recompute with it */
+html[data-era="2019"],html[data-era="2019"] [class*="theme-"]{--config-theme-text-font:"HCo Gotham SSm","Gotham SSm",Rz2019,"Helvetica Neue",Helvetica,Arial,"Lucida Grande",sans-serif;--radius-large:8px;--radius-medium:0px /* 2019 panels, lists and tiles were square; buttons get 8px below */;--radius-small:3px}
+html[data-era="2019"] :is(.light-theme,.dark-theme){--color-surface-0:var(--e-panel);--color-surface-100:var(--e-page);--color-surface-200:var(--e-panel);--color-surface-300:var(--e-panel);--color-content-emphasis:var(--e-text);--color-content-default:var(--e-text);--color-content-muted:var(--e-sec);--color-content-link:var(--e-text);--color-stroke-default:var(--e-line);--color-stroke-muted:var(--e-line);--color-stroke-emphasis:var(--e-text);--color-action-emphasis-background:var(--e-btn);--color-action-emphasis-foreground:var(--e-btn-fg);--color-action-emphasis-border:var(--e-btn);--color-action-standard-background:transparent;--color-action-standard-foreground:var(--e-text);--color-action-standard-border:var(--e-out);--color-system-emphasis:var(--e-text);--color-system-success:#00b06f;--color-system-alert:#d86868;--color-common-shimmer:var(--e-thumb)}
+html[data-era="2019"] body{background:var(--e-page);color:var(--e-text);font-family:var(--config-theme-text-font);-webkit-font-smoothing:antialiased}
+html[data-era="2019"] :is(#wrap,#container-main,#content){background:transparent}
+
+/* Header: 40px flat grey bar with a 1px hairline; links 16px/500, 2px underline on hover, no fill (SG-OCT, doc sec. 3) */
+html[data-era="2019"] #header{height:40px;background:var(--e-chrome);border:0;border-bottom:1px solid var(--e-chrome-bd);box-shadow:none}
+html[data-era="2019"] :is(#header>*,#header .navbar-search){background:transparent}
+html[data-era="2019"] .rbx-header .rbx-navbar{display:flex}
+html[data-era="2019"] .rbx-header .rbx-navbar>li{flex:1 1 25%;text-align:center}
+html[data-era="2019"] .rbx-header .rbx-navbar>li:hover{box-shadow:inset 0 -2px var(--e-text) /* 2019: border-bottom 2px; inset shadow avoids a layout shift */}
+html[data-era="2019"] .rbx-header .nav-menu-title{font:500 16px/1.4 var(--config-theme-text-font);padding:6px 9px;color:var(--e-text);background:none;border-radius:0}
+html[data-era="2019"] .rbx-header .nav-menu-title:hover{background:none;color:var(--e-text)}
+html[data-era="2019"] #header :is(button,a):not(.nav-menu-title,.foundation-web-button){color:var(--e-text)}
+html[data-era="2019"] #header :is(.navbar-icon-item button,.menu-button){background:transparent /* 2019 icons had no hover fill; the sprite's bold column is the hover */}
+/* Right side: "name" label without the 2026 headshot (DF253288 header shows "grilme99: 13+" as text only) */
+html[data-era="2019"] .age-bracket-label .avatar{display:none}
+/* Search: 28px, 3px radius, 1px #bdbebe, white fill in light (px #fefefe) / rgba(0,0,0,.7) + #656668 in dark; colours come from the input rule below */
+html[data-era="2019"] #header #navbar-search-input{height:28px}
+
+/* Left nav: 175px, same grey as the header, soft shadow instead of a border, 28px sprite icons + 16px labels, 33px pitch (doc sec. 4).
+   approx: 2019 docked it only at >=1688px (overlay from a hamburger below); kept docked from the 2026 1141px breakpoint because
+   opening it below needs the React menu state. 2026 nests a 289px scroller + a 1px divider inside; both are shrunk/hidden so no strip shows. */
+@media (min-width:1141px){html[data-era="2019"] :is(body,#wrap){--left-nav-reserved-width:175px}}
+/* SG-OCT .content steps 1338/1154/970px, shifted by the docked 175px nav so content never runs flush into it */
+@media (max-width:1527px){html[data-era="2019"] #content{max-width:1154px}}
+@media (max-width:1343px){html[data-era="2019"] #content{max-width:970px}}
+html[data-era="2019"] #left-navigation-container .left-nav{width:175px;background:var(--e-chrome);box-shadow:0 0 8px 0 var(--e-shadow);border:0;transition:none /* 2019 had no nav animation */}
+html[data-era="2019"] .left-nav>div,html[data-era="2019"] .left-nav>div>div:first-child{width:175px}
+html[data-era="2019"] .left-nav>div>.stroke-default{display:none}
+html[data-era="2019"] .left-nav .padding-x-large{padding:0}
+html[data-era="2019"] .left-nav nav{padding:0}
+html[data-era="2019"] .left-nav ul{gap:5px;padding:5px 0 0 10px}
+html[data-era="2019"] .left-nav li{margin:0;width:155px}
+html[data-era="2019"] .left-nav a.text-title-large{height:28px;padding:0;gap:3px;font:600 16px/1.42857 var(--config-theme-text-font) /* approx: SG-OCT 500 in Gotham SSm, which reads heavier than Montserrat 500 */;color:var(--e-text);background:none;border-radius:0}
+html[data-era="2019"] .left-nav a>.size-1000{width:28px;height:28px}
+html[data-era="2019"] .left-nav a>[role=presentation]{display:none}
+html[data-era="2019"] .left-nav img{border-radius:0 /* event banner = 2019 "Events" sponsor image */}
+/* Username row: bold name, divider below, no avatar/@handle (DF253288, DF366060) */
+html[data-era="2019"] .left-nav li:first-child{padding:5px 0 8px;margin-bottom:8px /* DF253288: divider ~28px above the Home icon centre */;border-bottom:1px solid var(--e-line)}
+html[data-era="2019"] .left-nav li:first-child a>.radius-circle,html[data-era="2019"] .left-nav li:first-child a .icon,html[data-era="2019"] .left-nav li:first-child .text-body-medium{display:none}
+html[data-era="2019"] .left-nav li:first-child>button{display:none}
+html[data-era="2019"] .left-nav li:first-child .text-title-medium{font:700 16px/1.42857 var(--config-theme-text-font)}
+
+/* Icons: the 2019 navigation sprite (navigation_light.svg, 56x504, 28px cells; right column = hover). Drawn as a mask so each glyph
+   takes the text colour (#393b3d light, white dark) and follows a live mode switch. Rows: 1 robux, 3 settings, 4 search, 5 home,
+   6 profile, 7 message, 8 friends, 9 avatar, 10 inventory, 11 trade, 12 group, 16 notification stream; y = row/17 so any size scales. */
+html[data-era="2019"] .left-nav a.text-title-large .icon,html[data-era="2019"] #header .navbar-icon-item .icon,html[data-era="2019"] #header .input-addon-btn .icon,html[data-era="2019"] #header .menu-button .icon,html[data-era="2019"] #header .rbx-navbar-right-search .icon,html[data-era="2019"] :is(.icon-regular-robux,.icon-filled-robux,.icon-robux-16x16,.icon-robux-gray-16x16,.icon-robux-white-16x16,.icon-robux-28x28,.icon-nav-group){background:currentColor!important;mask:url(/brand/era/2019/nav.svg) var(--e-mx,0) var(--e-my,5.882%)/200% 1800% no-repeat}
+html[data-era="2019"] .left-nav a[href$="/home"] .icon{--e-my:29.412%}
+html[data-era="2019"] .left-nav a[href*="/profile"] .icon{--e-my:35.294%}
+html[data-era="2019"] .left-nav a[href*="/messages"] .icon{--e-my:41.176%}
+html[data-era="2019"] .left-nav a[href*="/friends"] .icon{--e-my:47.059%}
+html[data-era="2019"] .left-nav a[href*="/avatar"] .icon{--e-my:52.941%}
+html[data-era="2019"] .left-nav a[href*="/inventory"] .icon{--e-my:58.824%}
+html[data-era="2019"] .left-nav a[href*="/trade"] .icon{--e-my:64.706%}
+html[data-era="2019"] .left-nav a[href*="/communities"] .icon,html[data-era="2019"] .icon-nav-group{--e-my:70.588%}
+html[data-era="2019"] #header .menu-button .icon{--e-my:0}
+html[data-era="2019"] #header #nav-settings{--e-my:17.647%}
+html[data-era="2019"] #header #common-notification-bell{--e-my:94.118%}
+html[data-era="2019"] #header :is(.input-addon-btn,.rbx-navbar-right-search) .icon{--e-my:23.529%}
+html[data-era="2019"] :is(.left-nav a,#header button):hover .icon{--e-mx:100% /* approx: hover colour unverified; uses the sprite's hover column */}
+
+/* Typography (SG-OCT .gotham-font: titles 32/800, headers 20/700, header-2 16/500, captions 12/500; links not blue) */
+html[data-era="2019"] #content h1:not(.font-header-1){font:800 32px/1.4 var(--config-theme-text-font)}
+html[data-era="2019"] :is(#user-account,#HomeContainer) h1{padding:5px 0;margin:0}
+html[data-era="2019"] :is(.font-header-1,.container-header h2,.container-header h3){font-size:20px;font-weight:700}
+html[data-era="2019"] .font-header-2{font-size:16px;font-weight:500}
+html[data-era="2019"] .font-caption-header{font-size:12px;font-weight:500}
+html[data-era="2019"] .font-caption-body{font-size:12px;font-weight:400}
+html[data-era="2019"] .text-link{color:var(--e-text);font-weight:500}
+html[data-era="2019"] .text-muted{color:var(--e-muted)}
+html[data-era="2019"] .rbx-divider{background:var(--e-line);height:1px}
+
+/* Buttons: md = 9px pad, 18px/500 (~38px), sm = 7px/16px; 8px radius on every themed variant (SG-OCT, doc sec. 6) */
+html[data-era="2019"] :is(.btn-primary-md,.btn-cta-md,.btn-secondary-md,.btn-control-md,.btn-growth-md,.btn-alert-md){padding:9px;font:500 18px/100% var(--config-theme-text-font);height:auto;border:1px solid;border-radius:8px;box-shadow:none}
+html[data-era="2019"] :is(.btn-primary-sm,.btn-cta-sm,.btn-secondary-sm,.btn-control-sm,.btn-growth-sm,.btn-alert-sm,.btn-buy-md){padding:7px;font:500 16px/100% var(--config-theme-text-font);height:auto;border:1px solid;border-radius:8px;box-shadow:none}
+html[data-era="2019"] :is(.btn-primary-md,.btn-primary-sm,.btn-cta-md,.btn-primary-lg),html[data-era="2019"] :is(.btn-primary-md,.btn-primary-sm,.btn-cta-md,.btn-primary-lg):is(:hover,:focus){background:var(--e-btn);border-color:var(--e-btn);color:var(--e-btn-fg)}
+html[data-era="2019"] :is(.btn-secondary-md,.btn-control-md,.btn-secondary-sm,.btn-control-sm,.btn-buy-md){background:transparent;border-color:var(--e-out);color:var(--e-muted)}
+html[data-era="2019"] :is(.btn-secondary-md,.btn-control-md,.btn-secondary-sm,.btn-control-sm,.btn-buy-md):hover{background:transparent;border-color:var(--e-text);color:var(--e-text)}
+html[data-era="2019"] :is(.btn-growth-md,.btn-growth-sm,.btn-growth-lg):is(*,:link,:visited,:hover){background:#00b06f;border-color:#00b06f;color:#fff}
+html[data-era="2019"] :is(.btn-alert-md,.btn-alert-sm):is(*,:link,:visited,:hover){background:transparent;border-color:#f74b52;color:#f74b52}
+html[data-era="2019"] [class*="btn-"]:disabled{opacity:.5}
+/* Foundation/MUI buttons and chips get the same 2019 families: standard = outline, emphasis = slate fill, chips = r8 outline/filled
+   (2019 had no pills; fixes the Trades Received/Sent/Completed/Closed chips). Play = growth green (SG-OCT .light-theme .btn-common-play-game-lg) */
+html[data-era="2019"] .foundation-web-button{border-radius:8px}
+html[data-era="2019"] .foundation-web-button.bg-action-standard{box-shadow:inset 0 0 0 1px var(--e-out);color:var(--e-muted)}
+html[data-era="2019"] .foundation-web-button.bg-action-standard:hover{box-shadow:inset 0 0 0 1px var(--e-text);color:var(--e-text)}
+html[data-era="2019"] :is(.foundation-web-button,button[role=tab])>[data-testid=foundation-web-state-layer]{display:none}
+html[data-era="2019"] button[aria-pressed].radius-circle{border-radius:8px;background:transparent;color:var(--e-muted);box-shadow:inset 0 0 0 1px var(--e-out);font:500 14px/1 var(--config-theme-text-font)}
+html[data-era="2019"] button[aria-pressed].radius-circle:hover{color:var(--e-text);box-shadow:inset 0 0 0 1px var(--e-text)}
+html[data-era="2019"] button[aria-pressed=true].radius-circle{background:var(--e-btn);color:var(--e-btn-fg);box-shadow:none}
+html[data-era="2019"] .MuiButton-containedPrimary{background:var(--e-btn);color:var(--e-btn-fg);border-radius:8px;box-shadow:none}
+html[data-era="2019"] :is([data-testid="play-button"],.ryzon-daily-state.go){background:#00b06f;color:#fff}
+html[data-era="2019"] .ryzon-daily-row.today{box-shadow:inset 0 0 0 1px var(--e-line)}
+/* Edit buttons: 2019 Settings drew a bare 28px pencil from the generic sprite (0 -84px, hover -28px -84px; AccountSettings bundle) */
+html[data-era="2019"] .btn-generic-edit-sm{margin-left:auto;width:28px;height:28px;min-width:0;padding:0;border:0;border-radius:0;background:transparent;color:var(--e-sec)}
+html[data-era="2019"] .btn-generic-edit-sm .icon-edit{display:inline-block;width:28px;height:28px;background:currentColor;mask:url(/brand/era/2019/edit.svg) var(--e-mx,0) 0/200% 100% no-repeat}
+html[data-era="2019"] .btn-generic-edit-sm:hover{--e-mx:100%;color:var(--e-text)}
+
+/* Inputs: 38px, 1px border, 3px radius; light white fill, dark rgba(0,0,0,.7) (SG-OCT, doc sec. 7). #rbx-body outranks the 2026 per-page input rules */
+html[data-era="2019"] #rbx-body :is(.input-field,.form-control){height:38px;font:400 16px/100% var(--config-theme-text-font);background:var(--e-in-bg);border:1px solid var(--e-line);border-radius:3px;color:var(--e-in-fg);box-shadow:none}
+html[data-era="2019"] #rbx-body :is(.input-field,.form-control):focus{border-color:var(--e-focus);outline:0}
+html[data-era="2019"] :is(.input-field,.form-control)::placeholder{color:var(--e-muted)}
+html[data-era="2019"] textarea.form-control.form-control{height:auto;line-height:1.4}
+html[data-era="2019"] .groups-list-search-input{background:var(--e-in-bg);border:1px solid var(--e-line);border-radius:3px;color:var(--e-in-fg)}
+
+/* Selects / comboboxes: Settings selects were 36px, square, transparent, 1px #bdbebe / #656668 (AccountSettings bundle; px DF366060);
+   other selects use .rbx-select-group .rbx-select{border-radius:3px;height:38px} (SG-OCT) */
+html[data-era="2019"] button[role="combobox"].foundation-web-input{height:36px;border:1px solid var(--e-line);border-radius:0;background-color:transparent;color:var(--e-text);font:400 16px/18px var(--config-theme-text-font);box-shadow:none;outline:0}
+html[data-era="2019"] button[role="combobox"].foundation-web-input:hover{border-color:var(--e-text)}
+html[data-era="2019"] button[role="combobox"].foundation-web-input .icon{color:var(--e-text)}
+html[data-era="2019"] #rbx-body .input-dropdown-btn,html[data-era="2019"] #content .filter-select{height:38px;background:transparent;border:1px solid var(--e-line);border-radius:3px;color:var(--e-sec);font:400 16px/18px var(--config-theme-text-font)}
+html[data-era="2019"] #content .filter-select{padding:0 8px 0 12px}
+html[data-era="2019"] :is(#rbx-body .input-dropdown-btn,#content .filter-select):hover{border-color:var(--e-text);color:var(--e-text)}
+/* Menus, popovers, modals, tooltips (SG-OCT: 4px menus/popovers with 0 0 8px shadow; modal 6px) */
+html[data-era="2019"] :is(.dropdown-menu,[role="listbox"],[role="menu"]){background:var(--e-panel);color:var(--e-text);border:0;border-radius:4px;box-shadow:0 0 8px 0 var(--e-shadow)}
+html[data-era="2019"] .dropdown-menu li a{padding:10px 6px;color:var(--e-sec);border-radius:0}
+html[data-era="2019"] :is(.dropdown-menu li a,[role="option"],[role="menuitem"]):hover{color:var(--e-text);background:var(--e-hover)}
+html[data-era="2019"] .popover{background:var(--e-panel);color:var(--e-text);border:0;border-radius:4px;box-shadow:0 0 8px 0 var(--e-shadow)}
+html[data-era="2019"] .modal-content{background:var(--e-panel);color:var(--e-text);border:1px solid rgba(0,0,0,.2);border-radius:6px}
+html[data-era="2019"] :is(.tooltip-inner,[role="tooltip"]){background:var(--e-tip);color:var(--e-text);border-radius:4px;box-shadow:0 0 8px 0 var(--e-shadow) /* approx: no dated 2019 tooltip */}
+
+/* Panels and tabs: square panels, 4px inset bar indicators (doc sec. 9, 13). Same look for the legacy .rbx-tab strips and Foundation tabs */
+html[data-era="2019"] .section-content{background:var(--e-panel);color:var(--e-text);border:0;border-radius:0;box-shadow:none}
+html[data-era="2019"] :is(.rbx-tabs-horizontal .nav-tabs,div[role=tablist]){background:var(--e-panel);border:0;border-radius:0}
+html[data-era="2019"] .rbx-tab .rbx-tab-heading{padding:12px 2%;line-height:100%;color:var(--e-sec);background:transparent;border:0;border-radius:0;transition:box-shadow .2s ease-in-out}
+html[data-era="2019"] button[role=tab]{border-bottom:0!important /* 2026 draws its underline inline */;color:var(--e-sec);font:500 16px/1 var(--config-theme-text-font);transition:box-shadow .2s ease-in-out}
+html[data-era="2019"] :is(.rbx-tab:hover .rbx-tab-heading,button[role=tab]:hover){box-shadow:inset 0 -4px 0 0 var(--e-line)}
+html[data-era="2019"] :is(.rbx-tab.active .rbx-tab-heading,button[role=tab][data-state=active]){color:var(--e-text);box-shadow:inset 0 -4px 0 0 var(--e-text)}
+html[data-era="2019"] .btn-toggle{width:40px;height:24px;border-radius:12px;padding:2px;background:var(--e-line)}
+html[data-era="2019"] .btn-toggle.on{background:#00b06f}
+html[data-era="2019"] .btn-toggle .toggle-flip{width:20px;height:20px;border-radius:10px;background:#fff}
+
+/* Vertical menus (Settings tabs, Inventory categories): 160px panel, 41px rows, 4px inset left bar (AccountSettings bundle; px DF366060) */
+html[data-era="2019"] .menu-vertical{background:var(--e-panel);border:0;border-radius:0}
+html[data-era="2019"] .menu-vertical li{margin:0;padding:0;background:none}
+html[data-era="2019"] .menu-vertical .menu-option .menu-option-content{height:auto;padding:9px 5px 9px 9px;line-height:23px;color:var(--e-sec);background:transparent;border-radius:0;box-shadow:none}
+html[data-era="2019"] .menu-vertical .menu-option .menu-option-content:hover{color:var(--e-text);background:transparent;box-shadow:inset 4px 0 0 0 var(--e-line)}
+html[data-era="2019"] .menu-vertical :is(.menu-option .menu-option-content.active,.menu-option.active>.menu-option-content){color:var(--e-text);background:transparent;box-shadow:inset 4px 0 0 0 var(--e-text)}
+html[data-era="2019"] .menu-vertical .font-caption-header{font:500 12px/23px var(--config-theme-text-font);color:inherit}
+
+/* Settings (/my/account). AccountSettings bundle: 160px tab column (margin-top 12px), content 12px beside it; DF366060: no panels, rows on the page bg */
+html[data-era="2019"] #user-account{max-width:970px /* approx: Settings content measured ~975px wide in the 1920px DF366060 shot */;margin-left:auto;margin-right:auto}
+/* .settings-left-navigation wraps both the tab list and the tab content, so only the list is sized */
+html[data-era="2019"] .settings-left-navigation{margin-top:12px}
+html[data-era="2019"] .settings-left-navigation>.menu-vertical{flex:none;width:160px;padding:0;margin:0}
+html[data-era="2019"] #settings-container .rbx-tab-content{margin-left:12px}
+html[data-era="2019"] .settings-container-v2 .container-header{margin:18px 0 6px /* approx: ~24px above "Personal" in DF366060 */}
+html[data-era="2019"] :is(.settings-v2-header h2,.setting-section-header,.settings-container-v2 section h3){font:700 20px/1.4 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2019"] .settings-text-field-container{margin:0}
+html[data-era="2019"] .account-settings-text-field{min-height:34px /* px DF366060 row pitch */;align-items:center}
+html[data-era="2019"] .account-info-inline-label{font:500 16px/1.5 var(--config-theme-text-font);color:var(--e-sec)}
+html[data-era="2019"] .settings-text-span-visible{font:500 16px/1.5 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2019"] .collapsible-user-input .label-desktop{padding-left:10px /* px DF366060: labels inset ~10px */}
+html[data-era="2019"] .passkey-upsell-banner{background:var(--e-panel);border:0;border-radius:0;padding:15px}
+html[data-era="2019"] #gender-selector{gap:0}
+html[data-era="2019"] .gender-button{height:38px;border:1px solid var(--e-line);border-radius:0;background:transparent;color:var(--e-text)}
+html[data-era="2019"] .gender-button+.gender-button{border-left-width:0}
+html[data-era="2019"] .settings-list-item-container{background:transparent;border:0;border-bottom:1px solid var(--e-line);border-radius:0;padding:12px 10px /* approx: 2019 Privacy tab layout unverified */}
+html[data-era="2019"] .settings-list-item-container:hover{background:var(--e-hover)}
+html[data-era="2019"] .setting-name{font:500 16px/1.5 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2019"] .settings-container-v2 .content-muted{color:var(--e-muted)}
+html[data-era="2019"] [data-testid="app-theme-card"]{background:var(--e-panel);border:1px solid var(--e-line);border-radius:0 /* approx: no 2019 equivalent; drawn as a square panel */}
+html[data-era="2019"] .rz-era-card{background:var(--e-panel);border-color:var(--e-line);border-radius:0}
+html[data-era="2019"] .rz-era-card:hover{border-color:var(--e-text)}
+
+/* Tiles: transparent cards, square unrounded thumbs on a tinted square, 16px/500 names, muted prices (SG-OCT .game-card, .item-card, .text-robux-tile; px games-20191001) */
+html[data-era="2019"] :is(.sdui-tile-image-container,.game-card-thumb-container){border-radius:0;background-color:var(--e-thumb)}
+html[data-era="2019"] :is(.sdui-tile-image-container img,.game-card-thumb,.game-card-thumb img){border-radius:0}
+html[data-era="2019"] .sdui-game-tile-primary{color:var(--e-text)}
+html[data-era="2019"] .sdui-game-tile-primary>div:not(.sdui-tile-image-container),html[data-era="2019"] .game-card-container .game-card-name{font-size:16px;font-weight:500;color:var(--e-text)}
+html[data-era="2019"] #catalog-react-container .catalog-revamp .catalog-item-container .item-card-thumb-container,html[data-era="2019"] .item-card-container .item-card-thumb-container{background:var(--e-thumb);border-radius:0}
+html[data-era="2019"] .item-card-thumb-container :is(.item-card-thumb,.thumbnail-2d-container){border-radius:0;background:transparent}
+html[data-era="2019"] .item-card-container .item-card-name{font-weight:500;color:var(--e-text)}
+html[data-era="2019"] .text-robux-tile{color:var(--e-muted);font-weight:500}
+/* Item page: details sit in one square panel with a bordered thumbnail; row labels 16px muted (miikart 2019E item page; SG-OCT .btn-buy-md) */
+html[data-era="2019"] #item-details-container .page-content>div>.clearfix:first-child{background:var(--e-panel);padding:15px}
+html[data-era="2019"] .thumbnail-holder{background:transparent;border:1px solid var(--e-line)}
+html[data-era="2019"] .item-info-row-container .row-label,html[data-era="2019"] .item-info-row-container .row-label *{font-size:16px;font-weight:400;color:var(--e-sec)}
+html[data-era="2019"] .reseller-buttons-container{align-items:center}
+
+/* Avatar editor: 2026 fixes the tab strip at 938px, which overflows the 1154px 2019 content; capped so the strip scrolls (its arrows) instead of the page */
+html[data-era="2019"] .right-panel :is(.right-wrapper-placeholder,.right-wrapper,.tab-wrapper,.avatar-tabs-scroller){max-width:100%}
+
+/* Footer sits on the page grey (SG-OCT: last .light-theme .container-footer rule; dark #191b1d) */
+html[data-era="2019"] .container-footer{background:var(--e-page);color:var(--e-text);border:0}
+html[data-era="2019"] .dark-theme .container-footer{background:var(--e-chrome)}
+html[data-era="2019"] .container-footer a{color:var(--e-text);font-weight:500}
+
+/* Count badges (left nav Messages/Friends, cart): SG-OCT themed .notification-blue = #393b3d on #f2f4f5 text (light), #fff with #232527 (dark); px DF253288 white badge */
+html[data-era="2019"] .cart-number{color:inherit!important}
+html[data-era="2019"] :is(.foundation-web-status-indicator,.cart-number-container){background:var(--e-text)!important;color:var(--e-page)!important;min-width:24px;padding:0 5px}
+
+/* Center the page column in the space beside the nav, as roblox.com did (owner: pages sat to the left) */
+html[data-era="2019"] #content{margin-left:auto!important;margin-right:auto!important}
+/* Live fix: Roblox's "Check out Plus Days" event banner (Navigation bundle: li>a>img built from <meta name="event-data" data-purple>) never shows */
+html[data-era="2019"] .left-nav li:has(>a>img){display:none}
+/* Trades filter chips: wrap instead of scrolling under a white fade (the 2026 pills overflowed the 970px column) */
+html[data-era="2019"] .trade-filter-chips-scroll{flex-wrap:wrap;gap:5px;overflow:visible}
+html[data-era="2019"] .trade-filter-chips-fade-end{display:none}
+html[data-era="2019"] .trade-filter-chips-scroll>button.radius-circle.height-800{padding:0 8px;font-size:14px}
+html[data-era="2019"] .legend-text{color:var(--e-sec)}
+html[data-era="2019"] .highcharts-axis-labels text{fill:var(--e-sec)!important /* Highcharts writes fill inline; #666 was unreadable on the dark panel */}

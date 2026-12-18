@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="81ad39fa-8079-661a-580b-485a12aa260a")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,435640,(e,i,t)=>{let a="/dashboard/creations/experiences/[id]/referral-reward-details";(window.__NEXT_P=window.__NEXT_P||[]).push([a,()=>e.r(286195)]),i.hot&&i.hot.dispose(function(){window.__NEXT_P.push([a])})},286195,e=>{"use strict";var i=e.i(785517),t=e.i(79187),a=e.i(138726),o=e.i(893882),r=e.i(968765);let s=()=>(0,i.jsx)(a.f,{children:(0,i.jsx)(r.f.ListDetailsContainer,{})});s.getPageLayout=e=>(0,o.f)(e,{title:(0,i.jsx)(t.c,{namespace:"CreatorDashboard.Navigation",translationKey:"Heading.ReferralRewards"})}),s.loggerConfig={rosId:"3501"},e.s(["default",0,s])}]);
+
+//# debugId=81ad39fa-8079-661a-580b-485a12aa260a
+//# sourceMappingURL=40jq79q9hi7xf.js.map

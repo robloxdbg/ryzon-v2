@@ -1,0 +1,30 @@
+@import url("/cdn/css/221ade875d1e8b815363ae697e20ceef32c90fffec39186f59d1cdc43f9b25c0-StyleGuide.css");
+.ryzon-rewards{margin:24px auto;max-width:960px;padding:0 16px}.ryzon-rewards h2{font-size:24px;font-weight:700}.ryzon-reward-list{border:1px solid #454650;border-radius:8px;padding:14px 16px;background:var(--color-surface-100,#f2f2f4)}.dark-theme .ryzon-reward-list{background:#191a1f}.ryzon-reward-row{display:grid;grid-template-columns:1fr 1fr 150px;gap:16px;align-items:center;min-height:54px}.ryzon-reward-row strong{font-size:24px}.ryzon-day-label{font-size:12px;width:max-content;padding:3px 8px;border-radius:15px;background:#30323b;color:#fff}.ryzon-reward-button{min-height:36px;border:0;border-radius:7px;padding:8px 18px;font-weight:600;cursor:pointer}.ryzon-reward-button:disabled{opacity:.5;cursor:default}.ryzon-economy-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.ryzon-rewards p{font-size:13px;margin-top:12px}.ryzon-discord{background:#335fff!important;color:#fff!important;min-width:285px}.ryzon-discord::before{content:'';display:inline-block;width:16px;height:16px;vertical-align:middle;margin-right:8px;background:currentColor;mask:url('/brand/discord.svg') center/contain no-repeat}@media(max-width:500px){.ryzon-reward-row{grid-template-columns:1fr 70px 110px;gap:6px}.ryzon-rewards{padding:0 8px}.ryzon-reward-row strong{font-size:21px}}
+
+.ryzon-discord-login{display:block;text-align:center;background:#272930!important;margin-top:12px;min-width:0}
+
+/* The captured SimpleModal always emits a neutral button, even when it has no label. */
+body:has(#tab-login) .modal-window .modal-buttons > .modal-button:empty{display:none}
+
+/* Membership tiles on the Robux page: outlined like the FAQ rows, content from the top, the claim button pinned to the bottom */
+[data-testid^="subscription-tile-"]{border:1px solid var(--color-extended-gray-300,#e6e7ea);justify-content:flex-start!important}
+.dark-theme [data-testid^="subscription-tile-"]{border-color:#454650}
+[data-testid^="subscription-tile-"]>:last-child{margin-top:auto}
+.rz-plus-mark{display:inline-block;width:20px;height:20px;margin-right:6px;vertical-align:-4px}
+
+/* Account settings: Social Networks (Discord) */
+
+/* Navigation setting dropdown */
+
+html .icon-robux-28x28{margin:4px!important;transform:scale(1.4);transform-origin:center}
+
+/* Backgrounds aren't square: fit the picture inside the thumbnail instead of letting it spill out */
+.item-details-thumbnail-container .thumbnail-holder{overflow:hidden}
+.item-details-thumbnail-container .thumbnail-span>img,.thumbnail-2d-container>img{width:100%!important;height:100%!important;object-fit:contain}
+
+/* Item cards: the restriction label sits 2px outside the card; clip it to the card's rounded corner so the worn overlay covers it all */
+.item-card-thumb-container{overflow:hidden}
+.item-card-thumb-container .item-card-thumb,.item-card-thumb-container .thumbnail-2d-container{width:100%!important;aspect-ratio:1/1;height:auto!important}
+
+/* Home: Recommended For You is two grids over one pool; the second has nothing when every game fits in the first. */
+[data-testid="sdui-collection-grid-wrapper-v2"]:not(:has(a, [data-testid*="skeleton"], [class*="shimmer"])) { display: none !important; }

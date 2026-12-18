@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="5e117c0c-7194-bf63-f622-6286eb52c086")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,583010,(e,t,i)=>{let o="/dashboard/ip";(window.__NEXT_P=window.__NEXT_P||[]).push([o,()=>e.r(131226)]),t.hot&&t.hot.dispose(function(){window.__NEXT_P.push([o])})},131226,e=>{"use strict";var t=e.i(785517),i=e.i(138726),o=e.i(174228),r=e.i(643766),s=e.i(315595),l=e.i(762395);let u=()=>{let e=(0,o.useRouter)(),{flatFeatures:i}=(0,l.f)();return(0,r.useEffect)(()=>{let t=null==i?void 0:i.find(e=>e.path);if(!t)return;let o=t.path;o&&e.replace(o)},[i,e]),(0,t.jsx)(s.f,{})};var d=e.i(862958);let n=()=>(0,t.jsx)(i.f,{children:(0,t.jsx)(u,{})});n.getPageLayout=e=>(0,t.jsx)(d.U,{children:e}),n.loggerConfig={rosId:"3515"},e.s(["default",0,n],131226)}]);
+
+//# debugId=5e117c0c-7194-bf63-f622-6286eb52c086
+//# sourceMappingURL=2db-y141k51me.js.map

@@ -1,0 +1,1465 @@
+{
+ "source": "research/arquivo/explore-api/20250224*_get-sorts_*.json (games removed)",
+ "sorts": [
+  {
+   "contentType": "Filters",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 504,
+   "primarySortId": 23,
+   "secondarySortId": 504,
+   "sortId": "filters_v4",
+   "sortDisplayName": "Popular on:",
+   "topicLayoutData": {},
+   "treatmentType": "Pills",
+   "filters": [
+    {
+     "filterId": "device_filter_v1",
+     "filterType": "device",
+     "filterDisplayName": "Device",
+     "filterOptions": [
+      {
+       "optionId": "all",
+       "optionDisplayName": "All devices"
+      },
+      {
+       "optionId": "low_end_phone",
+       "optionDisplayName": "Entry-level Phone"
+      },
+      {
+       "optionId": "high_end_phone",
+       "optionDisplayName": "Standard Phone"
+      },
+      {
+       "optionId": "low_end_tablet",
+       "optionDisplayName": "Entry-level Tablet"
+      },
+      {
+       "optionId": "high_end_tablet",
+       "optionDisplayName": "Standard Tablet"
+      },
+      {
+       "optionId": "computer",
+       "optionDisplayName": "Computer"
+      },
+      {
+       "optionId": "console",
+       "optionDisplayName": "Console"
+      },
+      {
+       "optionId": "vr",
+       "optionDisplayName": "VR"
+      }
+     ],
+     "defaultOptionId": "computer",
+     "selectedOptionId": "computer",
+     "filterLayoutData": {}
+    },
+    {
+     "filterId": "country_filter_v3",
+     "filterType": "country",
+     "filterDisplayName": "Location",
+     "filterOptions": [
+      {
+       "optionId": "all",
+       "optionDisplayName": "All Locations"
+      },
+      {
+       "optionId": "pt",
+       "optionDisplayName": "Portugal"
+      },
+      {
+       "optionId": "af",
+       "optionDisplayName": "Afghanistan"
+      },
+      {
+       "optionId": "ax",
+       "optionDisplayName": "Aland Islands"
+      },
+      {
+       "optionId": "al",
+       "optionDisplayName": "Albania"
+      },
+      {
+       "optionId": "dz",
+       "optionDisplayName": "Algeria"
+      },
+      {
+       "optionId": "as",
+       "optionDisplayName": "American Samoa"
+      },
+      {
+       "optionId": "ad",
+       "optionDisplayName": "Andorra"
+      },
+      {
+       "optionId": "ao",
+       "optionDisplayName": "Angola"
+      },
+      {
+       "optionId": "ai",
+       "optionDisplayName": "Anguilla"
+      },
+      {
+       "optionId": "aq",
+       "optionDisplayName": "Antarctica"
+      },
+      {
+       "optionId": "ag",
+       "optionDisplayName": "Antigua and Barbuda"
+      },
+      {
+       "optionId": "ar",
+       "optionDisplayName": "Argentina"
+      },
+      {
+       "optionId": "am",
+       "optionDisplayName": "Armenia"
+      },
+      {
+       "optionId": "aw",
+       "optionDisplayName": "Aruba"
+      },
+      {
+       "optionId": "ac",
+       "optionDisplayName": "Ascension Island"
+      },
+      {
+       "optionId": "au",
+       "optionDisplayName": "Australia"
+      },
+      {
+       "optionId": "at",
+       "optionDisplayName": "Austria"
+      },
+      {
+       "optionId": "az",
+       "optionDisplayName": "Azerbaijan"
+      },
+      {
+       "optionId": "bs",
+       "optionDisplayName": "Bahamas"
+      },
+      {
+       "optionId": "bh",
+       "optionDisplayName": "Bahrain"
+      },
+      {
+       "optionId": "bd",
+       "optionDisplayName": "Bangladesh"
+      },
+      {
+       "optionId": "bb",
+       "optionDisplayName": "Barbados"
+      },
+      {
+       "optionId": "by",
+       "optionDisplayName": "Belarus"
+      },
+      {
+       "optionId": "be",
+       "optionDisplayName": "Belgium"
+      },
+      {
+       "optionId": "bz",
+       "optionDisplayName": "Belize"
+      },
+      {
+       "optionId": "bj",
+       "optionDisplayName": "Benin"
+      },
+      {
+       "optionId": "bm",
+       "optionDisplayName": "Bermuda"
+      },
+      {
+       "optionId": "bt",
+       "optionDisplayName": "Bhutan"
+      },
+      {
+       "optionId": "bo",
+       "optionDisplayName": "Bolivia"
+      },
+      {
+       "optionId": "bq",
+       "optionDisplayName": "Bonaire, Saint Eustatius and Saba"
+      },
+      {
+       "optionId": "ba",
+       "optionDisplayName": "Bosnia and Herzegovina"
+      },
+      {
+       "optionId": "bw",
+       "optionDisplayName": "Botswana"
+      },
+      {
+       "optionId": "bv",
+       "optionDisplayName": "Bouvet Island"
+      },
+      {
+       "optionId": "br",
+       "optionDisplayName": "Brazil"
+      },
+      {
+       "optionId": "io",
+       "optionDisplayName": "British Indian Ocean Territory"
+      },
+      {
+       "optionId": "bn",
+       "optionDisplayName": "Brunei Darussalam"
+      },
+      {
+       "optionId": "bg",
+       "optionDisplayName": "Bulgaria"
+      },
+      {
+       "optionId": "bf",
+       "optionDisplayName": "Burkina Faso"
+      },
+      {
+       "optionId": "bi",
+       "optionDisplayName": "Burundi"
+      },
+      {
+       "optionId": "kh",
+       "optionDisplayName": "Cambodia"
+      },
+      {
+       "optionId": "cm",
+       "optionDisplayName": "Cameroon"
+      },
+      {
+       "optionId": "ca",
+       "optionDisplayName": "Canada"
+      },
+      {
+       "optionId": "cv",
+       "optionDisplayName": "Cape Verde"
+      },
+      {
+       "optionId": "ky",
+       "optionDisplayName": "Cayman Islands"
+      },
+      {
+       "optionId": "cf",
+       "optionDisplayName": "Central African Republic"
+      },
+      {
+       "optionId": "td",
+       "optionDisplayName": "Chad"
+      },
+      {
+       "optionId": "cl",
+       "optionDisplayName": "Chile"
+      },
+      {
+       "optionId": "cx",
+       "optionDisplayName": "Christmas Island"
+      },
+      {
+       "optionId": "cc",
+       "optionDisplayName": "Cocos Islands"
+      },
+      {
+       "optionId": "co",
+       "optionDisplayName": "Colombia"
+      },
+      {
+       "optionId": "km",
+       "optionDisplayName": "Comoros"
+      },
+      {
+       "optionId": "cg",
+       "optionDisplayName": "Congo"
+      },
+      {
+       "optionId": "cd",
+       "optionDisplayName": "Congo (DRC)"
+      },
+      {
+       "optionId": "ck",
+       "optionDisplayName": "Cook Islands"
+      },
+      {
+       "optionId": "cr",
+       "optionDisplayName": "Costa Rica"
+      },
+      {
+       "optionId": "hr",
+       "optionDisplayName": "Croatia"
+      },
+      {
+       "optionId": "cu",
+       "optionDisplayName": "Cuba"
+      },
+      {
+       "optionId": "cw",
+       "optionDisplayName": "Curaçao"
+      },
+      {
+       "optionId": "cy",
+       "optionDisplayName": "Cyprus"
+      },
+      {
+       "optionId": "cz",
+       "optionDisplayName": "Czech Republic"
+      },
+      {
+       "optionId": "dk",
+       "optionDisplayName": "Denmark"
+      },
+      {
+       "optionId": "dj",
+       "optionDisplayName": "Djibouti"
+      },
+      {
+       "optionId": "dm",
+       "optionDisplayName": "Dominica"
+      },
+      {
+       "optionId": "do",
+       "optionDisplayName": "Dominican Republic"
+      },
+      {
+       "optionId": "ec",
+       "optionDisplayName": "Ecuador"
+      },
+      {
+       "optionId": "eg",
+       "optionDisplayName": "Egypt"
+      },
+      {
+       "optionId": "sv",
+       "optionDisplayName": "El Salvador"
+      },
+      {
+       "optionId": "gq",
+       "optionDisplayName": "Equatorial Guinea"
+      },
+      {
+       "optionId": "er",
+       "optionDisplayName": "Eritrea"
+      },
+      {
+       "optionId": "ee",
+       "optionDisplayName": "Estonia"
+      },
+      {
+       "optionId": "et",
+       "optionDisplayName": "Ethiopia"
+      },
+      {
+       "optionId": "fk",
+       "optionDisplayName": "Falkland Islands (Malvinas)"
+      },
+      {
+       "optionId": "fo",
+       "optionDisplayName": "Faroe Islands"
+      },
+      {
+       "optionId": "fj",
+       "optionDisplayName": "Fiji"
+      },
+      {
+       "optionId": "fi",
+       "optionDisplayName": "Finland"
+      },
+      {
+       "optionId": "fr",
+       "optionDisplayName": "France"
+      },
+      {
+       "optionId": "gf",
+       "optionDisplayName": "French Guiana"
+      },
+      {
+       "optionId": "pf",
+       "optionDisplayName": "French Polynesia"
+      },
+      {
+       "optionId": "tf",
+       "optionDisplayName": "French Southern Territories"
+      },
+      {
+       "optionId": "ga",
+       "optionDisplayName": "Gabon"
+      },
+      {
+       "optionId": "gm",
+       "optionDisplayName": "Gambia"
+      },
+      {
+       "optionId": "ge",
+       "optionDisplayName": "Georgia"
+      },
+      {
+       "optionId": "de",
+       "optionDisplayName": "Germany"
+      },
+      {
+       "optionId": "gh",
+       "optionDisplayName": "Ghana"
+      },
+      {
+       "optionId": "gi",
+       "optionDisplayName": "Gibraltar"
+      },
+      {
+       "optionId": "gr",
+       "optionDisplayName": "Greece"
+      },
+      {
+       "optionId": "gl",
+       "optionDisplayName": "Greenland"
+      },
+      {
+       "optionId": "gd",
+       "optionDisplayName": "Grenada"
+      },
+      {
+       "optionId": "gp",
+       "optionDisplayName": "Guadeloupe"
+      },
+      {
+       "optionId": "gu",
+       "optionDisplayName": "Guam"
+      },
+      {
+       "optionId": "gt",
+       "optionDisplayName": "Guatemala"
+      },
+      {
+       "optionId": "gg",
+       "optionDisplayName": "Guernsey"
+      },
+      {
+       "optionId": "gn",
+       "optionDisplayName": "Guinea"
+      },
+      {
+       "optionId": "gw",
+       "optionDisplayName": "Guinea-Bissau"
+      },
+      {
+       "optionId": "gy",
+       "optionDisplayName": "Guyana"
+      },
+      {
+       "optionId": "ht",
+       "optionDisplayName": "Haiti"
+      },
+      {
+       "optionId": "hm",
+       "optionDisplayName": "Heard Island and the McDonald Islands"
+      },
+      {
+       "optionId": "va",
+       "optionDisplayName": "Holy See"
+      },
+      {
+       "optionId": "hn",
+       "optionDisplayName": "Honduras"
+      },
+      {
+       "optionId": "hk",
+       "optionDisplayName": "Hong Kong"
+      },
+      {
+       "optionId": "hu",
+       "optionDisplayName": "Hungary"
+      },
+      {
+       "optionId": "is",
+       "optionDisplayName": "Iceland"
+      },
+      {
+       "optionId": "in",
+       "optionDisplayName": "India"
+      },
+      {
+       "optionId": "id",
+       "optionDisplayName": "Indonesia"
+      },
+      {
+       "optionId": "ir",
+       "optionDisplayName": "Iran"
+      },
+      {
+       "optionId": "iq",
+       "optionDisplayName": "Iraq"
+      },
+      {
+       "optionId": "ie",
+       "optionDisplayName": "Ireland"
+      },
+      {
+       "optionId": "im",
+       "optionDisplayName": "Isle of Man"
+      },
+      {
+       "optionId": "il",
+       "optionDisplayName": "Israel"
+      },
+      {
+       "optionId": "it",
+       "optionDisplayName": "Italy"
+      },
+      {
+       "optionId": "ci",
+       "optionDisplayName": "Ivory Coast"
+      },
+      {
+       "optionId": "jm",
+       "optionDisplayName": "Jamaica"
+      },
+      {
+       "optionId": "jp",
+       "optionDisplayName": "Japan"
+      },
+      {
+       "optionId": "je",
+       "optionDisplayName": "Jersey"
+      },
+      {
+       "optionId": "jo",
+       "optionDisplayName": "Jordan"
+      },
+      {
+       "optionId": "kz",
+       "optionDisplayName": "Kazakhstan"
+      },
+      {
+       "optionId": "ke",
+       "optionDisplayName": "Kenya"
+      },
+      {
+       "optionId": "ki",
+       "optionDisplayName": "Kiribati"
+      },
+      {
+       "optionId": "kr",
+       "optionDisplayName": "South Korea"
+      },
+      {
+       "optionId": "xk",
+       "optionDisplayName": "Kosovo"
+      },
+      {
+       "optionId": "kw",
+       "optionDisplayName": "Kuwait"
+      },
+      {
+       "optionId": "kg",
+       "optionDisplayName": "Kyrgyzstan"
+      },
+      {
+       "optionId": "la",
+       "optionDisplayName": "Laos"
+      },
+      {
+       "optionId": "lv",
+       "optionDisplayName": "Latvia"
+      },
+      {
+       "optionId": "lb",
+       "optionDisplayName": "Lebanon"
+      },
+      {
+       "optionId": "ls",
+       "optionDisplayName": "Lesotho"
+      },
+      {
+       "optionId": "lr",
+       "optionDisplayName": "Liberia"
+      },
+      {
+       "optionId": "ly",
+       "optionDisplayName": "Libya"
+      },
+      {
+       "optionId": "li",
+       "optionDisplayName": "Liechtenstein"
+      },
+      {
+       "optionId": "lt",
+       "optionDisplayName": "Lithuania"
+      },
+      {
+       "optionId": "lu",
+       "optionDisplayName": "Luxembourg"
+      },
+      {
+       "optionId": "mo",
+       "optionDisplayName": "Macao"
+      },
+      {
+       "optionId": "mk",
+       "optionDisplayName": "Macedonia"
+      },
+      {
+       "optionId": "mg",
+       "optionDisplayName": "Madagascar"
+      },
+      {
+       "optionId": "mw",
+       "optionDisplayName": "Malawi"
+      },
+      {
+       "optionId": "my",
+       "optionDisplayName": "Malaysia"
+      },
+      {
+       "optionId": "mv",
+       "optionDisplayName": "Maldives"
+      },
+      {
+       "optionId": "ml",
+       "optionDisplayName": "Mali"
+      },
+      {
+       "optionId": "mt",
+       "optionDisplayName": "Malta"
+      },
+      {
+       "optionId": "mh",
+       "optionDisplayName": "Marshall Islands"
+      },
+      {
+       "optionId": "mq",
+       "optionDisplayName": "Martinique"
+      },
+      {
+       "optionId": "mr",
+       "optionDisplayName": "Mauritania"
+      },
+      {
+       "optionId": "mu",
+       "optionDisplayName": "Mauritius"
+      },
+      {
+       "optionId": "yt",
+       "optionDisplayName": "Mayotte"
+      },
+      {
+       "optionId": "mx",
+       "optionDisplayName": "Mexico"
+      },
+      {
+       "optionId": "fm",
+       "optionDisplayName": "Micronesia"
+      },
+      {
+       "optionId": "md",
+       "optionDisplayName": "Moldova"
+      },
+      {
+       "optionId": "mc",
+       "optionDisplayName": "Monaco"
+      },
+      {
+       "optionId": "mn",
+       "optionDisplayName": "Mongolia"
+      },
+      {
+       "optionId": "me",
+       "optionDisplayName": "Montenegro"
+      },
+      {
+       "optionId": "ms",
+       "optionDisplayName": "Montserrat"
+      },
+      {
+       "optionId": "ma",
+       "optionDisplayName": "Morocco"
+      },
+      {
+       "optionId": "mz",
+       "optionDisplayName": "Mozambique"
+      },
+      {
+       "optionId": "mm",
+       "optionDisplayName": "Myanmar"
+      },
+      {
+       "optionId": "na",
+       "optionDisplayName": "Namibia"
+      },
+      {
+       "optionId": "nr",
+       "optionDisplayName": "Nauru"
+      },
+      {
+       "optionId": "np",
+       "optionDisplayName": "Nepal"
+      },
+      {
+       "optionId": "nl",
+       "optionDisplayName": "Netherlands"
+      },
+      {
+       "optionId": "an",
+       "optionDisplayName": "Netherlands Antilles"
+      },
+      {
+       "optionId": "nc",
+       "optionDisplayName": "New Caledonia"
+      },
+      {
+       "optionId": "nz",
+       "optionDisplayName": "New Zealand"
+      },
+      {
+       "optionId": "ni",
+       "optionDisplayName": "Nicaragua"
+      },
+      {
+       "optionId": "ne",
+       "optionDisplayName": "Niger"
+      },
+      {
+       "optionId": "ng",
+       "optionDisplayName": "Nigeria"
+      },
+      {
+       "optionId": "nu",
+       "optionDisplayName": "Niue"
+      },
+      {
+       "optionId": "nf",
+       "optionDisplayName": "Norfolk Island"
+      },
+      {
+       "optionId": "mp",
+       "optionDisplayName": "Northern Mariana Islands"
+      },
+      {
+       "optionId": "no",
+       "optionDisplayName": "Norway"
+      },
+      {
+       "optionId": "om",
+       "optionDisplayName": "Oman"
+      },
+      {
+       "optionId": "pk",
+       "optionDisplayName": "Pakistan"
+      },
+      {
+       "optionId": "pw",
+       "optionDisplayName": "Palau"
+      },
+      {
+       "optionId": "ps",
+       "optionDisplayName": "Palestine"
+      },
+      {
+       "optionId": "pa",
+       "optionDisplayName": "Panama"
+      },
+      {
+       "optionId": "pg",
+       "optionDisplayName": "Papua New Guinea"
+      },
+      {
+       "optionId": "py",
+       "optionDisplayName": "Paraguay"
+      },
+      {
+       "optionId": "pe",
+       "optionDisplayName": "Peru"
+      },
+      {
+       "optionId": "ph",
+       "optionDisplayName": "Philippines"
+      },
+      {
+       "optionId": "pn",
+       "optionDisplayName": "Pitcairn Islands"
+      },
+      {
+       "optionId": "pl",
+       "optionDisplayName": "Poland"
+      },
+      {
+       "optionId": "pr",
+       "optionDisplayName": "Puerto Rico"
+      },
+      {
+       "optionId": "qa",
+       "optionDisplayName": "Qatar"
+      },
+      {
+       "optionId": "re",
+       "optionDisplayName": "Reunion"
+      },
+      {
+       "optionId": "ro",
+       "optionDisplayName": "Romania"
+      },
+      {
+       "optionId": "ru",
+       "optionDisplayName": "Russian Federation"
+      },
+      {
+       "optionId": "rw",
+       "optionDisplayName": "Rwanda"
+      },
+      {
+       "optionId": "bl",
+       "optionDisplayName": "Saint Barthelemy"
+      },
+      {
+       "optionId": "sh",
+       "optionDisplayName": "Saint Helena, Ascension and Tristan da Cunha"
+      },
+      {
+       "optionId": "kn",
+       "optionDisplayName": "Saint Kitts and Nevis"
+      },
+      {
+       "optionId": "lc",
+       "optionDisplayName": "Saint Lucia"
+      },
+      {
+       "optionId": "mf",
+       "optionDisplayName": "Saint Martin"
+      },
+      {
+       "optionId": "pm",
+       "optionDisplayName": "Saint Pierre and Miquelon"
+      },
+      {
+       "optionId": "vc",
+       "optionDisplayName": "Saint Vincent and the Grenadines"
+      },
+      {
+       "optionId": "ws",
+       "optionDisplayName": "Samoa"
+      },
+      {
+       "optionId": "sm",
+       "optionDisplayName": "San Marino"
+      },
+      {
+       "optionId": "st",
+       "optionDisplayName": "Sao Tome and Principe"
+      },
+      {
+       "optionId": "sa",
+       "optionDisplayName": "Saudi Arabia"
+      },
+      {
+       "optionId": "sn",
+       "optionDisplayName": "Senegal"
+      },
+      {
+       "optionId": "rs",
+       "optionDisplayName": "Serbia"
+      },
+      {
+       "optionId": "sc",
+       "optionDisplayName": "Seychelles"
+      },
+      {
+       "optionId": "sl",
+       "optionDisplayName": "Sierra Leone"
+      },
+      {
+       "optionId": "sg",
+       "optionDisplayName": "Singapore"
+      },
+      {
+       "optionId": "sx",
+       "optionDisplayName": "Sint Maarten"
+      },
+      {
+       "optionId": "sk",
+       "optionDisplayName": "Slovakia"
+      },
+      {
+       "optionId": "si",
+       "optionDisplayName": "Slovenia"
+      },
+      {
+       "optionId": "sb",
+       "optionDisplayName": "Solomon Islands"
+      },
+      {
+       "optionId": "so",
+       "optionDisplayName": "Somalia"
+      },
+      {
+       "optionId": "za",
+       "optionDisplayName": "South Africa"
+      },
+      {
+       "optionId": "gs",
+       "optionDisplayName": "South Georgia and the South Sandwich Islands"
+      },
+      {
+       "optionId": "ss",
+       "optionDisplayName": "South Sudan"
+      },
+      {
+       "optionId": "es",
+       "optionDisplayName": "Spain"
+      },
+      {
+       "optionId": "lk",
+       "optionDisplayName": "Sri Lanka"
+      },
+      {
+       "optionId": "sd",
+       "optionDisplayName": "Sudan"
+      },
+      {
+       "optionId": "sr",
+       "optionDisplayName": "Suriname"
+      },
+      {
+       "optionId": "sj",
+       "optionDisplayName": "Svalbard and Jan Mayen"
+      },
+      {
+       "optionId": "sz",
+       "optionDisplayName": "Eswatini"
+      },
+      {
+       "optionId": "se",
+       "optionDisplayName": "Sweden"
+      },
+      {
+       "optionId": "ch",
+       "optionDisplayName": "Switzerland"
+      },
+      {
+       "optionId": "sy",
+       "optionDisplayName": "Syria"
+      },
+      {
+       "optionId": "tw",
+       "optionDisplayName": "Taiwan"
+      },
+      {
+       "optionId": "tj",
+       "optionDisplayName": "Tajikistan"
+      },
+      {
+       "optionId": "tz",
+       "optionDisplayName": "Tanzania"
+      },
+      {
+       "optionId": "th",
+       "optionDisplayName": "Thailand"
+      },
+      {
+       "optionId": "tl",
+       "optionDisplayName": "Timor-leste"
+      },
+      {
+       "optionId": "tg",
+       "optionDisplayName": "Togo"
+      },
+      {
+       "optionId": "tk",
+       "optionDisplayName": "Tokelau"
+      },
+      {
+       "optionId": "to",
+       "optionDisplayName": "Tonga"
+      },
+      {
+       "optionId": "tt",
+       "optionDisplayName": "Trinidad and Tobago"
+      },
+      {
+       "optionId": "tn",
+       "optionDisplayName": "Tunisia"
+      },
+      {
+       "optionId": "tr",
+       "optionDisplayName": "Türkiye"
+      },
+      {
+       "optionId": "tm",
+       "optionDisplayName": "Turkmenistan"
+      },
+      {
+       "optionId": "tc",
+       "optionDisplayName": "Turks and Caicos Islands"
+      },
+      {
+       "optionId": "tv",
+       "optionDisplayName": "Tuvalu"
+      },
+      {
+       "optionId": "ug",
+       "optionDisplayName": "Uganda"
+      },
+      {
+       "optionId": "ua",
+       "optionDisplayName": "Ukraine"
+      },
+      {
+       "optionId": "ae",
+       "optionDisplayName": "United Arab Emirates"
+      },
+      {
+       "optionId": "gb",
+       "optionDisplayName": "United Kingdom"
+      },
+      {
+       "optionId": "us",
+       "optionDisplayName": "United States"
+      },
+      {
+       "optionId": "um",
+       "optionDisplayName": "United States Minor Outlying Islands"
+      },
+      {
+       "optionId": "uy",
+       "optionDisplayName": "Uruguay"
+      },
+      {
+       "optionId": "uz",
+       "optionDisplayName": "Uzbekistan"
+      },
+      {
+       "optionId": "vu",
+       "optionDisplayName": "Vanuatu"
+      },
+      {
+       "optionId": "ve",
+       "optionDisplayName": "Venezuela"
+      },
+      {
+       "optionId": "vn",
+       "optionDisplayName": "Vietnam"
+      },
+      {
+       "optionId": "vg",
+       "optionDisplayName": "British Virgin Islands"
+      },
+      {
+       "optionId": "vi",
+       "optionDisplayName": "U.S. Virgin Islands"
+      },
+      {
+       "optionId": "wf",
+       "optionDisplayName": "Wallis and Futuna"
+      },
+      {
+       "optionId": "eh",
+       "optionDisplayName": "Western Sahara"
+      },
+      {
+       "optionId": "ye",
+       "optionDisplayName": "Yemen"
+      },
+      {
+       "optionId": "zm",
+       "optionDisplayName": "Zambia"
+      },
+      {
+       "optionId": "zw",
+       "optionDisplayName": "Zimbabwe"
+      }
+     ],
+     "defaultOptionId": "pt",
+     "selectedOptionId": "all",
+     "filterLayoutData": {}
+    }
+   ]
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 238,
+   "primarySortId": 23,
+   "secondarySortId": 238,
+   "sortId": "Top_Trending_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Top Trending",
+   "topicLayoutData": {
+    "infoText": "Experiences with the largest increase in time spent over the past two weeks, sorted by their number of daily users. These experiences have at least 5,000 daily users, are within the top 10% of daily active users, or are among the top 30 most played experiences.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 239,
+   "primarySortId": 23,
+   "secondarySortId": 239,
+   "sortId": "Up_And_Coming_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Up-and-Coming",
+   "topicLayoutData": {
+    "infoText": "New experiences that users spent the most time in, that have the biggest relative increase in time spent over the last 2 weeks. These experiences have at least 5,000 daily users, are within the top 10% of daily active users, or are among the top 30 most played experiences.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 222,
+   "primarySortId": 23,
+   "secondarySortId": 222,
+   "sortId": "Fun_With_Friends_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Fun with Friends",
+   "topicLayoutData": {
+    "infoText": "Experiences with at least 5000 users daily, sorted by the proportion of time spent as groups of friends. These experiences have at least 5,000 daily users, are within the top 10% of daily active users, or are among the top 30 most played experiences.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 237,
+   "primarySortId": 23,
+   "secondarySortId": 237,
+   "sortId": "Top_Revisited_Existing_Users_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Top Revisited",
+   "topicLayoutData": {
+    "infoText": "Experiences sorted by the proportion of users who come back after a week. These experiences have at least 5,000 daily users, are within the top 10% of daily active users, or are among the top 30 most played experiences.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 241,
+   "primarySortId": 23,
+   "secondarySortId": 241,
+   "sortId": "Top_Earning_L7RS_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Top Earning",
+   "topicLayoutData": {
+    "infoText": "Experiences  sorted by total robux spent in the last 7 days. These experiences have at least 5,000 daily users, are within the top 10% of daily active users, or are among the top 30 most played experiences.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 669,
+   "primarySortId": 23,
+   "secondarySortId": 669,
+   "sortId": "Top_Paid_V5",
+   "sortDisplayName": "Top Paid Access",
+   "subtitle": "Results for all devices and locations",
+   "topicLayoutData": {
+    "infoText": "Paid access experiences sorted by daily revenue.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 223,
+   "primarySortId": 23,
+   "secondarySortId": 223,
+   "sortId": "Most_engaging_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Most Popular",
+   "topicLayoutData": {
+    "infoText": "Top experiences sorted by daily users. These experiences have at least 5,000 daily users, are within the top 10% of daily active users, or are among the top 30 most played experiences.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 670,
+   "primarySortId": 23,
+   "secondarySortId": 670,
+   "sortId": "Top_Rated_V5",
+   "sortDisplayName": "Top Rated",
+   "subtitle": "Results for all devices and locations",
+   "topicLayoutData": {
+    "infoText": "Experiences with at least 5000 users daily, that have both a high number and proportion of likes.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 668,
+   "primarySortId": 23,
+   "secondarySortId": 668,
+   "sortId": "Trending_Music_Experiences_V4",
+   "sortDisplayName": "Trending Music Experiences",
+   "subtitle": "Discover more music. {linkStart}See Music Top 100{linkEnd}",
+   "topicLayoutData": {
+    "infoText": "Music experiences with at least 2500 users daily that have the biggest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled",
+    "subtitleLinkPath": "https://music.roblox.com/charts"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 651,
+   "primarySortId": 23,
+   "secondarySortId": 651,
+   "sortId": "Genre_V1_Trending_in_Action_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Action",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 652,
+   "primarySortId": 23,
+   "secondarySortId": 652,
+   "sortId": "Genre_V1_Trending_in_Adventure_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Adventure",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 654,
+   "primarySortId": 23,
+   "secondarySortId": 654,
+   "sortId": "Genre_V1_Trending_in_Entertainment_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Entertainment",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 655,
+   "primarySortId": 23,
+   "secondarySortId": 655,
+   "sortId": "Genre_V1_Trending_in_Obby_And_Platformer_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Obby & Platformer",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 656,
+   "primarySortId": 23,
+   "secondarySortId": 656,
+   "sortId": "Genre_V1_Trending_in_Party_And_Casual_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Party & Casual",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 657,
+   "primarySortId": 23,
+   "secondarySortId": 657,
+   "sortId": "Genre_V1_Trending_in_Puzzle_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Puzzle",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 658,
+   "primarySortId": 23,
+   "secondarySortId": 658,
+   "sortId": "Genre_V1_Trending_in_RPG_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in RPG",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 659,
+   "primarySortId": 23,
+   "secondarySortId": 659,
+   "sortId": "Genre_V1_Trending_in_Roleplay_And_Avatar_Sim_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Roleplay & Avatar Sim",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 660,
+   "primarySortId": 23,
+   "secondarySortId": 660,
+   "sortId": "Genre_V1_Trending_in_Shooter_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Shooter",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 661,
+   "primarySortId": 23,
+   "secondarySortId": 661,
+   "sortId": "Genre_V1_Trending_in_Shopping_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Shopping",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 662,
+   "primarySortId": 23,
+   "secondarySortId": 662,
+   "sortId": "Genre_V1_Trending_in_Simulation_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Simulation",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 663,
+   "primarySortId": 23,
+   "secondarySortId": 663,
+   "sortId": "Genre_V1_Trending_in_Social_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Social",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 664,
+   "primarySortId": 23,
+   "secondarySortId": 664,
+   "sortId": "Genre_V1_Trending_in_Sports_And_Racing_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Sports & Racing",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 665,
+   "primarySortId": 23,
+   "secondarySortId": 665,
+   "sortId": "Genre_V1_Trending_in_Strategy_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Strategy",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 666,
+   "primarySortId": 23,
+   "secondarySortId": 666,
+   "sortId": "Genre_V1_Trending_in_Survival_V4",
+   "appliedFilters": "device=computer,age=all,country=all",
+   "sortDisplayName": "Trending in Survival",
+   "topicLayoutData": {
+    "infoText": "Top 10% of experiences under this genre that have the largest relative increase in time spent over the last 2 weeks.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 219,
+   "primarySortId": 23,
+   "secondarySortId": 219,
+   "sortId": "More_When_You_Subscribe_V4",
+   "sortDisplayName": "More When You Subscribe",
+   "subtitle": "Results for all devices and locations",
+   "topicLayoutData": {
+    "infoText": "Experiences with at least 5000 users daily, sorted by time spent from users with subscriptions.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  },
+  {
+   "contentType": "Games",
+   "gameSetTypeId": 23,
+   "gameSetTargetId": 218,
+   "primarySortId": 23,
+   "secondarySortId": 218,
+   "sortId": "Learn_And_Explore_V4",
+   "sortDisplayName": "Learn & Explore",
+   "subtitle": "Results for all devices and locations",
+   "topicLayoutData": {
+    "infoText": "Experiences with learning elements that inspire your creativity and critical thinking.",
+    "playButtonStyle": "Disabled"
+   },
+   "treatmentType": "Carousel"
+  }
+ ]
+}

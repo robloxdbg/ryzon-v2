@@ -1,0 +1,21 @@
+__turbopack_load_page_chunks__("/dashboard/license-manager/agreements/[agreementId]", [
+  "static/chunks/3aoca-_eog-r1.js",
+  "static/chunks/2p-ini7bc065-.js",
+  "static/chunks/2xezjitmhsi-q.js",
+  "static/chunks/2tbpe4i0piwij.js",
+  "static/chunks/3zfzeod6f9jr5.js",
+  "static/chunks/3n-jcp5qnk-wa.js",
+  "static/chunks/2tf10gxxbs2s_.js",
+  "static/chunks/3qqik2kfx13tx.js",
+  "static/chunks/1pciuq0zuxkra.js",
+  "static/chunks/2peg_t-lpdgke.js",
+  "static/chunks/38_x0sgujeib9.js",
+  "static/chunks/1vetafy22y7p7.js",
+  "static/chunks/3i66g1eakbx88.js",
+  "static/chunks/3_wzh4k26s3ng.js",
+  "static/chunks/41_4wbtc94u1p.js",
+  "static/chunks/3x355821yg2y5.js",
+  "static/chunks/216m5pqgqd3bz.js",
+  "static/chunks/2t8pcr14yyi8z.js",
+  "static/chunks/turbopack-3gin67rhl7f4i.js"
+])

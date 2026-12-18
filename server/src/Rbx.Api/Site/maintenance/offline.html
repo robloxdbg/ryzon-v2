@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Ryzon</title>
+        <link href="/brand/favicon.png" rel="icon">
+        <meta name="robots" content="noindex">
+        <style type="text/css">
+            html {
+                height: 100%;
+            }
+
+            body {
+                background-color: #232527;
+                color: #fff;
+                font-family: 'Builder Sans','Source Sans Pro',sans-serif;
+                height: auto;
+                margin: 0;
+                min-width: 320px;
+                text-align: center;
+                overflow: hidden;
+                background-image: url("/brand/maintenance-bg.jpg");
+                background-repeat: no-repeat;
+                background-size: cover;
+                background-position: center center;
+            }
+
+            body a {
+                color: #fff;
+            }
+
+            .content {
+                position: relative;
+                height: 100%;
+                text-align: center;
+            }
+
+            .container {
+                width: 67.5%;
+                max-width: 960px;
+                min-width: 320px;
+                height: 480px;
+                margin: auto;
+                position: absolute;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                right: 0;
+            }
+
+            .header {
+                position: absolute;
+                width: 100%;
+            }
+
+            .maintenance-logo {
+                width: 244px;
+                margin: 0 auto;
+                padding: 48px
+            }
+
+            .maintenance-center-container {
+                display: table;
+                width: 100%;
+                height: 100%;
+            }
+
+            .maintenance-center {
+                display: table-cell;
+                vertical-align: middle;
+            }
+
+            .maintenance-title {
+                font-size: 36px;
+                font-weight: 700;
+                line-height: 1.2em;
+                padding-bottom: 12px;
+            }
+
+            .maintenance-subtitle {
+                font-size: 16px;
+            }
+
+            .maintenance-status {
+                padding: 48px;
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                left: 0;
+            }
+
+            .maintenance-footer {
+                position: absolute;
+                bottom: 0;
+                padding-bottom: 50px;
+                width: 100%;
+                text-align: center;
+            }
+            @font-face {
+                font-family: Builder Sans;
+                src: url(/brand/fonts/BuilderSans-Regular.woff2) format("woff2");
+                font-weight: 400;
+                font-style: normal
+            }
+
+            @font-face {
+                font-family: Builder Sans;
+                src: url(/brand/fonts/BuilderSans-Medium.woff2) format("woff2");
+                font-weight: 500;
+                font-style: normal
+            }
+
+            @font-face {
+                font-family: Builder Sans;
+                src: url(/brand/fonts/BuilderSans-Bold.woff2) format("woff2");
+                font-weight: 700;
+                font-style: normal
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="content">
+                <div class="header">
+                    <a href="/"><img src="/brand/wordmark.png" alt="Ryzon" class="maintenance-logo" id="logo"></a>
+                </div>
+
+                <div class="maintenance-center-container">
+                    <div class="maintenance-center">
+                        <div class="maintenance-title">We'll Be Back Soon</div>
+                        <div class="maintenance-subtitle">
+                            <p>Thanks for your patience.</p>
+                            <p>We are working to get back online as soon as possible.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="maintenance-status">Please visit our <a href="[[DISCORD]]" target="_blank" rel="noopener">Discord server</a> for more information.</div>
+            </div>
+        </div>
+        <div class="maintenance-footer">Ryzon is not affiliated with Roblox Corporation.</div>
+        <script type="text/javascript">
+            // Refresh the page periodically to wait for the site to come back online
+            window.onload = function () {
+                window.setTimeout(function() {
+                    // Apply datetime to URL, to bust caches applied by some browsers, which leads to an infinite redirect loop.
+                    var cacheBuster = new Date();
+                    window.location.href = "/?_=" + cacheBuster.getTime();
+                }, 30000);
+            };
+        </script>
+    </body>
+</html>

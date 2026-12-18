@@ -1,0 +1,22 @@
+__turbopack_load_page_chunks__("/dashboard/creations/experiences/[id]/communication-settings", [
+  "static/chunks/0lc3f41w2iiy7.js",
+  "static/chunks/26lyjar4v-eai.js",
+  "static/chunks/2tbpe4i0piwij.js",
+  "static/chunks/2xezjitmhsi-q.js",
+  "static/chunks/2zlunfoh5rpir.js",
+  "static/chunks/3zfzeod6f9jr5.js",
+  "static/chunks/3b7nm68cnav68.js",
+  "static/chunks/259wqe1ns_xft.js",
+  "static/chunks/0iaag3cccdfbv.js",
+  "static/chunks/44ev7jw6nsv6f.js",
+  "static/chunks/0wcywkc3mt53g.js",
+  "static/chunks/3i66g1eakbx88.js",
+  "static/chunks/3whmpj3obd5vi.js",
+  "static/chunks/31jsuu_np0-g-.js",
+  "static/chunks/2xk472lnq7ggd.js",
+  "static/chunks/0_u1kkuzpi0q2.js",
+  "static/chunks/19-vll7l-gsmg.js",
+  "static/chunks/1k27djd6ba_ei.js",
+  "static/chunks/16lqaybzzl61c.js",
+  "static/chunks/turbopack-127-h723n_4n2.js"
+])

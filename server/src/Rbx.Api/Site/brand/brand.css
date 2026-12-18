@@ -1,0 +1,57 @@
+.icon-logo, .icon-logo-r, .icon-logo-r-95 { background-image: url(/brand/mark.png) !important; background-size: contain !important; background-repeat: no-repeat !important; background-position: center !important; }
+.icon-logo { background-image: url(/brand/wordmark.png) !important; }
+.light-theme .icon-logo, .light-theme .icon-logo-r, .light-theme .icon-logo-r-95 { filter: brightness(0); }
+@font-face{font-family:'RyzonIcons';src:url('/brand/ryzon-icons.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+.ryzon-icon{font-family:'RyzonIcons'!important;font-style:normal;font-weight:400;line-height:1;speak:never}
+/* staff badge: painted like every built-in icon (CSS mask fed by --svg); the viewBox frames the shape at 26/32 of the box, as Roblox's 32-unit icons do */
+.icon-filled-tilt,.icon-regular-tilt{--svg:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27-30.25%20-30.5%20315%20315%27%20width%3D%27256%27%20height%3D%27256%27%3E%3Cg%20transform%3D%22translate%280%20256%29%20scale%281%20-1%29%22%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M55.5%20256.0%20L254.5%20202.0%20L201.5%202.0%20L194.0%202.5%20L0.0%2054.5%20Z%20M121.5%2070.0%20L135.5%20122.0%20L139.5%20130.0%20L145.0%20135.5%20L150.0%20137.5%20L164.0%20137.5%20L175.0%20133.5%20L185.5%20174.0%20L175.0%20176.5%20L165.0%20176.5%20L155.0%20174.5%20L147.0%20170.5%20L149.5%20181.0%20L148.0%20182.5%20L106.0%20193.5%20L75.5%2082.0%20L121.5%2070.0%20Z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E")!important}
+
+/* The app icon in the download prompts ("Download Ryzon to play...") */
+.app-icon-bluebg{background-image:url(/brand/app-icon.png)!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center!important}
+
+/* Classic app theme: the outlined Ryzon logo in the header (coloured, so no light-theme blackening). */
+.theme-classic .icon-logo, .theme-classic.light-theme .icon-logo, .theme-classic .light-theme .icon-logo { background-image: url(/brand/classic-wordmark.png) !important; filter: none !important; }
+/* Classic keeps the full wordmark at every width instead of dropping to the small glyph. */
+.theme-classic .rbx-header .icon-logo { display: block !important; background-size: contain !important; background-position: left center !important; }
+.theme-classic .rbx-header .icon-logo-r, .theme-classic .rbx-header .nav-logo-glyph { display: none !important; }
+.theme-classic .rbx-header .rbx-navbar-header { width: auto; max-width: none; }
+/* Profile: Roblox caps the column at 970px and centres it in the space beside the 289px left nav (container-main keeps
+   its left-nav margin at every width, as on roblox.com signed in: at 1920px the column starts at x=612). */
+body[data-internal-page-name="Profile"] #content.content { max-width: 970px; margin: 0 auto; padding-top: 24px; }
+/* The legacy profile page (no page name) keeps the same 970px column. */
+.content:has(> .profile-container) { max-width: 970px !important; margin-left: auto !important; margin-right: auto !important; }
+/* Footer links keep their size and weight on hover/focus (the stock rule bumps them to 18px, which reads as a font change in themes). */
+.footer .text-footer-nav:hover, .footer .text-footer-nav:focus, .footer .footer-button-link:hover, .footer .footer-button-link:focus { font-size: 16px !important; font-weight: 400 !important; font-family: inherit !important; }
+
+/* Verified badge: the check must stay white in every theme (some placements inherit a dark content color). */
+.icon-filled-verified-check,.icon-filled-verified-check::before{color:#fff!important;fill:#fff!important}
+/* ...and its plate blue: 2019-2024 set the accent colour it takes to grey (light) or white (dark), which made it a blank white tile. */
+html:is([data-era="2019"],[data-era="2020"],[data-era="2021"],[data-era="2022"],[data-era="2023"],[data-era="2024"]) .icon-filled-verified-backplate{color:#0066ff}
+
+/* Footer: one fixed, centered row (Discord, Redeem, Your Privacy Choices) on every page. */
+.footer ul.footer-links{display:flex!important;flex-wrap:wrap;justify-content:center!important;align-items:center;gap:8px 28px;margin:0 auto!important;padding:24px 0!important;list-style:none;width:100%}
+.footer ul.footer-links>li{margin:0!important;padding:0!important;float:none!important;width:auto!important}
+.footer ul.footer-links .text-footer-nav,.footer ul.footer-links .footer-button-link{font-size:16px!important;font-weight:400!important;line-height:24px!important;text-transform:none!important;letter-spacing:normal!important;font-family:inherit!important;padding:0!important;background:none!important;border:0!important;display:inline-flex;align-items:center;gap:6px;color:inherit}
+
+/* Search pages (communities/users/games): inset and centre the content column like Roblox. */
+.container-main > .content:has(.container-header.see-all-container-header){padding-left:24px!important;padding-right:24px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box}
+
+.group-foundation-tabs{display:flex!important}
+.group-foundation-tabs>.group-tab{flex:1 1 0!important;float:none!important;width:auto!important;text-align:center}
+.group-foundation-tabs,.group-foundation-tabs>.group-tab{background:transparent!important}
+.content:has(.configure-group){justify-content:flex-start!important}
+.content:has(.configure-group)>.ng-scope{flex:1 1 auto;width:100%;min-width:0}
+@media (min-width:768px){.menu-dropdown-container{display:none!important}}
+
+/* Two-step verification card: Ryzon offers None and Discord (the card's Email slot); the authenticator, SMS and security-key cards are not provided. */
+.two-step-radio-interface .section-content:has([data-testid="authenticator-app-content"]),
+.two-step-radio-interface .section-content:has([data-testid="sms-content"]),
+.two-step-radio-interface .section-content:has([data-testid="security-key-content"]),
+.two-step-radio-interface .section-content:has([data-testid="security-key-and-authenticator-content"]),
+[data-testid="recovery-codes-section"]{display:none!important}   /* recovery codes live in the Authenticator app card (addons/settings/security-panel.js) */
+
+/* Home game grids: the SDUI script sizes grid-auto-rows from expected tile metrics, which come out a few px short and
+   let #content (overflow:clip) cut off the rating line under the last row. Size rows to the tiles instead. */
+.grid:has(> * .sdui-game-tile){grid-auto-rows:auto!important}
+/* Profile: the 2D/3D button has no fill of its own and disappears on a background picture. */
+.currently-wearing-avatar-with-background:has(.profile-avatar-background-with-image) .avatar-toggle-button button{background-color:var(--color-surface-0)!important}

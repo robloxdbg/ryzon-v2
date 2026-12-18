@@ -1,0 +1,31 @@
+/* Settings › Browser preferences › Profile style (style-profile.js). Controls use Foundation's classes and colour tokens,
+   so light/dark and every Website year restyle them like the rest of the page; this only lays them out. */
+[data-rz-section="profile-style"] .rz-ps { display: flex; flex-direction: column; gap: 20px; }
+[data-rz-section="profile-style"] .rz-ps-previews { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* Fixed light and dark surfaces (Roblox 2026 light/dark page colours), so the preview shows both whatever theme you use. */
+[data-rz-section="profile-style"] .rz-ps-preview { border: 1px solid rgba(127,127,127,.3); overflow-wrap: anywhere; min-width: 0; }
+[data-rz-section="profile-style"] .rz-ps-light { background: #FFFFFF; color: #393B3D; }
+[data-rz-section="profile-style"] .rz-ps-dark { background: #191A1F; color: #E4E5E8; }
+[data-rz-section="profile-style"] .rz-ps-plabel, [data-rz-section="profile-style"] .rz-ps-puser { font-size: 12px; opacity: .7; }
+[data-rz-section="profile-style"] .rz-ps-pname { font-size: 24px; line-height: 1.25; font-weight: 700; }
+[data-rz-section="profile-style"] .rz-ps-pbio { font-size: 14px; line-height: 1.45; }
+[data-rz-section="profile-style"] .rz-ps-pbio { white-space: pre-wrap; max-height: 6.5em; overflow: hidden; }
+/* A static custom font is drawn as designed, never faux-bolded (its face is declared for every weight). */
+[data-rz-section="profile-style"] [style*="rzpf-"] { font-synthesis: none; }
+[data-rz-section="profile-style"] .rz-ps-color input[type=color] { width: 40px; height: 40px; padding: 2px; border: 1px solid var(--color-stroke-default, rgba(127,127,127,.35)); border-radius: 8px; background: none; cursor: pointer; flex: none; }
+[data-rz-section="profile-style"] .rz-ps-text { flex: 1 1 auto; min-width: 0; max-width: 220px; font-family: inherit; }
+[data-rz-section="profile-style"] .rz-ps-text[aria-invalid=true] { border-color: var(--color-system-alert, #d63c3c); }
+[data-rz-section="profile-style"] .rz-ps-error { color: var(--color-system-alert, #d63c3c); }
+[data-rz-section="profile-style"] .rz-ps-ok { color: var(--color-system-success, #1f9d55); }
+[data-rz-section="profile-style"] .rz-ps-field { position: relative; max-width: 420px; }
+[data-rz-section="profile-style"] .rz-ps-menu { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 1050; }
+[data-rz-section="profile-style"] .rz-ps-search { font-family: inherit; }
+[data-rz-section="profile-style"] .rz-ps-options { max-height: 320px; overflow-y: auto; }
+[data-rz-section="profile-style"] .rz-ps-options [role=option] .foundation-web-menu-item-title { font-size: 18px; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; }
+[data-rz-section="profile-style"] .rz-ps-options [role=option][aria-selected="true"] { background: var(--color-state-selected, rgba(127,127,127,.15)); }
+[data-rz-section="profile-style"] .rz-ps-options [role=option][aria-selected="true"]::after { content: "✓"; margin-left: auto; padding-left: 8px; }
+[data-rz-section="profile-style"] .rz-ps-value { font-size: 17px; }
+[data-rz-section="profile-style"] .rz-ps-locked .rz-ps-row { opacity: .55; }
+[data-rz-section="profile-style"] button:disabled, [data-rz-section="profile-style"] input:disabled { cursor: not-allowed; }
+[data-rz-section="profile-style"] .rz-ps-save:disabled { opacity: .5; }
+@media (max-width: 600px) { [data-rz-section="profile-style"] .rz-ps-previews { grid-template-columns: 1fr; } [data-rz-section="profile-style"] .rz-ps-text { max-width: none; } }

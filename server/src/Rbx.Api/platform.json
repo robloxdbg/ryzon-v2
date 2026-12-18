@@ -1,0 +1,102 @@
+{
+  "_comment": "Server-side answers for the page's configuration services. behaviors -> /universal-app-configuration/v1/behaviors/{name}/content; experiments -> product-experimentation-platform layer parameters. Anything not listed answers 'not configured' and the page uses its built-in defaults.",
+  "behaviors": {
+    "web-rename-friends": {
+      "renameFriendsToConnections": false
+    },
+    "group-details-ui": {
+      "displayShout": true,
+      "displayDescription": true,
+      "displayMembers": true,
+      "displayWall": true,
+      "displayRank": true,
+      "checkGroupOrigin": false,
+      "displayGroupForums": true,
+      "displayGroupEvents": true,
+      "displayGroupAnnouncements": true,
+      "displayMarketplaceEmbed": true,
+      "isGroupVerificationRequiredToJoin": true,
+      "displayGroupAnnouncementPublishing": true,
+      "isGracefulDegradationEnabled": false,
+      "isRichTextEnabled": false,
+      "isMemberListVisibilityEnforced": true,
+      "isHideCommentButtonVisible": true,
+      "checkTwoWayCommunicationsUpsell": "Completed",
+      "displayOptionalAnnouncementNotificationsCheckbox": true,
+      "eligibleForReadingTwoWayCommunications": "Eligible",
+      "eligibleForWritingTwoWayCommunications": "Eligible",
+      "displayRoleColor": true,
+      "eligibleForRestrictedCommunications": "Eligible",
+      "displayLegacyAutoAssignRoleBanner": false,
+      "legacyAutoAssignRoleCutoffDate": "2026-10-19"
+    },
+    "configure-group-ui": {
+      "displayGroupFundsAndRobuxIcon": true,
+      "displayPlayerUsername": true,
+      "displayGroupForumsConfiguration": true,
+      "displayJoinRequirementsSetting": true,
+      "displayUploadGroupIcon": true,
+      "displayGroupPrivacySettings": true,
+      "displayGroupBans": true,
+      "displayGroupRolesSynced": true,
+      "systemGroupMessage": "",
+      "displayContentModerationConfiguration": true,
+      "isGroupVerificationRequiredToJoin": true,
+      "displayAccountTenureVerification": true,
+      "displaySlowmodeConfiguration": true,
+      "displayForumCategoryPermissionsConfiguration": true,
+      "displayCoverPhotoUpload": true,
+      "displayMemberListVisibilityConfiguration": true,
+      "useGroupAuditLogDisplayNamesForUser": true,
+      "displayForumCategoryOrderConfiguration": true,
+      "disableSocialLinkCreation": false,
+      "enforceAgeVerificationForSocialLinks": true,
+      "hideSocialLinksSection": false,
+      "displayConfigureGroupMembersV2": true,
+      "displaySetRoleColorConfiguration": true,
+      "allowDeleteRoleSetWithUsers": true,
+      "displayGroupAnalyticsConfiguration": true,
+      "displayAutoAssignRoleDeleteWarning": true
+    }
+  },
+  "experiments": {
+    "Social.Profile": {
+      "isWebProfileBackgroundEnabled": true
+    },
+    "Social.Friends": {
+      "enableAddFriendsTileOnWeb": true,
+      "enableNewFriendRequestsBadge": true,
+      "friend_recommendation_source": "frequents"
+    },
+    "Website.Homepage": {
+      "IsHomeSduiV2Enabled": true
+    },
+    "Social.CommunityPage": {
+      "generatedExperimentVariantDistributionVariable": 1,
+      "hideEmptyCommunityTabs": true,
+      "showGroupsListRedesign": true,
+      "showMembersListModalRedesign": true
+    },
+    "Accounts.AccountSwitcher": {
+      "isAccountSwitcherEnabled": true,
+      "isFoundationAccountSwitcherListEnabled": true
+    },
+    "Website.Login": {
+      "IsLoginBackgroundImageEnabled": true,
+      "LoginBackgroundClass": "marketing-background-1",
+      "UseLocalizedLoginBackground": true
+    }
+  },
+  "chat": {
+    "_comment": "Messages containing any of these terms (case-insensitive) are rejected; the sender sees 'Your message was moderated and not sent.' Replace the example with your own list.",
+    "blockedTerms": [
+      "exampleblockedterm"
+    ]
+  },
+  "home": {
+    "_comment": "Experience ids shown in the Home 'Sponsored' row (operator-curated; there is no ad purchasing system). Empty = no Sponsored row.",
+    "sponsoredExperienceIds": [],
+    "_curatedComment": "The home page's curated row (Roblox's 'Standout Games'): experience ids, each with an optional badge on its tile ('Hot Now', 'New', 'Event'). Empty = no curated row.",
+    "curated": { "title": "Standout Games", "description": "", "items": [] }
+  }
+}

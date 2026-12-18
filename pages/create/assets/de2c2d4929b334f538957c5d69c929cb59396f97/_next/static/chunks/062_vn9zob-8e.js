@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="e8043788-41ab-52a1-db0e-968b7dbcb3e7")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,955083,i=>{"use strict";var e=i.i(79187);i.s(["f",0,function(i,t){return(0,e.K)(i,t)}])},686244,i=>{"use strict";var e=i.i(785517),t=i.i(79187),n=i.i(401263),s=i.i(955083),r=i.i(730530),o=i.i(493924),l=i.i(881670);let u=()=>{let{translate:i}=(0,n.f)((0,t.A)()),s=i((0,r.Q)("Title.StudioEmptyUnsaved",l.f.UniverseConfigAndExperimentation)),u=i((0,r.Q)("Description.StudioEmptyUnsaved",l.f.UniverseConfigAndExperimentation));return(0,e.jsx)("div",{className:"size-full relative",children:(0,e.jsx)(o.U,{illustration:"signin",title:s,description:u})})},a=(0,s.f)(()=>(0,e.jsx)(u,{}),[l.f.UniverseConfigAndExperimentation]);i.s(["default",0,a])},413964,function(i){i.n(i.i(686244))}]);
+
+//# debugId=e8043788-41ab-52a1-db0e-968b7dbcb3e7
+//# sourceMappingURL=2suvjojj81rcr.js.map

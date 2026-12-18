@@ -1,0 +1,215 @@
+/* Website year 2020: Roblox web, mid-June 2020 (StyleGuide 161bef34, captured 20200615; same values Jan-Dec 2020).
+   Sources: docs/era/2020.md (SG06/NAV09/NAV12, DF904800); Settings also from the 2020 AccountSettings bundle css.rbxcdn.com/13074d64...
+   (Wayback 2020) and the 2020E/2020L Settings screenshots on archive.miikart.co/2020 (copies in docs/era/scratch/2020/build/miik/).
+   Font: HCo Gotham SSm is commercial (not redistributable), so Montserrat (OFL, vendored latin subset) stands in for it. */
+@font-face{font-family:Rz2020;src:url(/brand/era/2020/montserrat.woff2) format("woff2");font-weight:400 800;font-display:swap;size-adjust:95% /* approx: Montserrat runs larger than Gotham SSm */}
+
+/* Palette. Light is the 2020 default; the opt-in dark theme existed (NEWS0919, DF904800) */
+html[data-era="2020"] .light-theme{--e-page:#f2f4f5;--e-chrome:#dee1e3;--e-chrome-bd:#c7cbce;--e-panel:#fff;--e-text:#393b3d;--e-sec:#606162;--e-muted:rgba(0,0,0,.6);--e-line:rgba(57,59,61,.2);--e-sel:#bdbebe;--e-btn:#393b3d;--e-btn-fg:#fff;--e-out:#606162;--e-in-bg:hsla(0,0%,100%,.9);--e-in-fg:#606162;--e-in-focus:rgba(0,0,0,.3);--e-hover:rgba(0,0,0,.1);--e-shadow:rgba(0,0,0,.1);--e-bar:#bdbebe;--e-tip:hsla(0,0%,100%,.9);--e-ico:none;--e-tile:rgba(0,0,0,.1);--e-nav:url(/brand/era/2020/nav.svg)}
+html[data-era="2020"] .dark-theme{--e-page:#232527;--e-chrome:#191b1d;--e-chrome-bd:#111214;--e-panel:#393b3d;--e-text:#fff;--e-sec:#bdbebe;--e-muted:hsla(0,0%,100%,.7);--e-line:hsla(0,0%,100%,.2);--e-sel:#656668;--e-btn:#fff;--e-btn-fg:#393b3d;--e-out:#bdbebe;--e-in-bg:rgba(0,0,0,.7);--e-in-fg:#bdbebe;--e-in-focus:hsla(0,0%,100%,.5) /* approx: dark focus border not in SG06 */;--e-hover:hsla(0,0%,100%,.1);--e-shadow:rgba(0,0,0,.3);--e-bar:#656668;--e-tip:rgba(0,0,0,.9) /* approx */;--e-ico:brightness(0) invert(1);--e-tile:rgba(57,59,61,.5);--e-nav:url(/brand/era/2020/nav-dark.svg) /* navigation_dark.svg, SG06 */}
+/* Foundation tokens -> 2020 values. The font is re-declared on .theme-* holders so the typography tokens recompute with it */
+html[data-era="2020"],html[data-era="2020"] [class*="theme-"]{--config-theme-text-font:"HCo Gotham SSm","Gotham SSm",Rz2020,"Helvetica Neue",Helvetica,Arial,sans-serif;--radius-large:8px;--radius-medium:8px;--radius-small:3px}
+html[data-era="2020"] :is(.light-theme,.dark-theme){--color-surface-0:var(--e-panel);--color-surface-100:var(--e-panel);--color-surface-200:var(--e-panel);--color-surface-300:var(--e-chrome);--color-content-emphasis:var(--e-text);--color-content-default:var(--e-text);--color-content-muted:var(--e-sec);--color-content-link:var(--e-text);--color-stroke-default:var(--e-line);--color-stroke-muted:var(--e-line);--color-stroke-emphasis:var(--e-sel);--color-action-emphasis-background:var(--e-btn);--color-action-emphasis-foreground:var(--e-btn-fg);--color-action-emphasis-border:var(--e-btn);--color-action-standard-background:transparent;--color-action-standard-foreground:var(--e-text);--color-action-standard-border:var(--e-out);--color-system-emphasis:var(--e-text);--color-system-success:#00b06f;--color-system-alert:#f74b52}
+html[data-era="2020"] body{background:var(--e-page);color:var(--e-text);font-family:var(--config-theme-text-font)}
+html[data-era="2020"] :is(#wrap,#container-main,#content){background:transparent}
+html[data-era="2020"] #content{padding-left:12px;padding-right:12px /* approx: 2020 grid gutter; keeps pages off the shadowed grey nav */}
+
+/* Header: 40px, #dee1e3 bar, 1px #c7cbce rule; links 16px/500 spread evenly, 2px underline on hover (SG06 sec. 3) */
+html[data-era="2020"] #header{height:40px;background:var(--e-chrome);border:0;border-bottom:1px solid var(--e-chrome-bd);box-shadow:none}
+html[data-era="2020"] #header>*{background:transparent}
+html[data-era="2020"] .rbx-header .rbx-navbar{display:flex}
+html[data-era="2020"] .rbx-header .rbx-navbar>li{flex-grow:1;text-align:center}
+html[data-era="2020"] .rbx-header .rbx-navbar>li:hover{box-shadow:inset 0 -2px var(--e-text) /* 2020: border-bottom 2px; inset shadow avoids a layout shift */}
+html[data-era="2020"] .rbx-header .nav-menu-title{font:500 16px/1.4 var(--config-theme-text-font);padding:6px 9px;color:var(--e-text);background:none;border-radius:0}
+html[data-era="2020"] .rbx-header .nav-menu-title:hover{background:none;color:var(--e-text)}
+html[data-era="2020"] .rbx-header .input-field{height:28px;border-radius:8px;background:var(--e-page);border:1px solid var(--e-line);color:var(--e-in-fg);font-size:16px;box-shadow:none}
+html[data-era="2020"] .rbx-header .input-field:focus{border-color:var(--e-in-focus)}
+html[data-era="2020"] .rbx-header .navbar-search{background:transparent}
+html[data-era="2020"] #header :is(button,a):not(.nav-menu-title,.bg-action-emphasis){color:var(--e-text)}
+/* Header icons from the 2020 nav sprite: hamburger 0 0, notification stream 0 -448, gear 0 -84; search is the same sheet at 40px (0 -80) */
+html[data-era="2020"] #header :is(.icon-regular-bell,.icon-regular-gear,.icon-regular-three-bars-horizontal){-webkit-mask:none;mask:none;background:var(--e-nav) 0 -448px/56px 532px no-repeat}
+html[data-era="2020"] #header .icon-regular-gear{background-position-y:-84px}
+html[data-era="2020"] #header .icon-regular-three-bars-horizontal{background-position-y:0}
+html[data-era="2020"] #header .navbar-icon-item:hover .icon{background-position-x:-28px}
+html[data-era="2020"] #header .navbar-icon-item :is(button,a){background:transparent /* 2020 icons had no pressed box */}
+html[data-era="2020"] #header .icon-regular-magnifying-glass{-webkit-mask:none;mask:none;background:var(--e-nav) 0 -80px/40px 380px no-repeat}
+
+/* Left nav: 175px, same grey as the header, soft shadow, 28px line icons + 16px/500 labels, no hover fill (SG06 sec. 4) */
+@media (min-width:1141px){html[data-era="2020"] :is(body,#wrap){--left-nav-reserved-width:175px}}
+html[data-era="2020"] #left-navigation-container .left-nav{width:175px;background:var(--e-chrome);box-shadow:0 0 8px 0 var(--e-shadow);border:0}
+/* 2026 nests 289/288px wrappers and a 1px divider inside the nav: shrink them, drop the divider (2020 used only the shadow) */
+html[data-era="2020"] .left-nav :is(.width-\[289px\],.width-\[288px\]){width:175px}
+html[data-era="2020"] .left-nav .stroke-default{display:none}
+html[data-era="2020"] .left-nav :is(nav,.padding-x-large){padding:0}
+html[data-era="2020"] .left-nav ul{gap:5px;padding:5px 0 0 10px}
+html[data-era="2020"] .left-nav li{margin:0;width:155px}
+html[data-era="2020"] .left-nav li a{width:auto;padding:0;gap:3px;font:500 16px/1.42857 var(--config-theme-text-font);color:var(--e-text);background:none;border-radius:0}
+html[data-era="2020"] .left-nav a.text-title-large{height:29px /* 28px icon row, ~34px pitch with the 5px gap (2020 shot) */}
+html[data-era="2020"] .left-nav li a:hover{background:none;color:var(--e-text)}
+html[data-era="2020"] .left-nav li a>div.absolute{display:none}
+html[data-era="2020"] .left-nav a>.size-1000{width:28px;height:28px}
+/* Top row: 2020 showed only the username (16px/500) above an rbx-divider; no avatar, no @handle */
+html[data-era="2020"] .left-nav li:first-child{width:165px;height:auto;padding:5px 0 8px;border-bottom:1px solid var(--e-line)}
+html[data-era="2020"] .left-nav li:first-child a :is(.radius-circle,.icon,.text-body-medium){display:none}
+html[data-era="2020"] .left-nav li:first-child .text-title-medium{font:500 16px/1.42857 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2020"] .left-nav li:first-child button{width:28px;height:28px}
+html[data-era="2020"] .left-nav a .icon{width:28px;height:28px;flex:none}
+html[data-era="2020"] .left-nav a[href$="/plus"] .icon{color:var(--e-sec) /* approx: no Plus glyph in the 2020 sheet; tinted like its icons */}
+html[data-era="2020"] .left-nav a:is([href$="/home"],[href*="/profile"],[href*="/messages"],[href*="/friends"],[href*="/avatar"],[href*="/inventory"],[href*="/trade"],[href*="/communities"],[href*="/groups"]) .icon{-webkit-mask:none;mask:none;background:var(--e-nav) 0 -140px/56px 532px no-repeat}
+/* nav sprite rows (SG06): home -140, profile -168, message -196, friends -224, avatar -252, inventory -280, trade -308, group -336; hover column -28px */
+html[data-era="2020"] .left-nav a[href*="/profile"] .icon{background-position-y:-168px}
+html[data-era="2020"] .left-nav a[href*="/messages"] .icon{background-position-y:-196px}
+html[data-era="2020"] .left-nav a[href*="/friends"] .icon{background-position-y:-224px}
+html[data-era="2020"] .left-nav a[href*="/avatar"] .icon{background-position-y:-252px}
+html[data-era="2020"] .left-nav a[href*="/inventory"] .icon{background-position-y:-280px}
+html[data-era="2020"] .left-nav a[href*="/trade"] .icon{background-position-y:-308px}
+html[data-era="2020"] .left-nav a:is([href*="/communities"],[href*="/groups"]) .icon{background-position-y:-336px}
+html[data-era="2020"] .left-nav a:hover .icon{background-position-x:-28px}
+/* Legacy icon-nav-* classes use the same sheet positions in 2026, so only the image changes */
+html[data-era="2020"] :is(.icon-nav-menu,.icon-nav-robux,.icon-nav-settings,.icon-nav-home,.icon-nav-profile,.icon-nav-message,.icon-nav-friends,.icon-nav-charactercustomizer,.icon-nav-inventory,.icon-nav-trade,.icon-nav-group,.icon-nav-blog,.icon-nav-shop,.icon-nav-notification-stream,.icon-nav-my-feed,.icon-nav-giftcards){background-image:var(--e-nav);background-size:56px 532px}
+
+/* Typography (SG06 sec. 5, .gotham-font) */
+html[data-era="2020"] :is(#user-account,#HomeContainer) h1{font:800 32px/1.4 var(--config-theme-text-font);padding:5px 0;margin:0}
+html[data-era="2020"] .font-header-1{font-size:20px;font-weight:700}
+html[data-era="2020"] .font-header-2{font-size:16px;font-weight:500}
+html[data-era="2020"] .font-caption-header{font-size:12px;font-weight:500}
+html[data-era="2020"] .font-caption-body{font-size:12px;font-weight:400}
+html[data-era="2020"] .text-link{color:var(--e-text);font-weight:500}
+html[data-era="2020"] .text-muted{color:var(--e-muted)}
+html[data-era="2020"] .rbx-divider{background:var(--e-line);height:1px}
+
+/* Buttons: md = 9px pad, 16px/500, ~36px tall, 8px radius on every themed variant (SG06 sec. 6) */
+html[data-era="2020"] :is(.btn-primary-md,.btn-cta-md,.btn-secondary-md,.btn-control-md,.btn-growth-md,.btn-alert-md){padding:9px;font:500 16px/100% var(--config-theme-text-font);height:auto;border:1px solid;border-radius:8px;box-shadow:none}
+/* :is(*,:link) adds a pseudo-class of weight so these beat 2026's ".dark-theme .btn-growth-md:link" (link buttons had dark text on green) */
+html[data-era="2020"] :is(.btn-primary-md,.btn-cta-md,.btn-primary-lg):is(*,:link,:hover,:focus){background:var(--e-btn);border-color:var(--e-btn);color:var(--e-btn-fg)}
+html[data-era="2020"] :is(.btn-secondary-md,.btn-control-md):is(*,:link){background:transparent;border-color:var(--e-out);color:var(--e-muted)}
+html[data-era="2020"] :is(.btn-secondary-md,.btn-control-md):hover{background:transparent;border-color:var(--e-text);color:var(--e-text)}
+html[data-era="2020"] :is(.btn-growth-md,.btn-growth-lg):is(*,:link,:hover){background:#00b06f;border-color:#00b06f;color:#fff}
+html[data-era="2020"] .btn-alert-md:is(*,:link,:hover){background:transparent;border-color:#f74b52;color:#f74b52}
+/* Catalog/Charts filter dropdowns were 2026 borderless pills (#catalog-react-container / .filters-container rules) */
+html[data-era="2020"] :is(#catalog-react-container,.filters-container) .filter-select{font-weight:500;background:transparent;border-color:var(--e-out);border-radius:8px;color:var(--e-muted)}
+html[data-era="2020"] :is(#catalog-react-container,.filters-container) .filter-select:hover{border-color:var(--e-text);color:var(--e-text)}
+html[data-era="2020"] #catalog-react-container .catalog-header{background:var(--e-page) /* 2026 sticky header used the page token */}
+html[data-era="2020"] .radius-circle.bg-surface-300{border-radius:8px /* 2026 pill chips (community stats) */}
+html[data-era="2020"] :is(.btn-primary-md,.btn-secondary-md,.btn-control-md,.btn-growth-md):disabled{opacity:.5}
+/* Foundation/MUI buttons and filter chips (Trades tabs etc.) drawn as 2020 md buttons: charcoal primary, outline control, r8, no pills */
+html[data-era="2020"] .foundation-web-button.bg-action-standard,html[data-era="2020"] button.bg-shift-300{background:transparent;box-shadow:inset 0 0 0 1px var(--e-out);color:var(--e-muted);font-weight:500}
+html[data-era="2020"] :is(.foundation-web-button.bg-action-standard,button.bg-shift-300):hover{box-shadow:inset 0 0 0 1px var(--e-text);color:var(--e-text)}
+html[data-era="2020"] button.bg-inverse-surface-0,html[data-era="2020"] :is(.MuiButton-containedPrimary,.MuiButton-containedPrimary:hover){background:var(--e-btn);color:var(--e-btn-fg);box-shadow:none}
+html[data-era="2020"] :is(button.radius-circle:is(.bg-shift-300,.bg-inverse-surface-0),.MuiButton-containedPrimary){border-radius:8px;font-weight:500}
+html[data-era="2020"] .game-details-play-button-container .bg-action-emphasis{background:#00b06f;color:#fff /* 2020 Play button was growth green */}
+html[data-era="2020"] :is(.ryzon-daily-row,.ryzon-daily-state){--color-extended-blue-700:#00b06f /* approx: Ryzon-only claim UI, uses 2020's green action colour */}
+/* Edit buttons: 2020 Settings showed a bare 28px pencil from the generic sprite (0 -84px), no box (2020 AccountSettings CSS) */
+html[data-era="2020"] .btn-generic-edit-sm{margin-left:auto;width:28px;height:28px;min-width:0;padding:0;border:0;border-radius:0;background:transparent}
+html[data-era="2020"] .btn-generic-edit-sm .icon-edit{display:inline-block;-webkit-mask:none;mask:none;width:28px;height:28px;background:url(/brand/era/2020/edit.svg) 0 0/56px 28px no-repeat;filter:var(--e-ico)}
+html[data-era="2020"] .btn-generic-edit-sm:hover .icon-edit{background-position:-28px 0}
+
+/* Inputs (SG06 sec. 7) */
+html[data-era="2020"] :is(.input-field,.form-control){height:38px;padding:5px 12px;font:400 16px/100% var(--config-theme-text-font);background:var(--e-in-bg);border:1px solid var(--e-line);border-radius:8px;color:var(--e-in-fg);box-shadow:none}
+html[data-era="2020"] #content .input-group .input-field,html[data-era="2020"] .groups-list-search-input{background:var(--e-in-bg) /* beats .light-theme .input-group .input-field (2026 shift-200) */}
+html[data-era="2020"] .groups-list-search-input{border:1px solid var(--e-line);border-radius:8px}
+html[data-era="2020"] .input-group-btn .input-dropdown-btn{border-color:var(--e-out)}
+html[data-era="2020"] textarea.form-control{height:auto;line-height:1.4}
+html[data-era="2020"] :is(.input-field,.form-control):focus{border-color:var(--e-in-focus);outline:0;box-shadow:none}
+
+/* Selects / comboboxes: 38px, 3px radius, transparent, 1px #bdbebe (SG06 sec. 8; DF904800) */
+html[data-era="2020"] :is(.rbx-select,button[role="combobox"].foundation-web-input){height:38px;border:1px solid var(--e-sel);border-radius:3px;background:transparent;color:var(--e-in-fg);font:400 16px/18px var(--config-theme-text-font);box-shadow:none;outline:0}
+html[data-era="2020"] button[role="combobox"].foundation-web-input .icon{color:var(--e-text)}
+/* Menus, popovers, modals, tooltips */
+html[data-era="2020"] :is(.dropdown-menu,[role="listbox"],[role="menu"]){background:var(--e-panel);color:var(--e-text);border:0;border-radius:4px;box-shadow:0 0 8px 0 var(--e-shadow)}
+html[data-era="2020"] .dropdown-menu li a{padding:10px 6px;color:var(--e-text);border-radius:0}
+html[data-era="2020"] :is(.dropdown-menu li,[role="option"],[role="menuitem"]):hover{background:var(--e-hover)}
+html[data-era="2020"] .popover{background:var(--e-panel);color:var(--e-text);border:0;border-radius:4px;box-shadow:0 0 8px 0 var(--e-shadow)}
+html[data-era="2020"] .modal-content{background:var(--e-panel);color:var(--e-text);border:1px solid rgba(0,0,0,.2);border-radius:0 /* SG06: .modal-dialog .modal-content{border-radius:0} */}
+html[data-era="2020"] :is(.tooltip-inner,[role="tooltip"]){background:var(--e-tip);color:var(--e-in-fg);border-radius:4px /* approx */}
+html[data-era="2020"] .educational-tooltip-content{--inverse-surface-0:var(--e-tip);--inverse-content-default:var(--e-in-fg);--inverse-content-emphasis:var(--e-text);border-radius:4px;box-shadow:0 0 8px 0 var(--e-shadow)}
+
+/* Panels and tabs: square white panels, 4px bar indicators (SG06 sec. 9, sec. 13) */
+html[data-era="2020"] .section-content{background:var(--e-panel);color:var(--e-text);padding:15px;margin:0 0 18px;border:0;border-radius:0;box-shadow:none}
+html[data-era="2020"] .container-header{margin:3px 0 6px}
+html[data-era="2020"] .rbx-tabs-horizontal .nav-tabs{background:var(--e-panel);border:0;border-radius:0}
+html[data-era="2020"] .rbx-tabs-horizontal .rbx-tab .rbx-tab-heading{padding:12px 2%;line-height:100%;color:var(--e-sec);background:transparent;border:0;border-radius:0}
+html[data-era="2020"] .rbx-tab:hover .rbx-tab-heading{box-shadow:inset 0 -4px 0 0 var(--e-bar)}
+html[data-era="2020"] .rbx-tabs-horizontal .rbx-tab.active .rbx-tab-heading{color:var(--e-text);box-shadow:inset 0 -4px 0 0 var(--e-text)}
+html[data-era="2020"] .rbx-tab-heading .text-lead{color:inherit}
+/* Vertical menus (Settings, Inventory categories): white panel, #393b3d in dark (SG06 .menu-vertical); 2026 dark used surface-300 */
+html[data-era="2020"] .menu-vertical{--color-surface-300:var(--e-panel);background:var(--e-panel)}
+html[data-era="2020"] .private-message-page .radius-medium{border-radius:0;border:0 /* square 2020 panel */}
+/* Foundation tabs (Messages...) get the same white strip + 4px bar */
+html[data-era="2020"] .foundation-web-tabs [role=tablist]{background:var(--e-panel)}
+html[data-era="2020"] .foundation-web-tabs [role=tablist]+div{height:4px!important;background:var(--e-text)}
+html[data-era="2020"] .foundation-web-tabs [role=tab]{border-bottom-color:transparent!important;color:var(--e-sec);font-size:16px;font-weight:500}
+html[data-era="2020"] .foundation-web-tabs [role=tab]:hover{box-shadow:inset 0 -4px 0 0 var(--e-bar)}
+html[data-era="2020"] .foundation-web-tabs [aria-selected=true]{color:var(--e-text)}
+html[data-era="2020"] .btn-toggle{width:40px;height:24px;border-radius:12px;padding:2px;background:var(--e-sel)}
+html[data-era="2020"] .btn-toggle.on{background:#00b06f}
+html[data-era="2020"] .btn-toggle .toggle-flip{width:20px;height:20px;border-radius:10px;background:#fff}
+
+/* Settings (/my/account). 2020 AccountSettings CSS: 160px tab column, content 12px beside it; rows sit on the page bg */
+html[data-era="2020"] #user-account{max-width:970px /* approx: 2020 Settings content measured 970px wide at 1920 (miikart 2020L shot) */;margin-left:auto;margin-right:auto}
+/* .settings-left-navigation wraps both the tab list and the tab content, so only the list is sized */
+html[data-era="2020"] .settings-left-navigation{margin-top:12px}
+html[data-era="2020"] .settings-left-navigation>.menu-vertical{flex:none}
+html[data-era="2020"] .settings-left-navigation .menu-vertical{width:160px;background:var(--e-panel);border:0;border-radius:0;padding:0;margin:0}
+html[data-era="2020"] .menu-vertical li{margin:0;padding:0;background:none}
+html[data-era="2020"] .menu-vertical .menu-option-content{height:auto;padding:9px 5px 9px 9px;line-height:22px /* 16px x 1.42857 inherited in 2020 */;color:var(--e-sec);background:transparent;border-radius:0;box-shadow:none}
+html[data-era="2020"] .menu-vertical .menu-option-content:hover{color:var(--e-text);background:transparent;box-shadow:inset 4px 0 0 0 var(--e-bar)}
+html[data-era="2020"] .menu-vertical :is(.menu-option-content.active,.active>.menu-option-content){color:var(--e-text);background:transparent;box-shadow:inset 4px 0 0 0 var(--e-text)}
+html[data-era="2020"] .menu-vertical .font-caption-header{font:500 12px/22px var(--config-theme-text-font);color:inherit}
+html[data-era="2020"] #settings-container .rbx-tab-content{margin-left:12px}
+html[data-era="2020"] .settings-container-v2 .container-header{margin-top:18px /* approx: ~25px above section heads in the 2020L shot */}
+html[data-era="2020"] :is(.settings-v2-header h2,.setting-section-header,.settings-container-v2 section h3){font:700 20px/1.4 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2020"] .settings-text-field-container{margin:0}
+html[data-era="2020"] .account-settings-text-field{min-height:32px;align-items:center}
+html[data-era="2020"] .account-info-inline-label{font:500 16px/1.5 var(--config-theme-text-font);color:var(--e-sec)}
+html[data-era="2020"] .settings-text-span-visible{font:400 16px/1.5 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2020"] .passkey-upsell-banner{background:var(--e-panel);border:0;border-radius:0;padding:15px}
+html[data-era="2020"] #gender-selector{gap:0}
+html[data-era="2020"] .gender-button{height:38px;border:1px solid var(--e-sel);border-radius:0;background:transparent;color:var(--e-text)}
+html[data-era="2020"] .gender-button+.gender-button{border-left-width:0}
+html[data-era="2020"] .settings-list-item-container{background:var(--e-panel);border:0;border-bottom:1px solid var(--e-line);border-radius:0;padding:12px 15px /* approx: 2020 used square panels with rbx-divider rows */}
+html[data-era="2020"] .settings-list-item-container:hover{background:var(--e-panel)}
+html[data-era="2020"] .setting-name{font:400 16px/1.5 var(--config-theme-text-font);color:var(--e-text)}
+html[data-era="2020"] .settings-container-v2 .content-muted{color:var(--e-muted)}
+html[data-era="2020"] [data-testid="app-theme-card"]{background:var(--e-panel);border:1px solid var(--e-sel);border-radius:0 /* approx: no 2020 equivalent; drawn as a square panel */}
+html[data-era="2020"] .settings-container-v2 button.radius-circle{border-radius:8px /* 2020 had no pill buttons; md buttons were r8 */}
+html[data-era="2020"] .rz-era-card{background:var(--e-panel);border-color:var(--e-sel);border-radius:0}
+html[data-era="2020"] .rz-era-card:hover{border-color:var(--e-text)}
+
+/* Home tiles: 8px-rounded thumbs on the page bg, 16px/500 names, radial vignette fades in over .3s (SG06 sec. 9) */
+html[data-era="2020"] .sdui-tile-image-container{position:relative;border-radius:8px;background-color:var(--e-hover)}
+html[data-era="2020"] .sdui-tile-image-container::before{content:"";position:absolute;inset:0;z-index:1;border-radius:8px;background:radial-gradient(transparent,rgba(0,0,0,.4));opacity:0;transition:opacity .3s linear;pointer-events:none}
+html[data-era="2020"] .sdui-game-tile-primary:hover .sdui-tile-image-container::before{opacity:1}
+html[data-era="2020"] .sdui-game-tile-primary{color:var(--e-text)}
+html[data-era="2020"] .sdui-game-tile-primary>div:not(.sdui-tile-image-container){font-size:16px;font-weight:500}
+
+/* Item cards (catalog, avatar, inventory, recommendations): 8px thumb on a 10% tile, 16px/500 names, grey robux (SG06 item-card rules).
+   !important: the Catalog bundle sets these with #catalog-react-container id selectors */
+html[data-era="2020"] .item-card-thumb-container{background:var(--e-tile)!important;border-radius:8px}
+html[data-era="2020"] .item-card-name{font-size:16px!important;font-weight:500}
+html[data-era="2020"] .text-robux-tile{color:var(--e-muted)}
+/* Item page: row labels .text-label 16px/500 #606162; price chart text */
+html[data-era="2020"] .text-label{color:var(--e-sec)}
+html[data-era="2020"] .row-label{font-size:16px;font-weight:500}
+html[data-era="2020"] .legend-text{color:var(--e-sec)}
+html[data-era="2020"] .highcharts-axis-labels text{fill:var(--e-sec)!important /* Highcharts writes fill inline */}
+
+/* Footer sits on the page grey (SG06: last .light-theme .container-footer rule) */
+html[data-era="2020"] .container-footer{background:var(--e-page);color:var(--e-text);border:0}
+html[data-era="2020"] .container-footer a{color:var(--e-text);font-weight:500}
+
+/* Count badges (left nav Messages/Friends): Roblox's .notification-blue{background-color:#00a2ff;padding:3px 5px;min-width:24px} (archived 2020 StyleGuide CSS) */
+html[data-era="2020"] :is(.foundation-web-status-indicator,.cart-number-container){background:#00a2ff!important;color:#fff!important;min-width:24px;padding:0 5px}
+
+/* Center the page column in the space beside the nav, as roblox.com did (owner: pages sat to the left) */
+html[data-era="2020"] #content{margin-left:auto!important;margin-right:auto!important}
+/* Live fix: Roblox's "Check out Plus Days" event banner (Navigation bundle: li>a>img built from <meta name="event-data" data-purple>) never shows */
+html[data-era="2020"] .left-nav li:has(>a>img){display:none}
+/* Trades filter chips: wrap instead of scrolling under a white fade (the 2026 pills overflowed the 970px column) */
+html[data-era="2020"] .trade-filter-chips-scroll{flex-wrap:wrap;gap:5px;overflow:visible}
+html[data-era="2020"] .trade-filter-chips-fade-end{display:none}
+html[data-era="2020"] .trade-filter-chips-scroll>button.radius-circle.height-800{padding:0 8px;font-size:14px}
+/* .content steps 1338/1154/970px (doc: .content max-width), keyed to the width left beside the 175px nav */
+@media (max-width:1527px){html[data-era="2020"] #content{max-width:1154px}}
+@media (max-width:1343px){html[data-era="2020"] #content{max-width:970px}}
+html[data-era="2020"] #left-navigation-container .left-nav{transition:none /* no nav colour animation in 2020 */}

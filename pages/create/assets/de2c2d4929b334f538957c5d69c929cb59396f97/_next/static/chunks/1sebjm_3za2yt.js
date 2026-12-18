@@ -1,0 +1,23 @@
+__turbopack_load_page_chunks__("/dashboard/creations/look/[id]/configure", [
+  "static/chunks/2xezjitmhsi-q.js",
+  "static/chunks/05r0p4q0dtbfh.js",
+  "static/chunks/3v59_826-elx-.js",
+  "static/chunks/259wqe1ns_xft.js",
+  "static/chunks/1so8pydp_dejc.js",
+  "static/chunks/19-vll7l-gsmg.js",
+  "static/chunks/2oq23vtan8_cc.js",
+  "static/chunks/26esfq-67fxuh.js",
+  "static/chunks/3vy5-3dv-i5w1.js",
+  "static/chunks/2q_l1mc_zxnu9.js",
+  "static/chunks/2iha4h-_oerj2.js",
+  "static/chunks/1sok7ro9y_g1g.js",
+  "static/chunks/3zfzeod6f9jr5.js",
+  "static/chunks/3qqik2kfx13tx.js",
+  "static/chunks/0jvzbdnyh30i5.js",
+  "static/chunks/2t8pcr14yyi8z.js",
+  "static/chunks/31jsuu_np0-g-.js",
+  "static/chunks/0_u1kkuzpi0q2.js",
+  "static/chunks/3uq2yu0jv3-wy.js",
+  "static/chunks/3i66g1eakbx88.js",
+  "static/chunks/turbopack-14j05zzao3rkk.js"
+])

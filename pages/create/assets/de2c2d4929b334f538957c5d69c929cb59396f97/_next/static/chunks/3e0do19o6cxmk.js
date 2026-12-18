@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="820f74bc-ffbc-92dd-cba0-53b0f13025ee")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,962036,(t,e,i)=>{let a="/dashboard/creations/experiences/[id]/matchmaking/create-attribute";(window.__NEXT_P=window.__NEXT_P||[]).push([a,()=>t.r(663036)]),e.hot&&e.hot.dispose(function(){window.__NEXT_P.push([a])})},663036,t=>{"use strict";var e=t.i(785517),i=t.i(79187),a=t.i(881670),o=t.i(212079);let r=(0,i.K)(()=>(0,e.jsx)(o.f,{isEditingAttribute:!1}),[a.f.Creations,a.f.Error,a.f.Matchmaking]);var s=t.i(936109),n=t.i(24072);let c=()=>(0,e.jsx)(n.f,{children:(0,e.jsx)(r,{})});c.getPageLayout=t=>(0,s.f)(t,{title:(0,e.jsx)(i.c,{namespace:"CreatorDashboard.CustomMatchmaking",translationKey:"Heading.CreateAttribute"})}),c.loggerConfig={rosId:"2167"},t.s(["default",0,c],663036)}]);
+
+//# debugId=820f74bc-ffbc-92dd-cba0-53b0f13025ee
+//# sourceMappingURL=06x_5zdikdbpb.js.map

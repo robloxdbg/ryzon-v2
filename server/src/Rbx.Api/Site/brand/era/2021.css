@@ -1,0 +1,181 @@
+/* Website year 2021: roblox.com as of June 2021. Values from docs/era/2021.md (SG-jun = StyleGuide e0d4fd77, NAV-jun =
+   Navigation 9436c6cb, both captured 2021-06-02; FW-acct = Settings screenshot 2021-09-22). Dark theme existed in 2021,
+   so both modes are styled. Font: HCo Gotham SSm is not redistributable; Montserrat (OFL, vendored) is the stand-in. */
+@font-face{font-family:Montserrat;src:url(/brand/era/2021/montserrat.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+
+/* Tokens. The 2026 legacy StyleGuide maps surface-0 = page, 100 = header, 200 = header border, 300 = panels/menus. */
+html[data-era="2021"] :is(body,[class*="theme-"]){--config-text-font:Montserrat,"Helvetica Neue",Helvetica,Arial,"Lucida Grande",sans-serif;--config-theme-text-font:var(--config-text-font);--radius-large:8px;--radius-medium:8px}
+html[data-era="2021"] :is(.light-theme,.color-mode-light){
+ --color-surface-0:#f2f4f5;--color-surface-100:#dee1e3;--color-surface-200:#c7cbce;--color-surface-300:#fff;
+ --color-content-emphasis:#393b3d;--color-content-default:#606162;--color-content-muted:rgba(0,0,0,.6);--color-content-link:#393b3d;
+ --color-stroke-default:rgba(57,59,61,.2);--color-stroke-emphasis:#606162;--color-stroke-muted:rgba(57,59,61,.2);
+ --color-shift-100:rgba(0,0,0,.05);--color-shift-200:rgba(0,0,0,.1);--color-shift-300:rgba(0,0,0,.1);--color-shift-400:rgba(0,0,0,.2); /* approx: 2021 used rgba(0,0,0,.1) for hover fills */
+ --color-action-emphasis-background:#393b3d;--color-action-emphasis-border:#393b3d;--color-action-emphasis-foreground:#fff;
+ --color-action-standard-background:transparent;--color-action-standard-border:#606162;--color-action-standard-foreground:rgba(0,0,0,.6);
+ --color-system-success:#00b06f;--color-system-alert:#f74b52;--color-system-emphasis:#393b3d;
+ --inverse-surface-0:#393b3d;--inverse-content-emphasis:#fff;--color-action-utility-foreground:#393b3d;--color-system-contrast:#393b3d;
+ --rz-nav:#dee1e3;--rz-search:#f2f4f5;--rz-input:hsla(0,0%,100%,.9);--rz-icon:#7b7c7d;--rz-sel:#bdbebe;--rz-thumb:rgba(0,0,0,.1);--rz-shadow:rgba(0,0,0,.1)}
+html[data-era="2021"] :is(.dark-theme,.color-mode-dark){
+ --color-surface-0:#232527;--color-surface-100:#191b1d;--color-surface-200:#111214;--color-surface-300:#393b3d;
+ --color-content-emphasis:#fff;--color-content-default:#bdbebe;--color-content-muted:hsla(0,0%,100%,.7);--color-content-link:#fff;
+ --color-stroke-default:hsla(0,0%,100%,.2);--color-stroke-emphasis:#bdbebe;--color-stroke-muted:hsla(0,0%,100%,.2);
+ --color-shift-100:hsla(0,0%,100%,.05);--color-shift-200:hsla(0,0%,100%,.1);--color-shift-300:hsla(0,0%,100%,.1);--color-shift-400:hsla(0,0%,100%,.2); /* approx: as light */
+ --color-action-emphasis-background:#fff;--color-action-emphasis-border:#fff;--color-action-emphasis-foreground:#393b3d;
+ --color-action-standard-background:transparent;--color-action-standard-border:#bdbebe;--color-action-standard-foreground:hsla(0,0%,100%,.7);
+ --color-system-success:#00b06f;--color-system-alert:#f74b52;--color-system-emphasis:#fff;
+ --inverse-surface-0:#fff;--inverse-content-emphasis:#393b3d;--color-action-utility-foreground:#fff;--color-system-contrast:#fff;
+ --rz-nav:#191b1d;--rz-search:#232527;--rz-input:rgba(0,0,0,.7);--rz-icon:#bdbebe;--rz-sel:#656668;--rz-thumb:rgba(57,59,61,.5);--rz-shadow:rgba(0,0,0,.3)}
+html[data-era="2021"] #content{padding-top:12px}
+/* SG-jun .content steps 1338 / 1154 / 970px, centred; keyed here to the width left beside the 175px nav. The avatar editor (.seven-column) needs its full 2026 width. */
+@media (max-width:1512px){html[data-era="2021"] #content:not(.seven-column){max-width:1154px}}
+@media (max-width:1328px){html[data-era="2021"] #content:not(.seven-column){max-width:970px}}
+
+/* Header: 40px, #dee1e3 / #191b1d with a 1px bottom border (tokens); 2px underline on link hover. */
+html[data-era="2021"] .rbx-header .rbx-navbar li:hover{box-shadow:inset 0 -2px 0 var(--color-content-emphasis)}
+html[data-era="2021"] #header .rbx-navbar-icon-group button:is(:hover,:focus){background-color:transparent} /* NAV-jun: icon buttons get no fill, only the sprite hover */
+html[data-era="2021"] .rbx-header .nav-menu-title{font-weight:500;font-size:16px}
+html[data-era="2021"] #header .input-field{background-color:var(--rz-search);border-color:var(--color-stroke-default);border-radius:8px;height:28px;color:var(--color-content-emphasis)}
+
+/* 28px line-icon sprite (NAV-jun navigation_light.svg) used as a mask, so one file serves both modes. */
+html[data-era="2021"] .icon-regular-house{--rz-p:0 -140px}
+html[data-era="2021"] .icon-regular-person{--rz-p:0 -168px}
+html[data-era="2021"] .icon-regular-speech-bubble-align-center{--rz-p:0 -196px}
+html[data-era="2021"] .icon-regular-two-people{--rz-p:0 -224px}
+html[data-era="2021"] .icon-regular-person-standing{--rz-p:0 -252px}
+html[data-era="2021"] .icon-regular-backpack{--rz-p:0 -280px}
+html[data-era="2021"] .icon-regular-hand-two-arrows-horizontal{--rz-p:0 -308px}
+html[data-era="2021"] .icon-regular-three-people{--rz-p:0 -336px}
+html[data-era="2021"] .icon-regular-building-store{--rz-p:0 -420px}
+html[data-era="2021"] .icon-regular-gift-card{--rz-p:0 -504px}
+html[data-era="2021"] .icon-regular-robux{--rz-p:0 -28px}
+html[data-era="2021"] .icon-regular-gear{--rz-p:0 -84px}
+html[data-era="2021"] .icon-regular-bell{--rz-p:0 -448px} /* 2021 showed the notification-stream list icon here */
+html[data-era="2021"] :is(#left-navigation-container,.rbx-header) :is(.icon-regular-house,.icon-regular-person,.icon-regular-speech-bubble-align-center,.icon-regular-two-people,.icon-regular-person-standing,.icon-regular-backpack,.icon-regular-hand-two-arrows-horizontal,.icon-regular-three-people,.icon-regular-building-store,.icon-regular-gift-card,.icon-regular-robux,.icon-regular-gear,.icon-regular-bell){--svg:url(/brand/era/2021/nav.svg);-webkit-mask-size:56px 532px;mask-size:56px 532px;-webkit-mask-position:var(--rz-p,0 0);mask-position:var(--rz-p,0 0);width:28px;height:28px}
+
+/* Left nav (NAV-jun .rbx-left-col): 175px, #dee1e3 / #191b1d, soft shadow; ul padding 5px 0 0 10px, li 155px, 5px gaps,
+   16px/500 labels beside 28px grey icons (~33px pitch), no hover or selected fill. The base reserves 289px with a
+   3-class selector, so the id in :is() is needed to win. */
+@media (min-width:1141px){html[data-era="2021"] :is(body,#wrap){--left-nav-reserved-width:175px}}
+html[data-era="2021"] #left-navigation-container .left-nav{width:175px;background-color:var(--rz-nav);box-shadow:0 0 8px 0 var(--rz-shadow);border:0}
+html[data-era="2021"] .left-nav :is(.width-\[289px\],.width-\[288px\]){width:175px}
+html[data-era="2021"] .left-nav .self-stretch{display:none}
+html[data-era="2021"] .left-nav .padding-x-large{padding:0}
+html[data-era="2021"] .left-nav ul{gap:5px;padding:5px 0 0 10px}
+html[data-era="2021"] .left-nav li{margin:0;width:155px}
+html[data-era="2021"] .left-nav li a{width:auto;height:auto;min-height:28px;font:500 16px/1.42857 var(--config-text-font);gap:3px;padding:0;border-radius:0;background:none;color:var(--color-content-emphasis)}
+html[data-era="2021"] .left-nav li a .size-1000{width:28px;height:28px}
+html[data-era="2021"] .left-nav li a .icon{color:var(--rz-icon)}
+html[data-era="2021"] .left-nav li a:hover .icon{color:var(--color-content-emphasis)}
+html[data-era="2021"] .left-nav a>[role=presentation]{display:none}
+/* User row (DF-1518490): 24px headshot (.avatar-headshot-xs, margin 2px) + display name, then a .rbx-divider; no @username. */
+html[data-era="2021"] .left-nav li:first-child{padding-bottom:5px;border-bottom:1px solid var(--color-stroke-default)}
+html[data-era="2021"] .left-nav li:first-child :is(.size-1800,.\!size-1800,img){width:24px!important;height:24px!important}
+html[data-era="2021"] .left-nav li:first-child a>span{margin:2px}
+html[data-era="2021"] .left-nav li:first-child button{width:24px;height:24px}
+html[data-era="2021"] .left-nav li:first-child :is(.text-body-medium,a .icon){display:none}
+html[data-era="2021"] .left-nav li:first-child :is(.text-title-medium,.text-title-large){font:500 16px/1.42857 var(--config-text-font);color:var(--color-content-emphasis)}
+
+/* Type (SG-jun): titles 32/800, section headers 20/700, header-2 16/500, captions 12/500. */
+html[data-era="2021"] #user-account h1{font:800 32px/1.4em var(--config-text-font);padding:5px 0;margin:0}
+html[data-era="2021"] .font-header-2{font-weight:500}
+html[data-era="2021"] .text-link{color:var(--color-content-emphasis)}
+
+/* Buttons (SG-jun): 8px corners. Primary charcoal (white in dark), growth green, secondary/control outline. */
+html[data-era="2021"] :is(.btn-primary-xs,.btn-primary-sm,.btn-primary-md,.btn-primary-lg):is(*,:hover,:focus,:visited){background-color:var(--color-action-emphasis-background);border-color:var(--color-action-emphasis-background);color:var(--color-action-emphasis-foreground);border-radius:8px}
+html[data-era="2021"] :is(.btn-growth-xs,.btn-growth-sm,.btn-growth-md,.btn-growth-lg):is(*,:hover,:focus,:visited){background-color:#00b06f;border-color:#00b06f;color:#fff;border-radius:8px}
+html[data-era="2021"] :is(.btn-secondary-xs,.btn-secondary-sm,.btn-secondary-md,.btn-secondary-lg,.btn-control-xs,.btn-control-sm,.btn-control-md,.btn-control-lg):is(*,:visited){background-color:transparent;border-color:var(--color-action-standard-border);color:var(--color-action-standard-foreground);border-radius:8px}
+html[data-era="2021"] :is(.btn-secondary-xs,.btn-secondary-sm,.btn-secondary-md,.btn-secondary-lg,.btn-control-xs,.btn-control-sm,.btn-control-md,.btn-control-lg):is(:hover,:focus){background-color:transparent;border-color:var(--color-content-emphasis);color:var(--color-content-emphasis)}
+html[data-era="2021"] .bg-action-standard{box-shadow:inset 0 0 0 1px var(--color-action-standard-border)}
+html[data-era="2021"] .bg-action-standard:hover{box-shadow:inset 0 0 0 1px var(--color-content-emphasis);color:var(--color-content-emphasis)}
+/* 2026 pill toggles (Trades tabs, filters): 2021 had none, so they become 8px buttons, pressed = primary, others = control outline. */
+html[data-era="2021"] button.radius-circle[aria-pressed]{border-radius:8px;padding:0 9px}
+html[data-era="2021"] button.radius-circle[aria-pressed=false]{background:none;box-shadow:inset 0 0 0 1px var(--color-action-standard-border);color:var(--color-action-standard-foreground)}
+html[data-era="2021"] button.radius-circle[aria-pressed=false]:hover{box-shadow:inset 0 0 0 1px var(--color-content-emphasis);color:var(--color-content-emphasis)}
+html[data-era="2021"] .btn-toggle{background-color:var(--rz-sel)}
+html[data-era="2021"] .btn-toggle.on{background-color:#00b06f}
+
+/* Inputs and dropdowns (SG-jun): 38px, 8px corners; selects transparent with a thin grey border. */
+html[data-era="2021"] :is(.input-field,.input-group .input-field){background-color:var(--rz-input);border-color:var(--color-stroke-default);color:var(--color-content-default);border-radius:8px}
+html[data-era="2021"] .input-field:focus{border-color:rgba(0,0,0,.3);box-shadow:none}
+html[data-era="2021"] .foundation-web-input{min-height:38px;height:38px;background-color:transparent;border:1px solid var(--rz-sel);border-radius:8px;box-shadow:none}
+html[data-era="2021"] button.foundation-web-input:hover{background-color:var(--color-shift-200)}
+html[data-era="2021"] .select-group .select-option{background-color:transparent;border-color:var(--rz-sel);border-radius:8px}
+html[data-era="2021"] :is(.dropdown-menu,.popover){border-radius:4px}
+html[data-era="2021"] :is(.notification-stream-header,.notification-stream-scroll){background-color:var(--color-surface-300)} /* approx: stream bundle not archived; drawn as a .popover */
+html[data-era="2021"] .foundation-web-menu{background-color:var(--color-surface-300);border-radius:4px} /* header menus = SG-jun .popover: #fff (#393b3d dark), r4 */
+html[data-era="2021"] .modal-content{border-radius:6px}
+html[data-era="2021"] .rbx-divider{background-color:var(--color-stroke-default)}
+
+/* Panels: flat white (#393b3d dark), no radius or border, 15px padding. */
+html[data-era="2021"] :is(.section-content,.menu-vertical,.rbx-tabs-horizontal .nav-tabs){border-radius:0;border:0}
+html[data-era="2021"] .rbx-tabs-horizontal .nav-tabs{background-color:var(--color-surface-300)}
+html[data-era="2021"] .rbx-tabs-horizontal .rbx-tab-heading{color:var(--color-content-default);background:none}
+html[data-era="2021"] .rbx-tabs-horizontal .rbx-tab-heading:hover{box-shadow:inset 0 -4px 0 0 #bdbebe;color:var(--color-content-emphasis)}
+html[data-era="2021"] .rbx-tabs-horizontal :is(.rbx-tab-heading.active,.active>.rbx-tab-heading){box-shadow:inset 0 -4px 0 0 var(--color-content-emphasis);color:var(--color-content-emphasis)}
+
+/* Foundation tab strips (Messages, etc.) = SG-jun .rbx-tabs-horizontal: white strip, #606162 labels, 4px emphasis bar on the active tab. */
+html[data-era="2021"] div[role=tablist]{background-color:var(--color-surface-300)}
+html[data-era="2021"] [role=tab][aria-selected=false]{color:var(--color-content-default)}
+html[data-era="2021"] div[role=tablist]+.bg-system-contrast{height:4px!important}
+html[data-era="2021"] .private-message-row.bg-surface-200{background-color:var(--color-surface-300)} /* approx: unread rows on a flat white (#393b3d) panel, not the header-border grey */
+
+html[data-era="2021"] .MuiButton-containedPrimary:is(*,:hover){background-color:var(--color-action-emphasis-background);color:var(--color-action-emphasis-foreground)} /* web-blox buttons (Join Community) = SG-jun primary */
+/* Groups page (DF-1465788): list on the page bg, flat #fff / #393b3d content panels, standard input. */
+html[data-era="2021"] .groups-list-sidebar{background-color:transparent}
+html[data-era="2021"] .group-section-content{background-color:var(--color-surface-300)}
+html[data-era="2021"] .groups-list-search-input{background-color:var(--rz-input);border:1px solid var(--color-stroke-default);border-radius:8px}
+
+html[data-era="2021"] #content .bg-surface-100{background-color:var(--color-surface-300)} /* Foundation cards = 2021 flat #fff / #393b3d panels (surface-100 is the header grey here) */
+/* Ryzon daily-reward widget: its #335fff blue becomes the 2021 primary. */
+html[data-era="2021"] .ryzon-daily-state.go{background:var(--color-action-emphasis-background);color:var(--color-action-emphasis-foreground)}
+html[data-era="2021"] .ryzon-daily-row.today{box-shadow:inset 0 0 0 1px var(--color-content-emphasis)}
+
+/* Settings (/my/account). FW-acct: tab rows ~40px, account rows on the page background, outline 28px pencil. */
+html[data-era="2021"] .menu-vertical{width:160px;background-color:var(--color-surface-300)}
+html[data-era="2021"] .menu-vertical .menu-option .menu-option-content{padding:12px 5px 11px 9px} /* approx: ~40px rows in FW-acct */
+html[data-era="2021"] .menu-vertical .menu-option .menu-option-content:hover{box-shadow:inset 4px 0 0 0 #bdbebe}
+html[data-era="2021"] .menu-vertical .menu-option .menu-option-content.active{box-shadow:inset 4px 0 0 0 var(--color-content-emphasis);color:var(--color-content-emphasis)}
+html[data-era="2021"] .menu-option-content .font-caption-header{font-size:12px;font-weight:500}
+html[data-era="2021"] :is(.settings-v2-header h2,h3.setting-section-header,.settings-container-v2 h3.text-title-large){font:700 20px/1.4em var(--config-text-font);color:var(--color-content-emphasis)}
+html[data-era="2021"] .account-info-inline-label{font:500 16px/1.4em var(--config-text-font);color:var(--color-content-default)}
+html[data-era="2021"] .settings-text-span-visible{font:500 16px/1.4em var(--config-text-font);color:var(--color-content-emphasis)}
+html[data-era="2021"] .account-change-settings-button.btn-generic-edit-sm:is(*,:hover,:focus){background:none;border-color:transparent;width:28px;height:28px;padding:0}
+html[data-era="2021"] .passkey-upsell-banner{background-color:var(--color-surface-300);border:0;border-radius:0;padding:15px}
+html[data-era="2021"] .gender-button{border-color:var(--rz-sel);border-radius:0;background:none}
+html[data-era="2021"] .settings-list-item-container{background-color:var(--color-surface-300);border-radius:0;border:0;border-bottom:1px solid var(--color-stroke-default)}
+html[data-era="2021"] .settings-container-v2 button.radius-circle{border-radius:8px} /* 2021 had no pill buttons */
+html[data-era="2021"] [data-testid=app-theme-card]{background-color:var(--color-surface-300)}
+html[data-era="2021"] .rz-era-card{background-color:var(--color-surface-300)}
+html[data-era="2021"] .rz-era-card[aria-checked="true"]{border-color:var(--color-content-emphasis);box-shadow:inset 0 0 0 1px var(--color-content-emphasis)}
+html[data-era="2021"] .rz-era-label{font-weight:500}
+
+/* Game tiles (SG-jun .game-card): 8px thumbnail corners (already), name 16px/500 with 6px top gap. */
+html[data-era="2021"] .sdui-game-tile-primary [class*=text-title]{font:500 16px/1.3 var(--config-text-font);margin-top:6px}
+
+html[data-era="2021"] .game-play-button-lg{background-color:#00b06f;color:#fff} /* SG-jun .btn-common-play-game-lg: growth green in both themes */
+
+/* Item cards (SG-jun): thumb on rgba(0,0,0,.1) / rgba(57,59,61,.5), name 16px/500; FW-shop shows 8px thumbs. #wrap beats the catalog's id rules. */
+html[data-era="2021"] #wrap .item-card-container .item-card-thumb-container{background-color:var(--rz-thumb);border-radius:8px}
+html[data-era="2021"] #wrap .item-card-container .item-card-name{font-size:16px;font-weight:500}
+html[data-era="2021"] .cart-number{color:var(--color-surface-0)!important}
+
+/* Price chart labels: 2026 hard-codes #bcbec8 / #666, under 2:1 on 2021's white and #393b3d panels. */
+html[data-era="2021"] .legend-text{color:var(--color-content-default)}
+html[data-era="2021"] .highcharts-axis-labels text{fill:var(--color-content-default)!important}
+
+/* Footer (Footer bundle 2021): centred 970px row, #606162 links. */
+html[data-era="2021"] .footer{max-width:970px}
+html[data-era="2021"] .footer .text-footer-nav{color:var(--color-content-default)}
+
+/* Count badges (SG-jun .notification-blue themed): #393b3d with #f2f4f5 text (light), #fff with #232527 (dark); DF-1518490. */
+html[data-era="2021"] :is(.foundation-web-status-indicator,.cart-number-container){background:var(--color-content-emphasis)!important;color:var(--color-surface-0)!important;min-width:24px;padding:0 5px;font-size:10px;font-weight:500}
+
+/* Center the page column in the space beside the nav, as roblox.com did (owner: pages sat to the left) */
+html[data-era="2021"] #content{margin-left:auto!important;margin-right:auto!important}
+/* Live fix: Roblox's "Check out Plus Days" event banner (Navigation bundle: li>a>img built from <meta name="event-data" data-purple>) never shows */
+html[data-era="2021"] .left-nav li:has(>a>img){display:none}
+/* Trades filter chips: wrap instead of scrolling under a white fade (the 2026 pills overflowed the 970px column) */
+html[data-era="2021"] .trade-filter-chips-scroll{flex-wrap:wrap;gap:5px;overflow:visible}
+html[data-era="2021"] .trade-filter-chips-fade-end{display:none}
+html[data-era="2021"] .trade-filter-chips-scroll>button.radius-circle.height-800{padding:0 8px;font-size:14px}
+html[data-era="2021"] #left-navigation-container .left-nav{transition:none /* no nav colour animation in 2021 */}

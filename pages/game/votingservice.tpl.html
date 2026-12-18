@@ -1,0 +1,51 @@
+    <li id="voting-section"
+        class="voting-panel body"
+        data-target-id="[[RBX:PLACEID]]"
+        data-total-up-votes="[[RBX:UP]]"
+        data-total-down-votes="[[RBX:DOWN]]"
+        data-vote-modal=""
+        data-user-authenticated="true"
+        data-vote-url=""
+        data-register-url="/login?returnUrl=%2Fgames%2Fvotingservice%2F[[RBX:PLACEID]]"
+        data-account-page-url="/my/account?confirmemail=1">
+        <div class="spinner spinner-sm loading"></div>
+            <div class="vote-summary">
+                <div class="voting-details">
+                    <div class="users-vote [[RBX:HASVOTED]]">
+
+                        <div class="upvote">
+                            <span class="icon-like [[RBX:UPSELECTED]]"></span>
+                        </div>
+
+                        <div class="vote-details">
+                            <div class="vote-container">
+                                <div class="vote-background"></div>
+                                <div class="vote-percentage"></div>
+                                <div class="vote-mask">
+                                    <div class="segment seg-1"></div>
+                                    <div class="segment seg-2"></div>
+                                    <div class="segment seg-3"></div>
+                                    <div class="segment seg-4"></div>
+                                </div>
+                            </div>
+
+                            <div class="vote-numbers">
+                                <div class="count-left">
+                                    <span id="vote-up-text" title="[[RBX:UP]]" class="vote-text">[[RBX:UPTEXT]]</span>
+                                </div>
+                                <div class="count-right">
+                                    <span id="vote-down-text" title="[[RBX:DOWN]]" class="vote-text">[[RBX:DOWNTEXT]]</span>                                    
+                                </div>
+                                    
+                            </div>
+                        </div>
+
+                        <div class="downvote">
+                            <span class="icon-dislike [[RBX:DOWNSELECTED]]"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+    </li>

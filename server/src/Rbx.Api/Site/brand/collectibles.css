@@ -1,0 +1,129 @@
+/* Profile decorations (collectibles.js): avatar frames, nameplates and profile effects.
+   The picker is laid out like Discord's own decoration picker (a grid on the left, a live preview of your profile card and
+   member-list row on the right, Cancel / Apply underneath) and drawn with Roblox's foundation tokens, type and chips, so it
+   follows the site's light and dark themes. */
+
+@font-face{font-family:'BuilderIcons';src:url('/avatar-studio/BuilderIcons-Regular.woff2') format('woff2');font-display:block}
+i.rz-dc-ic{font-family:'BuilderIcons';font-style:normal;font-weight:400;line-height:1;font-feature-settings:'liga';-webkit-font-smoothing:antialiased;
+  display:inline-block;font-size:20px;speak:never;user-select:none}
+
+/* ---------- shared renderers ---------- */
+
+/* A framed avatar: Discord draws a decoration at 1.2x the avatar, centred on it */
+.rz-framed{position:relative;overflow:visible!important}
+.rz-frame-art{position:absolute;left:50%;top:50%;width:120%;height:120%;max-width:none;transform:translate(-50%,-50%);pointer-events:none;z-index:1;object-fit:contain;user-select:none}
+.user-profile-header-details-avatar-container .avatar-status{z-index:2}
+
+/* A nameplate: Discord's 448x84 art behind a name, still until it plays (on load once, then on hover) */
+.rz-np{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:0;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--np,#4278ff) 55%,#000) 0%,color-mix(in srgb,var(--np,#4278ff) 30%,#000) 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 22%,rgba(0,0,0,.7) 50%,#000 72%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.18) 22%,rgba(0,0,0,.7) 50%,#000 72%)}
+.rz-np[data-palette=crimson]{--np:#e7040f}.rz-np[data-palette=berry]{--np:#b11fcf}.rz-np[data-palette=bubble_gum]{--np:#f957b3}
+.rz-np[data-palette=violet]{--np:#972fed}.rz-np[data-palette=cobalt]{--np:#4278ff}.rz-np[data-palette=sky]{--np:#56ccff}
+.rz-np[data-palette=teal]{--np:#2ec4b6}.rz-np[data-palette=forest]{--np:#3e7c17}.rz-np[data-palette=clover]{--np:#63cd5a}
+.rz-np[data-palette=black]{--np:#3a3b42}
+.rz-np[data-palette=white]{background:linear-gradient(90deg,#fff 0%,#e8e9ee 100%)}
+.rz-np[data-palette=lemon]{background:linear-gradient(90deg,#fff6c2 0%,#fed400 100%)}
+.rz-np>img,.rz-np>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right center;display:block;max-width:none}
+.rz-np>video{opacity:0;transition:opacity .15s}
+.rz-np.rz-np-playing>video{opacity:1}
+
+/* the profile header's name block and the left rail's account row carry their owner's nameplate */
+.rz-np-host{position:relative;isolation:isolate}
+.rz-np-host>.rz-np{z-index:-1}
+.rz-np-profile-host{width:fit-content;max-width:100%;min-width:min(260px,100%);padding:2px 24px 8px 14px;margin:-2px -24px -8px -14px}
+/* the plate wraps the whole name block (name, badges, @handle), whatever its length */
+.rz-np-profile{position:absolute;inset:0;border-radius:12px;z-index:-1;pointer-events:none}
+.rz-np-profile>.rz-np{border-radius:12px}
+.rz-np-rail{flex:1 1 auto;margin:-6px -8px;padding:6px 8px;border-radius:12px}
+
+/* A profile effect: 450x880 APNG layers drawn over the top of a card at the card's width */
+.rz-fx{position:absolute;left:0;right:0;top:0;overflow:hidden;pointer-events:none;z-index:5}
+.rz-fx-profile{border-radius:12px;-webkit-mask-image:linear-gradient(#000 calc(100% - 96px),transparent);mask-image:linear-gradient(#000 calc(100% - 96px),transparent)}
+.rz-fx-profile>img{image-rendering:high-quality}
+.rz-fx>img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;visibility:hidden;user-select:none}
+
+/* ---------- the picker: Roblox's Profile frame dialog on Edit Profile, holding all three ---------- */
+@keyframes rz-dc-rise{from{opacity:0;transform:translateY(8px) scale(.98)}}
+@keyframes rz-dc-shimmer{to{background-position:-200% 0}}
+[data-rz-pd]{width:min(760px,calc(100vw - 48px))!important;max-width:none!important;max-height:calc(100vh - 48px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+[data-rz-pd] [hidden],[data-rz-hidden]{display:none!important}
+[data-rz-pd] .profile-frame-dialog-body{flex:1 1 auto;min-height:0;position:relative;z-index:1}
+[data-rz-pd]>div:last-child{flex:none;align-items:center;position:relative;z-index:1}
+.rz-pd-fx-host{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;z-index:0;overflow:hidden;border-radius:inherit;transition:height .45s cubic-bezier(.2,0,0,1)}
+.rz-pd-peek{position:absolute;left:50%;z-index:3;display:none;transform:translateX(-50%);border:0;box-shadow:0 1px 4px rgba(0,0,0,.25),0 0 0 1px var(--color-stroke-muted)}
+[data-rz-fx]>.rz-pd-peek{display:flex}
+.rz-pd-peek>.rz-dc-ic{font-size:20px;transition:transform .35s cubic-bezier(.2,0,0,1)}
+[data-rz-peek]>.rz-pd-peek>.rz-dc-ic{transform:rotate(180deg)}
+.rz-pd-picker{transition:opacity .3s ease,transform .45s cubic-bezier(.2,0,0,1)}
+[data-rz-peek] .rz-pd-picker{opacity:0;transform:translateY(16px);pointer-events:none}
+[data-rz-pd]>.foundation-web-dialog-close-container{z-index:3}
+.profile-frame-dialog-body>div:first-child h2>span,.rz-pd-name>span{transition:color .3s,text-shadow .3s}
+[data-rz-fx-on] .profile-frame-dialog-body>div:first-child h2>span,[data-rz-fx-on] .rz-pd-name>span{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 12px rgba(0,0,0,.35)}
+.rz-pd-fx{bottom:0;-webkit-mask-image:linear-gradient(#000 calc(100% - 56px),transparent);mask-image:linear-gradient(#000 calc(100% - 56px),transparent)}
+[data-rz-pd-preview]{padding-top:4px!important;padding-bottom:4px!important}
+.rz-pd-name{position:relative;isolation:isolate;align-self:center;display:flex;align-items:center;min-width:220px;max-width:100%;height:44px;padding:0 16px;margin-top:-8px;border-radius:10px;overflow:hidden}
+.rz-pd-name>span{position:relative;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rz-pd-name>.rz-np{z-index:0}
+.rz-pd-upsell{display:flex;align-items:center;gap:10px;padding:10px 12px;text-decoration:none!important}
+.rz-pd-upsell>img{width:24px;height:24px}
+.rz-pd-upsell-cta{margin-left:auto;color:var(--color-system-emphasis,#335fff)}
+.rz-pd-picker{min-height:0;flex:1 1 auto}
+.rz-pd-tabs{margin:0 -24px;padding:0 24px}
+.rz-pd-tabs [role=tablist]{position:relative}
+.rz-pd-tab{background:none;font:inherit;color:var(--color-content-default)}
+.rz-pd-tab[data-state=active]{color:var(--color-content-emphasis)}
+.rz-pd-tab-bar{position:absolute;bottom:0;background:var(--color-system-contrast,var(--color-content-emphasis));transition:left .2s cubic-bezier(.2,0,0,1),width .2s cubic-bezier(.2,0,0,1)}
+.rz-pd-count{font-variant-numeric:tabular-nums}
+.rz-pd-panel{min-height:0;flex:1 1 auto}
+.rz-pd-filters{flex-wrap:wrap}
+.rz-pd-search{flex:1 1 220px;min-width:0;height:40px;padding:0 12px;margin:0;cursor:text;box-shadow:inset 0 0 0 1px var(--color-stroke-muted)}
+.rz-pd-search:focus-within{box-shadow:inset 0 0 0 2px var(--color-system-emphasis,#335fff)}
+.rz-pd-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;padding:0;font:inherit}
+.rz-pd-search input::-webkit-search-cancel-button{cursor:pointer}
+.rz-pd-chip{height:32px;padding:0 14px;border:0;cursor:pointer;background:var(--color-shift-200);color:var(--color-content-emphasis)}
+.rz-pd-chip[aria-pressed=true]{background:var(--color-content-emphasis);color:var(--color-surface-200)}
+.rz-pd-results{margin:0;min-height:16px}
+.rz-pd-scroll{height:min(46vh,420px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;margin-right:-12px;padding:2px 12px 2px 2px}
+.rz-pd-grid{display:grid;gap:16px 12px;grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+.rz-pd-grid[data-kind=nameplates]{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.rz-pd-tile{min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.rz-pd-tile-art{position:relative;width:100%;aspect-ratio:1/1;overflow:hidden;box-sizing:border-box;padding:8.5%;transition:background .12s}
+.rz-pd-tile:hover .rz-pd-tile-art{filter:brightness(.97)}
+.rz-pd-tile[aria-checked=true] .rz-pd-tile-art{box-shadow:0 0 0 2px currentColor}
+.rz-pd-tile:focus-visible{outline:0}.rz-pd-tile:focus-visible .rz-pd-tile-art{box-shadow:0 0 0 2px var(--color-system-emphasis,#335fff)}
+.rz-pd-grid[data-kind=nameplates] .rz-pd-tile-art{aspect-ratio:448/84;padding:0}
+.rz-pd-grid[data-kind=effects] .rz-pd-tile-art{aspect-ratio:3/4;padding:0}
+.rz-pd-tile-name{width:100%;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rz-pd-wearing{position:absolute;top:6px;left:6px;z-index:2;padding:1px 8px;border-radius:999px;background:var(--color-surface-0,#fff);color:var(--color-content-emphasis);box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.rz-pd-grid[data-kind=nameplates] .rz-pd-wearing{left:auto;right:6px}
+.rz-pd-tile-art>.rz-dc-face{width:100%}
+.rz-pd-fx-thumb{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;max-width:none}
+.rz-pd-np-art{position:absolute;inset:0;display:flex;align-items:center;isolation:isolate}
+.rz-pd-np-art>.rz-np{z-index:0}
+.rz-pd-np-name{position:relative;z-index:1;padding-left:14px;max-width:62%;font-size:15px;font-weight:700;color:var(--color-content-emphasis);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rz-pd-skel .rz-pd-tile-art{background:linear-gradient(90deg,var(--color-shift-100) 0%,var(--color-shift-300) 50%,var(--color-shift-100) 100%);background-size:200% 100%;animation:rz-dc-shimmer 1.2s linear infinite}
+.rz-pd-skel-line{height:14px;width:70%}
+.rz-pd-grid[data-kind=nameplates] .rz-pd-skel .rz-pd-tile-art{aspect-ratio:448/84}
+.rz-pd-sentinel{height:1px}
+.rz-pd-state{display:flex;flex-direction:column;align-items:center;gap:6px;padding:40px 16px;text-align:center}
+.rz-pd-status{flex:1;min-width:0;text-align:right}
+.rz-pd-status.rz-pd-error{color:var(--color-system-alert,#d4351c)}
+[data-rz-off]{opacity:.5;cursor:default!important}
+.rz-pd-row-thumb{display:inline-flex;width:32px;height:32px;flex:none}
+.rz-pd-row-thumb>img{width:100%;height:100%;object-fit:contain;display:block}
+/* nameplate colour swatches */
+.rz-dc-swatches{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rz-dc-swatch{width:28px;height:28px;padding:0;border-radius:50%;border:0;cursor:pointer;background:var(--sw);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);outline:2px solid transparent;outline-offset:2px;transition:outline-color .1s,transform .1s}
+.rz-dc-swatch:hover{transform:scale(1.08)}
+.rz-dc-swatch[aria-pressed=true]{outline-color:var(--color-content-emphasis)}
+.rz-dc-swatch:focus-visible{outline-color:var(--color-system-emphasis,#335fff)}
+.rz-dc-swatch-all{background:conic-gradient(#e7040f,#fed400,#63cd5a,#56ccff,#4278ff,#972fed,#f957b3,#e7040f)}
+.rz-dc-face{position:relative;width:62%;aspect-ratio:1;border-radius:50%}
+.rz-dc-face>.rz-dc-head-img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:var(--color-shift-300)}
+.rz-dc-toast{position:fixed;left:50%;bottom:32px;z-index:1101;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;
+  background:var(--color-content-emphasis,#202227);color:var(--color-surface-200,#fff);font:600 14px/20px "Builder Sans",Helvetica,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:rz-dc-rise .18s ease-out}
+@media (max-width:640px){.rz-pd-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.rz-pd-grid[data-kind=nameplates]{grid-template-columns:1fr}.rz-pd-scroll{height:40vh}}
+@media (prefers-reduced-motion:reduce){.rz-dc-toast,.rz-pd-skel .rz-pd-tile-art{animation:none}}
+.rz-fx>.rz-fx-canvas{position:absolute;inset:0;width:100%;height:100%}

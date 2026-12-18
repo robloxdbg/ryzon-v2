@@ -1,0 +1,21 @@
+__turbopack_load_page_chunks__("/dashboard/translator-portal", [
+  "static/chunks/0ecfm_oy1uhm-.js",
+  "static/chunks/0i-f3kpgk8cw2.js",
+  "static/chunks/2xezjitmhsi-q.js",
+  "static/chunks/2oq23vtan8_cc.js",
+  "static/chunks/259wqe1ns_xft.js",
+  "static/chunks/3v59_826-elx-.js",
+  "static/chunks/0i2qubo9ohrvi.js",
+  "static/chunks/1tvkal_41gz5g.js",
+  "static/chunks/05r0p4q0dtbfh.js",
+  "static/chunks/2t8pcr14yyi8z.js",
+  "static/chunks/19-vll7l-gsmg.js",
+  "static/chunks/3i66g1eakbx88.js",
+  "static/chunks/1so8pydp_dejc.js",
+  "static/chunks/0_u1kkuzpi0q2.js",
+  "static/chunks/26esfq-67fxuh.js",
+  "static/chunks/3qqik2kfx13tx.js",
+  "static/chunks/2iha4h-_oerj2.js",
+  "static/chunks/31jsuu_np0-g-.js",
+  "static/chunks/turbopack-1l28-b-nzujvx.js"
+])

@@ -1,0 +1,11 @@
+/* Settings › Account info › Owned Usernames (usernames-owned.js). Foundation classes carry colours, so light/dark and
+   every Website year apply; this only lays out the dropdown menu and rows. */
+[data-rz-section="usernames"] .rz-un-field { position: relative; }
+[data-rz-section="usernames"] .rz-un-menu { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 1050; }
+[data-rz-section="usernames"] .rz-un-menu [role=listbox] { max-height: 320px; overflow-y: auto; }
+[data-rz-section="usernames"] [role=option][aria-selected="true"] .foundation-web-menu-item-title { font-weight: 700; }
+[data-rz-section="usernames"] .rz-un-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
+[data-rz-section="usernames"] .rz-un-claim { display: flex; gap: 8px; align-items: center; }
+[data-rz-section="usernames"] .rz-un-claim input { flex: 1; min-width: 0; }
+[data-rz-section="usernames"] .rz-un-error { color: var(--color-system-alert, #d63c3c); }
+[data-rz-section="usernames"] .rz-un-ok { color: var(--color-system-success, #2e9e4f); }

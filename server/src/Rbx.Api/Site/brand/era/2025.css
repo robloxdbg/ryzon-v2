@@ -1,0 +1,111 @@
+/* Website year 2025: roblox.com as of June 2025 (stands for mid-Feb..Dec 2025). Values from docs/era/2025.md:
+   [SG] StyleGuide 944c0c29, [NAV] Navigation f7426ffb, [BLD] Builder 7fc67d38 (Wayback /charts 20250601001748),
+   [HOME] signed-in Home render of June 2025 HTML (archive.miikart.co/2025, see Builder addendum).
+   2025 already used Builder Sans and the Foundation grays, so tokens and type stay as the 2026 base. The real differences:
+   the classic 175px sprite left nav, flatter menus/panels, input-style comboboxes, game-card hover vignette.
+   Dark theme existed in 2025, so both modes are styled. Ryzon keeps its own logo. */
+
+html[data-era="2025"] body{--rz-nav:#f7f7f8;--rz-nav-sh:rgba(0,0,0,.1);--rz-ico:#7b7c7d;--rz-ico-h:#393b3d;--rz-fill:rgba(27,37,75,.08);--rz-focus:rgba(0,0,0,.3);--rz-ctl:rgba(27,37,75,.12);--rz-panel:#f7f7f8;--rz-tab-h:#bcbec8;--rz-sec:#6a6f81;--rz-sec-b:#494d5a;--rz-row-h:rgba(0,0,0,.1)}
+html[data-era="2025"] body:is(.dark-theme,.color-mode-dark){--rz-nav:#191a1f;--rz-nav-sh:rgba(0,0,0,.3);--rz-ico:#bdbebe;--rz-ico-h:#fff;--rz-fill:rgba(208,217,251,.08);--rz-focus:hsla(0,0%,100%,.3);--rz-ctl:rgba(208,217,251,.12);--rz-panel:#272930;--rz-tab-h:#494d5a;--rz-sec:#bcbec8;--rz-sec-b:#d5d7dd;--rz-row-h:hsla(0,0%,100%,.1)} /* [SG] .dark-theme input-field, btn and rbx-tabs rules; icon colours: nav sprite fills 7edd6c5b (light) / 8894c545 (dark) */
+
+/* Header [NAV]: 40px, #f7f7f8 / #191a1f, 1px #fff / #202227 bottom border (same as base). Links 16/500, no hover fill; 28px r8 search. */
+html[data-era="2025"] .rbx-header .nav-menu-title{font-weight:500;font-size:16px;background:none}
+html[data-era="2025"] .rbx-header .input-field{height:28px;border-radius:8px;background-color:var(--rz-fill);border-color:var(--color-stroke-default)}
+
+/* 28px nav sprite (images.rbxcdn.com/7edd6c5b4fa2be69.svg, 56x532) as a mask so one file serves both modes. [SG] .icon-nav-* positions.
+   Header bell and Robux keep the base glyphs: the [HOME] render shows a bell and the hexagon Robux icon. */
+html[data-era="2025"] .icon-regular-house{--rz-p:0 -140px}
+html[data-era="2025"] .icon-regular-person{--rz-p:0 -168px}
+html[data-era="2025"] .icon-regular-speech-bubble-align-center{--rz-p:0 -196px}
+html[data-era="2025"] .icon-regular-two-people{--rz-p:0 -224px}
+html[data-era="2025"] .icon-regular-person-standing{--rz-p:0 -252px}
+html[data-era="2025"] .icon-regular-backpack{--rz-p:0 -280px}
+html[data-era="2025"] .icon-regular-hand-two-arrows-horizontal{--rz-p:0 -308px}
+html[data-era="2025"] .icon-regular-three-people{--rz-p:0 -336px}
+html[data-era="2025"] .icon-regular-gear{--rz-p:0 -84px}
+html[data-era="2025"] :is(#left-navigation-container,.rbx-header) :is(.icon-regular-house,.icon-regular-person,.icon-regular-speech-bubble-align-center,.icon-regular-two-people,.icon-regular-person-standing,.icon-regular-backpack,.icon-regular-hand-two-arrows-horizontal,.icon-regular-three-people,.icon-regular-gear){--svg:url(/brand/era/2025/nav.svg);-webkit-mask-size:56px 532px;mask-size:56px 532px;-webkit-mask-position:var(--rz-p,0 0);mask-position:var(--rz-p,0 0);width:28px;height:28px;background-color:var(--rz-ico);transition:none;transform:none}
+html[data-era="2025"] :is(#left-navigation-container a,.rbx-header button):hover .icon{background-color:var(--rz-ico-h)} /* sprite hover column: same glyph, darker fill */
+
+/* Left nav [NAV]: the classic .rbx-left-col (2026 keeps it open, so the >=1688px docked look is used at every open width).
+   175px, #f7f7f8 / #191a1f, 0 0 8px shadow, ul padding 5px 10px, li margin 5px, 28px icons, 16/500 labels, no row fill.
+   Content sits right beside it (no 2026 289px reserve, no centred gutter strip); 12px = 2025 grid gutter (approx). */
+@media (min-width:1141px){html[data-era="2025"] :is(body,#wrap){--left-nav-reserved-width:175px}html[data-era="2025"] #content{margin-left:calc(var(--sidebar-reserved-width,0px) + 12px)}} /* keeps the community page's 327px list sidebar reserve */
+html[data-era="2025"] .left-nav{width:175px!important;overflow:hidden;background-color:var(--rz-nav);box-shadow:0 0 8px 0 var(--rz-nav-sh)}
+html[data-era="2025"] .left-nav :is(.width-\[289px\],.width-\[288px\]){width:175px}
+html[data-era="2025"] .left-nav .self-stretch{display:none} /* 2026's 1px divider at x=288 */
+html[data-era="2025"] .left-nav .padding-x-large{padding:5px 10px 0}
+html[data-era="2025"] .left-nav ul{gap:5px}
+html[data-era="2025"] .left-nav li a{font:500 16px/1.428571429 "Builder Sans","Helvetica Neue",Helvetica,Arial,"Lucida Grande",sans-serif;gap:3px;height:auto;min-height:29px;padding:0;border-radius:0;background:none;color:var(--color-content-emphasis)} /* approx: 29px row = 28px icon + label margins; 34px pitch in [HOME] */
+html[data-era="2025"] .left-nav li a .size-1000{width:28px;height:28px}
+html[data-era="2025"] .left-nav a>[role=presentation]{display:none}
+/* User row [HOME]/[NAV]: .avatar-headshot-xs 24px (margin 2px) + display name 16/500, then a .rbx-divider. No @username or badge. */
+html[data-era="2025"] .left-nav li:first-child{padding:0 0 5px;margin-bottom:5px;border-bottom:1px solid var(--color-stroke-default)}
+html[data-era="2025"] .left-nav li:first-child a{gap:3px}
+html[data-era="2025"] .left-nav li:first-child .size-1800{margin:2px}
+html[data-era="2025"] .left-nav li:first-child :is(.size-1800,.thumbnail-2d-container,img){width:24px!important;height:24px!important}
+html[data-era="2025"] .left-nav li:first-child :is(.text-body-medium,.icon-regular-roblox-plus,button){display:none} /* Switch Accounts stays in the gear menu */
+html[data-era="2025"] #left-navigation-container li:has(>a>img){display:none} /* Roblox event promo (Plus Days banner) from the 2026 Navigation bundle: Ryzon runs no such events */
+html[data-era="2025"] .left-nav li:first-child .text-title-medium{font:500 16px/1.4em "Builder Sans","Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--color-content-emphasis)}
+
+/* Type [BLD]: same Builder scale as 2026 (h1 32/800, h2-h4 20/700, header-2 16/500, caption 12/500). */
+html[data-era="2025"] .font-header-2{font-weight:500}
+html[data-era="2025"] .text-link{color:var(--color-content-emphasis);font-weight:500}
+
+/* Buttons [SG]: 8px, no hover colour change. Control is a flat tint, growth always #335fff, secondary an outline, primary inverts in dark (base). */
+html[data-era="2025"] :is(.btn-control-xs,.btn-control-sm,.btn-control-md,.btn-control-lg):is(*,:hover,:focus){background-color:var(--rz-ctl);border-color:transparent;color:var(--color-content-emphasis);border-radius:8px}
+html[data-era="2025"] :is(.btn-growth-xs,.btn-growth-sm,.btn-growth-md,.btn-growth-lg):is(*,:hover,:focus){background-color:#335fff;border-color:transparent;color:#f7f7f8;border-radius:8px}
+html[data-era="2025"] :is(.btn-secondary-xs,.btn-secondary-sm,.btn-secondary-md,.btn-secondary-lg){background-color:transparent;border-color:var(--rz-sec-b);color:var(--rz-sec);border-radius:8px}
+html[data-era="2025"] :is(.btn-secondary-xs,.btn-secondary-sm,.btn-secondary-md,.btn-secondary-lg):is(:hover,:focus){border-color:var(--color-content-emphasis);color:var(--color-content-emphasis)}
+html[data-era="2025"] .btn-toggle{background-color:var(--rz-tab-h)}
+html[data-era="2025"] .btn-toggle.on{background-color:#335fff}
+
+/* Inputs [SG] .input-field: 38px, padding 5px 12px, r8, tinted fill, darker border on focus, no glow. */
+html[data-era="2025"] .input-field{background-color:var(--rz-fill);border-color:var(--color-stroke-default);border-radius:8px}
+html[data-era="2025"] .input-field:focus{border-color:var(--rz-focus);box-shadow:none}
+html[data-era="2025"] .foundation-web-input{min-height:38px;height:38px;padding:5px 12px;background-color:var(--rz-fill);border:1px solid var(--color-stroke-default);border-radius:8px;box-shadow:none} /* approx: 2025 Settings bundle not archived; drawn as the [SG] .input-field / .rbx-select */
+html[data-era="2025"] button.foundation-web-input:is(:hover,:focus-visible){border-color:var(--rz-focus)}
+
+/* Menus [SG]: .dropdown-menu/.popover r4, 0 0 8px shadow, #f7f7f8 / #272930; rows 10px 6px with a rgba(0,0,0,.1) / rgba(255,255,255,.1) hover. Modals square. */
+html[data-era="2025"] :is(.dropdown-menu,.popover){border-radius:4px;border:0;background-color:var(--rz-panel);box-shadow:0 0 8px var(--rz-nav-sh)}
+html[data-era="2025"] .dropdown-menu li a{padding:10px 6px}
+html[data-era="2025"] .dropdown-menu li a:hover{background-color:var(--rz-row-h);color:var(--color-content-emphasis)}
+html[data-era="2025"] .foundation-web-menu{border-radius:4px;border:0;background-color:var(--rz-panel);box-shadow:0 0 8px var(--rz-nav-sh)} /* header gear menu, combobox lists: drawn as [SG] .popover .dropdown-menu */
+html[data-era="2025"] .foundation-web-menu>[role=group]{padding:6px}
+html[data-era="2025"] .foundation-web-menu-item{padding:10px 6px;border-radius:0}
+html[data-era="2025"] .foundation-web-menu-item-title{color:var(--color-content-default);font-size:16px}
+html[data-era="2025"] .foundation-web-menu-item:hover .foundation-web-menu-item-title{color:var(--color-content-emphasis)}
+html[data-era="2025"] .modal-dialog .modal-content{border-radius:0}
+
+/* Panels [SG]: .section-content #f7f7f8 / #272930, square, 15px. Tabs: 4px inset bars (vertical left, horizontal bottom). */
+html[data-era="2025"] :is(.section-content,.menu-vertical){border-radius:0}
+html[data-era="2025"] .rbx-tabs-horizontal .rbx-tab-heading{padding:12px 2%}
+html[data-era="2025"] .rbx-tabs-horizontal .rbx-tab-heading:hover{box-shadow:inset 0 -4px var(--rz-tab-h)}
+html[data-era="2025"] .rbx-tabs-horizontal .rbx-tab-heading.active{box-shadow:inset 0 -4px var(--color-content-emphasis)}
+html[data-era="2025"] [role=tablist].bg-none{background-color:var(--rz-panel)} /* Foundation tabs (Messages, ...) drawn as the same .rbx-tabs-horizontal */
+html[data-era="2025"] [role=tablist]+.bg-system-contrast{height:4px!important;background-color:var(--color-content-emphasis)}
+html[data-era="2025"] [role=tablist]>[role=tab]{font-weight:500}
+html[data-era="2025"] [role=tablist]>[role=tab]:not([aria-selected=true]):hover{box-shadow:inset 0 -4px var(--rz-tab-h)}
+
+/* Settings (/my/account) [SG]: 160px .menu-vertical, 12px/500 labels, 4px left bar (#bcbec8 / #494d5a hover). The rest of the 2025 Settings CSS
+   is not archived, so rows keep the base layout. */
+html[data-era="2025"] .menu-vertical .menu-option-content{padding:9px 5px 9px 9px;border-radius:0}
+html[data-era="2025"] .menu-vertical .menu-option-content:not(.active):hover{box-shadow:inset 4px 0 var(--rz-tab-h);background:transparent}
+html[data-era="2025"] .account-change-settings-button.btn-generic-edit-sm{border-radius:8px}
+html[data-era="2025"] .gender-button{border-color:var(--color-stroke-default);border-radius:8px;background-color:var(--rz-fill)} /* approx: same .input-field look */
+html[data-era="2025"] button.radius-circle:not(.foundation-web-icon-button){border-radius:8px} /* approx: 2025 [SG] buttons are all 8px; no pills (Trades tabs, Settings chips). Colours already match [SG] primary/control. */
+html[data-era="2025"] :is(button.radius-circle,.foundation-web-button){font-weight:500} /* [SG] buttons 500 */
+html[data-era="2025"] .rz-era-card[aria-checked="true"]{border-color:var(--color-content-emphasis);box-shadow:inset 0 0 0 1px var(--color-content-emphasis)} /* approx: 2025 selection idiom is #202227 (tabs), not blue */
+
+/* Game tiles [SG] .game-card: 8px thumbs, name 16/500 6px below; hover fades in a radial vignette over .3s. */
+html[data-era="2025"] .sdui-game-tile-primary [class*=text-title]{font-weight:500;font-size:16px;line-height:1.4em;margin-top:6px}
+html[data-era="2025"] .sdui-tile-image-container{position:relative}
+html[data-era="2025"] .sdui-tile-image-container::after{content:"";position:absolute;inset:0;border-radius:8px;background:radial-gradient(transparent,rgba(0,0,0,.4));opacity:0;transition:opacity .3s linear;pointer-events:none}
+html[data-era="2025"] .sdui-game-tile-primary:hover .sdui-tile-image-container::after{opacity:1}
+
+/* Center the page column in the space beside the nav, as roblox.com did (owner: pages sat to the left) */
+html[data-era="2025"] #content{margin-left:auto!important;margin-right:auto!important}
+/* [SG-0601] .content max-width steps 1338/1154/970, shifted by the 175px docked nav so the column keeps its gutters. */
+@media (max-width:1512px){html[data-era="2025"] #content{max-width:1154px}}
+@media (max-width:1328px){html[data-era="2025"] #content{max-width:970px}}
+html[data-era="2025"] #content:has(#avatar-web-app){max-width:none} /* 2026 avatar editor has fixed ~1230px columns */
+html[data-era="2025"] .has-groups-list-sidebar #content{margin-left:var(--sidebar-reserved-width)!important;max-width:none} /* community pages: keep the 327px communities list beside the nav (the centring above put the page under it) */

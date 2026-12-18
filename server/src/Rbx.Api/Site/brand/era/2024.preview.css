@@ -1,0 +1,6 @@
+/* 2024: #f2f4f5 page, 40px-ratio #dee1e3 header (1px #c7cbce rule) and 175px-ratio #dee1e3 left nav, white panels, 8px-rounded tiles (docs/era/2024.md). */
+.rz-era-card[data-year="2024"] .rz-era-prev { background: #f2f4f5; }
+.rz-era-card[data-year="2024"] .rz-era-prev .h { height: 8px; background: #dee1e3; box-shadow: 0 1px 0 #c7cbce; }
+.rz-era-card[data-year="2024"] .rz-era-prev .n { top: 8px; width: 16px; background: #dee1e3; box-shadow: 0 0 3px rgba(0,0,0,.1); }
+.rz-era-card[data-year="2024"] .rz-era-prev .c { left: 21px; top: 13px; }
+.rz-era-card[data-year="2024"] .rz-era-prev .c b { background: #fff; border-radius: 3px; }

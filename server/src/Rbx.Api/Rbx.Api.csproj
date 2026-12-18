@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.28.3" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.11" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.10" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+    <!-- Profile pictures: decode/crop/re-encode uploads. Six Labors Split License (Apache 2.0 for open-source/under $1M revenue).
+         Pinned to 3.1.x: 3.2 fails Release builds without a license key. Its open advisories (TIFF, BigTIFF, histogram equalisation, ICC CLUT) are fixed only in 3.2/4.1 and don't apply:
+         every load names a PNG, JPEG or GIF-only configuration, and nothing equalises or reads ICC entries. Keep it that way. -->
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="platform.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The site shell every server-rendered page is built from (SiteShell). It ships with the build so a deploy always
+         carries the repo's current header, sidebar and Navigation bundle, instead of whatever sits in Pages:Root. -->
+    <None Include="../../../pages/home/index.html" Link="Site/shell/home.html" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The Creator Dashboard (built from /creator-dashboard with `npm run build`), served on the create host. -->
+    <None Update="Site/create-app/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/studio-download/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/roblox-badges.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/brickcolors.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/bundle-outfits.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/group-permission-names.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/avatar-rules.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/collectibles/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/game-addons/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/trades.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/charts-page.bin" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/charts-sorts-metadata.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/charts-sort-detail.bin" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/messages-compose.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/platform-config-2026.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/app-policy-ios-2026.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/sendr-templates.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/home-page.bin" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/experience-details.bin" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/community-prompts.bin" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/landing-proto.desc" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/admin/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/brand/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/maintenance/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/brand/fonts/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/brand/era/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/brand/addons/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/brand/fonts/profile/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/admin/modules/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/value-app/**" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/webclient/*" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Site/avatar-studio/*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Site/affiliation-dependencies.html" LogicalName="Rbx.Api.Site.AffiliationDependencies" />
+  </ItemGroup>
+</Project>

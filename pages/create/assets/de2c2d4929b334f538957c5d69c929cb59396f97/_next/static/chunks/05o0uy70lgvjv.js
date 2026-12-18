@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="65fbe022-35c1-6ab9-777d-744667380585")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,304405,(e,t,r)=>{let s="/error";(window.__NEXT_P=window.__NEXT_P||[]).push([s,()=>e.r(980212)]),t.hot&&t.hot.dispose(function(){window.__NEXT_P.push([s])})},427942,e=>{"use strict";var t=e.i(269966);e.s(["f",()=>t.f])},980212,e=>{"use strict";var t=e.i(785517),r=e.i(341260),s=e.i(177608),o=e.i(427942);let i=new Set([400,403]),u=()=>{let e=(0,r.useRouter)();if(!e.isReady)return null;let s=Number.parseInt("string"==typeof e.query.statusCode?e.query.statusCode:"",10),u=!Number.isNaN(s)&&i.has(s)?s:400;return(0,t.jsx)(o.f,{errorCode:u})};u.getPageLayout=e=>(0,t.jsx)(s.f,{disableLeftNavigation:!0,children:e}),u.loggerConfig={rosId:"1271"},e.s(["default",0,u])}]);
+
+//# debugId=65fbe022-35c1-6ab9-777d-744667380585
+//# sourceMappingURL=3a338r7yiz6qd.js.map

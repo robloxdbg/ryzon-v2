@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="theme-color" content="#04060b">
+<title>Log in</title>
+<link rel="preload" as="image" href="/brand/login-bg.jpg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/pages/assets/BuilderSans-Regular.woff2">
+<style>
+  /* Builder Sans from the host's page assets (tools/fetch_login_assets.sh). */
+  @font-face { font-family: "Builder Sans"; src: url(/pages/assets/BuilderSans-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Builder Sans"; src: url(/pages/assets/BuilderSans-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+  @font-face { font-family: "Builder Sans"; src: url(/pages/assets/BuilderSans-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Builder Sans"; src: url(/pages/assets/BuilderSans-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+  :root {
+    color-scheme: dark;
+    --bg: #07080b; --line: #16181e; --field: #111319; --field-hover: #161921;
+    --fg: #f2f4f8; --soft: #b9bfcc; --muted: #737a89;
+    --blue: #335fff; --blue-hover: #4570ff; --err: #ff6b62;
+    --sans: "Builder Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #07080b !important; color: #f2f4f8 !important; }
+  body { font: 400 15px/1.45 var(--sans); -webkit-font-smoothing: antialiased; }
+
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) 480px; height: 100%; }
+
+  /* The scrolling games wall. It can't be clicked, paused or opened picture-in-picture. */
+  .showcase { position: relative; overflow: hidden; background: var(--bg) url(/brand/login-bg.jpg) center / cover; user-select: none; pointer-events: none; }
+  .showcase video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .side { display: flex; flex-direction: column; min-height: 0; overflow-y: auto; padding: 28px 48px; background: var(--bg); border-left: 1px solid var(--line); }
+  .logo { display: block; width: 100%; height: auto; margin: 0 0 36px; }
+  .side > main.center { flex: 1; display: flex !important; align-items: center; padding: 32px 0; }
+  .form { width: 100%; }
+  .form > form { display: flex; flex-direction: column; }
+
+  .seg { display: flex; gap: 24px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+  .seg a { position: relative; padding: 0 0 12px; color: var(--muted); font-weight: 600; font-size: 15px; text-decoration: none; transition: color .15s; }
+  .seg a:hover { color: var(--soft); }
+  .seg a[aria-current="page"] { color: var(--fg); }
+  .seg a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--blue); }
+  .seg a:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+
+  .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  body:not(.signup) .extra { margin-bottom: -18px; }
+  .field > label, .field > .label { font-size: 13px; font-weight: 600; color: var(--soft); }
+  .input { position: relative; display: flex; align-items: center; height: 48px; padding: 0 14px; border: 1px solid transparent; border-radius: 8px; background: var(--field); transition: background .15s, border-color .15s; }
+  .input:hover { background: var(--field-hover); }
+  .input:focus-within { border-color: var(--blue); }
+  .input input, .input select { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: var(--fg); font: 400 16px var(--sans); appearance: none; }
+  .input input::placeholder { color: var(--muted); }
+  .input select { cursor: pointer; padding-right: 18px; }
+  .input select:invalid { color: var(--muted); }
+  .input select option { background: var(--field); color: var(--fg); }
+  .input.select::after { content: ""; position: absolute; right: 14px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); pointer-events: none; }
+  .birthday { display: grid; grid-template-columns: 1.4fr .9fr 1fr; gap: 8px; }
+  .birthday > .input { min-width: 0; }
+  .reveal { flex: none; display: grid; place-items: center; width: 34px; height: 34px; margin-right: -8px; padding: 0; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; transition: color .15s; }
+  .reveal:hover { color: var(--fg); }
+  .reveal svg { width: 19px; height: 19px; }
+  .reveal .i-eye-off, .reveal[aria-pressed="true"] .i-eye { display: none; }
+  .reveal[aria-pressed="true"] .i-eye-off { display: block; }
+
+  .extra { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .4s cubic-bezier(.22, 1, .36, 1), opacity .25s; }
+  .extra > div { overflow: hidden; }
+  .signup .extra { grid-template-rows: 1fr; opacity: 1; }
+
+  #err { min-height: 20px; margin: 0 0 12px; color: var(--err); font-size: 14px; }
+  #err:empty { min-height: 0; margin: 0; }
+  .cf-turnstile { display: flex; justify-content: center; margin: 4px 0 14px; }
+  .go { display: flex; align-items: center; justify-content: center; width: 100%; height: 48px; border: 0; border-radius: 8px; background: var(--blue); color: #fff; font: 700 15px var(--sans); cursor: pointer; transition: background .15s; }
+  .go:hover:not(:disabled) { background: var(--blue-hover); }
+  .go:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .go:disabled { opacity: .5; cursor: default; }
+
+  /* The Discord step the server injects above the form. */
+  .side .ryzon-discord-verify { margin: 0 0 20px; }
+  .side .ryzon-discord-btn { width: 100%; height: 48px; border-radius: 8px; font-size: 15px; box-shadow: none; }
+
+  .foot { color: var(--muted); font-size: 12px; }
+
+  @media (max-width: 900px) {
+    html, body { overflow: auto; }
+    .page { display: block; height: auto; }
+    .showcase { height: 180px; }
+    .side { border-left: 0; border-top: 1px solid var(--line); padding: 28px 20px 24px; overflow: visible; }
+    .side > main.center { padding: 24px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .showcase video { display: none; } .extra { transition: none; } }
+</style>
+<!--rbx-brand--><style id="rbx-site-css">li.age-bracket-label>a>section{display:flex;align-items:center;align-self:center}</style><link rel="icon" type="image/png" href="/brand/favicon.png"><link rel="apple-touch-icon" href="/brand/icon.png"><link rel="stylesheet" href="/brand/brand.css"><!--/rbx-brand-->  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+<div class="page">
+  <section class="showcase" aria-hidden="true" oncontextmenu="return false">
+    <video id="bg" src="/brand/login-bg.mp4?v=1" poster="/brand/login-bg.jpg" autoplay muted loop playsinline preload="auto"
+      disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1"></video>
+  </section>
+
+  <div class="side">
+    <main class="center">
+      <div class="form">
+        <img class="logo" src="/brand/wordmark.png" alt="Ryzon" width="640" height="135">
+        <nav class="seg" aria-label="Account">
+          <a id="tab-login" href="/">Log in</a>
+          <a id="tab-signup" href="/?mode=signup">Sign up</a>
+        </nav>
+        <form id="form" novalidate>
+          <div class="field">
+            <label for="username">Username</label>
+            <div class="input"><input id="username" name="username" maxlength="20" autocomplete="username" spellcheck="false" autocapitalize="none"></div>
+          </div>
+          <div class="extra"><div>
+            <div class="field" role="group" aria-labelledby="bday">
+              <span class="label" id="bday">Birthday</span>
+              <div class="birthday">
+                <div class="input select"><select id="month" aria-label="Month" required><option value="" disabled selected>Month</option></select></div>
+                <div class="input select"><select id="day" aria-label="Day" required><option value="" disabled selected>Day</option></select></div>
+                <div class="input select"><select id="year" aria-label="Year" required><option value="" disabled selected>Year</option></select></div>
+              </div>
+            </div>
+          </div></div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input">
+              <input id="password" name="password" type="password" maxlength="200" autocomplete="current-password">
+              <button class="reveal" id="reveal" type="button" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="i-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></svg><svg class="i-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></svg></button>
+            </div>
+          </div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAGbYdIW-1a9DH6r-" data-theme="dark" data-size="flexible" data-language="en"></div>
+          <div id="err" role="alert"></div>
+          <button class="go" id="submit"><span id="submit-label">Log in</span></button>
+        </form>
+      </div>
+    </main>
+    <div class="foot">&copy; 2026 Ryzon</div>
+  </div>
+</div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+
+  // Background video: keep it playing if something pauses it.
+  const bg = $('bg');
+  const resume = () => { if (bg.paused) bg.play().catch(() => {}); };
+  bg.addEventListener('pause', resume);
+  document.addEventListener('visibilitychange', resume);
+  if ('mediaSession' in navigator) for (const a of ['pause', 'stop']) try { navigator.mediaSession.setActionHandler(a, resume); } catch {}
+  const params = new URLSearchParams(location.search);
+  const returnUrl = /^\/(?!\/)/.test(params.get('returnUrl') || '') ? params.get('returnUrl') : '/home';
+  const qs = `?returnUrl=${encodeURIComponent(returnUrl)}`;
+  $('tab-login').href = `/${qs}`;
+  $('tab-signup').href = `/?mode=signup&returnUrl=${encodeURIComponent(returnUrl)}`;
+
+  // Birthday dropdowns (month / day / year), sent as YYYY-MM-DD.
+  ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    .forEach((m, i) => $('month').add(new Option(m, i + 1)));
+  for (let d = 1; d <= 31; d++) $('day').add(new Option(d, d));
+  for (let y = new Date().getFullYear(), end = y - 100; y >= end; y--) $('year').add(new Option(y, y));
+  const birthdate = () => {
+    const y = +$('year').value, m = +$('month').value, d = +$('day').value;
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return y && m && d && dt.getUTCMonth() === m - 1 ? dt.toISOString().slice(0, 10) : null;
+  };
+
+  // Log in and sign up share the page; the switch keeps the URL in step.
+  let signup;
+  function setMode(s, push) {
+    signup = s;
+    document.body.classList.toggle('signup', s);
+    $(s ? 'tab-signup' : 'tab-login').setAttribute('aria-current', 'page');
+    $(s ? 'tab-login' : 'tab-signup').removeAttribute('aria-current');
+    document.title = s ? 'Sign up' : 'Log in';
+    $('submit-label').textContent = s ? 'Create account' : 'Log in';
+    $('password').placeholder = s ? '8 characters or more' : '';
+    $('password').autocomplete = s ? 'new-password' : 'current-password';
+    for (const el of document.querySelectorAll('.extra input, .extra select')) el.tabIndex = s ? 0 : -1;
+    $('err').textContent = '';
+    if (push) history.replaceState(null, '', s ? '/?mode=signup' : '/');
+  }
+  setMode(new URLSearchParams(location.search).get('mode') === 'signup');
+  addEventListener('popstate', () => setMode(new URLSearchParams(location.search).get('mode') === 'signup'));
+  for (const id of ['tab-login', 'tab-signup']) {
+    $(id).addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      const s = id === 'tab-signup';
+      if (s !== signup) setMode(s, true);
+      $('username').focus();
+    });
+  }
+
+  $('reveal').addEventListener('click', () => {
+    const show = $('password').type === 'password';
+    $('password').type = show ? 'text' : 'password';
+    $('reveal').setAttribute('aria-pressed', show);
+    const label = show ? 'Hide password' : 'Show password';
+    $('reveal').setAttribute('aria-label', label);
+    $('reveal').title = label;
+  });
+
+  let pendingChallenge = null, csrf = '';
+  const codeField = document.createElement('input');
+  codeField.id = 'verification-code'; codeField.type = 'text';
+  codeField.inputMode = 'numeric'; codeField.autocomplete = 'one-time-code';
+  codeField.pattern = '[0-9]{6}'; codeField.maxLength = 6;
+  codeField.placeholder = '6-digit verification code';
+  codeField.setAttribute('aria-label', 'Two-step verification code');
+  const codeRow = document.createElement('div'); codeRow.hidden = true;
+  codeRow.className = 'field';
+  const codeInput = document.createElement('div'); codeInput.className = 'input'; codeInput.append(codeField);
+  codeRow.append(codeInput); $('submit').before(codeRow);
+  async function request(url, payload, headers = {}) {
+    const send = () => fetch(url, { method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json', ...(csrf ? {'x-csrf-token': csrf} : {}), ...headers }, body: JSON.stringify(payload) });
+    let response = await send();
+    const token = response.headers.get('x-csrf-token');
+    if (response.status === 403 && token && token !== csrf) { csrf = token; response = await send(); }
+    return response;
+  }
+  async function result(response) {
+    const value = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(value.errors?.[0]?.message || `Request failed (HTTP ${response.status})`);
+    return value;
+  }
+  function clearChallenge() {
+    pendingChallenge = null; codeField.value = ''; codeField.required = false; codeRow.hidden = true;
+  }
+  for (const id of ['username', 'password', 'tab-login', 'tab-signup']) $(id).addEventListener(id.startsWith('tab-') ? 'click' : 'input', clearChallenge);
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = $('err');
+    const body = { username: $('username').value.trim(), password: $('password').value };
+    if (!body.username || !body.password) return (err.textContent = 'Enter your username and password.');
+    if (signup) { body.birthdate = birthdate(); if (!body.birthdate) return (err.textContent = 'Enter a valid birthday.'); }
+    err.textContent = ''; $('submit').disabled = true;
+    try {
+      const turnstileToken = ($('form').querySelector('[name="cf-turnstile-response"]') || {}).value || '';
+      if (!pendingChallenge && !turnstileToken) throw new Error('Complete the verification challenge.');
+      const payload = signup ? { username: body.username, password: body.password, birthday: body.birthdate, turnstileToken }
+        : { ctype: 'Username', cvalue: body.username, password: body.password, turnstileToken };
+      const headers = {};
+      if (pendingChallenge) {
+        if (!/^[0-9]{6}$/.test(codeField.value.trim())) throw new Error('Enter the 6-digit verification code.');
+        const c = pendingChallenge;
+        const verified = await result(await request(`/_h/twostepverification/v1/users/${encodeURIComponent(c.userId)}/challenges/email/verify`,
+          { challengeId: c.challengeId, actionType: 'Login', code: codeField.value.trim() }));
+        const metadata = JSON.stringify({ challengeId: c.challengeId, verificationToken: verified.verificationToken });
+        await result(await request('/_h/apis/challenge/v1/continue', { challengeId: c.challengeId, challengeType: 'twostepverification', challengeMetadata: metadata }));
+        Object.assign(headers, { 'rblx-challenge-id': c.challengeId, 'rblx-challenge-type': 'twostepverification', 'rblx-challenge-metadata': btoa(metadata) });
+      }
+      const r = await request(signup ? '/v1/signup' : '/v2/login', payload, headers);
+      if (r.ok) { clearChallenge(); return location.assign(returnUrl); }
+      if (!signup && r.headers.get('rblx-challenge-type') === 'twostepverification') {
+        const metadata = JSON.parse(atob(r.headers.get('rblx-challenge-metadata') || ''));
+        const challengeId = r.headers.get('rblx-challenge-id');
+        if (!challengeId || !metadata.userId) throw new Error('Invalid verification response. Please try signing in again.');
+        clearChallenge();
+        await result(await request(`/_h/twostepverification/v1/users/${encodeURIComponent(metadata.userId)}/challenges/email/send-code`,
+          { challengeId, actionType: 'Login' }));
+        pendingChallenge = { challengeId, userId: metadata.userId }; codeRow.hidden = false; codeField.required = true;
+        err.textContent = 'Enter the verification code sent to your linked Discord account.'; codeField.focus();
+        return;
+      }
+      clearChallenge(); await result(r);
+    } catch (error) {
+      err.textContent = error.message || 'Could not reach the server.';
+      if (!pendingChallenge && window.turnstile) window.turnstile.reset();
+    } finally { $('submit').disabled = false; }
+  });
+</script>
+</body>
+</html>

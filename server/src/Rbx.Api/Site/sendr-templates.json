@@ -1,0 +1,448 @@
+{
+ "MarketplaceInactiveUser": {
+  "notificationType": "MarketplaceInactiveUser",
+  "currentState": "default",
+  "states": {
+   "default": {
+    "layoutKey": "Default",
+    "visualItems": {
+     "textBody": [
+      {
+       "visualItemType": "TextBody",
+       "label": {
+        "text": "Head to the Marketplace to find new styles to take your avatar to the next level!",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "notificationAPI",
+         "path": "MarketplaceInactiveUserIgnoreAction",
+         "nextState": "",
+         "fallbackState": "default"
+        },
+        {
+         "actionType": "deeplink",
+         "path": "roblox://navigation/catalog",
+         "nextState": "",
+         "fallbackState": "default"
+        }
+       ],
+       "title": {
+        "text": "Level Up Your Look！",
+        "styledElements": [
+         {
+          "styledElementType": "highlight",
+          "offset": 0,
+          "length": 19
+         }
+        ]
+       },
+       "eventName": "MarketplaceInactiveUserBody",
+       "clientEventsPayload": {}
+      }
+     ],
+     "button": [
+      {
+       "visualItemType": "Button",
+       "label": {
+        "text": "Dismiss",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "notificationAPI",
+         "path": "MarketplaceInactiveUserIgnoreAction",
+         "nextState": "",
+         "fallbackState": "default"
+        },
+        {
+         "actionType": "dismiss",
+         "path": "",
+         "nextState": "",
+         "fallbackState": "default"
+        }
+       ],
+       "buttonStyle": "Secondary",
+       "eventName": "streamVisualItemClicked",
+       "clientEventsPayload": {},
+       "visualItemName": "MarketplaceInactiveUserIgnoreButton"
+      },
+      {
+       "visualItemType": "Button",
+       "label": {
+        "text": "View",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "notificationAPI",
+         "path": "MarketplaceInactiveUserIgnoreAction",
+         "nextState": "",
+         "fallbackState": "default"
+        },
+        {
+         "actionType": "deeplink",
+         "path": "roblox://navigation/catalog",
+         "nextState": "",
+         "fallbackState": "default"
+        }
+       ],
+       "buttonStyle": "Primary",
+       "eventName": "streamVisualItemClicked",
+       "clientEventsPayload": {},
+       "visualItemName": "MarketplaceInactiveUserViewButton"
+      }
+     ],
+     "thumbnail": [
+      {
+       "visualItemType": "Thumbnail",
+       "id": "114980166646741",
+       "idType": "assetThumbnail"
+      }
+     ],
+     "metaAction": []
+    }
+   }
+  },
+  "minVersion": "1.0",
+  "timeBeforeRefresh": "60",
+  "clientEventsPayload": {},
+  "bundleKey": ""
+ },
+ "GroupShout": {
+  "notificationType": "GroupShout",
+  "currentState": "notifications-on",
+  "states": {
+   "notifications-on": {
+    "layoutKey": "Default",
+    "visualItems": {
+     "textBody": [
+      {
+       "visualItemType": "TextBody",
+       "label": {
+        "text": "学乱 GAKURAN: THANKSGIVING UPDATE",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "deeplink",
+         "path": "roblox://navigation/group?groupId=416091513",
+         "nextState": "",
+         "fallbackState": "notifications-on"
+        }
+       ],
+       "title": {
+        "text": "(学乱) Gakuran posted an announcement",
+        "styledElements": [
+         {
+          "styledElementType": "highlight",
+          "offset": 0,
+          "length": 35
+         }
+        ]
+       },
+       "eventName": "GroupShoutBody",
+       "clientEventsPayload": {}
+      }
+     ],
+     "button": [
+      {
+       "visualItemType": "Button",
+       "label": {
+        "text": "Dismiss",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "notificationAPI",
+         "path": "GroupShoutIgnoreAction",
+         "nextState": "",
+         "fallbackState": "notifications-on"
+        },
+        {
+         "actionType": "dismiss",
+         "path": "",
+         "nextState": "",
+         "fallbackState": "notifications-on"
+        }
+       ],
+       "buttonStyle": "Secondary",
+       "eventName": "streamVisualItemClicked",
+       "clientEventsPayload": {},
+       "visualItemName": "GroupShoutIgnoreButton"
+      },
+      {
+       "visualItemType": "Button",
+       "label": {
+        "text": "Read",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "deeplink",
+         "path": "roblox://navigation/group?groupId=416091513",
+         "nextState": "",
+         "fallbackState": "notifications-on"
+        }
+       ],
+       "buttonStyle": "Growth",
+       "eventName": "streamVisualItemClicked",
+       "clientEventsPayload": {},
+       "visualItemName": "GroupShoutViewButton"
+      }
+     ],
+     "thumbnail": [
+      {
+       "visualItemType": "Thumbnail",
+       "id": "416091513",
+       "idType": "groupThumbnail"
+      }
+     ],
+     "metaAction": []
+    }
+   }
+  },
+  "minVersion": "1.0",
+  "timeBeforeRefresh": "60",
+  "clientEventsPayload": {},
+  "bundleKey": ""
+ },
+ "CampaignOfferAvailableV2": {
+  "notificationType": "CampaignOfferAvailableV2",
+  "currentState": "default",
+  "states": {
+   "default": {
+    "layoutKey": "Default",
+    "visualItems": {
+     "textBody": [
+      {
+       "visualItemType": "TextBody",
+       "label": {
+        "text": "Expires on Oct 19, 1:59 AM",
+        "styledElements": []
+       },
+       "actions": [],
+       "title": {
+        "text": "You got 60% off an avatar item",
+        "styledElements": [
+         {
+          "styledElementType": "highlight",
+          "offset": 0,
+          "length": 30
+         }
+        ]
+       },
+       "eventName": "CampaignOfferAvailableV2defaultBody",
+       "clientEventsPayload": {}
+      }
+     ],
+     "button": [
+      {
+       "visualItemType": "Button",
+       "label": {
+        "text": "Dismiss",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "notificationAPI",
+         "path": "RevokeAction",
+         "nextState": "",
+         "fallbackState": "default"
+        },
+        {
+         "actionType": "dismiss",
+         "path": "",
+         "nextState": "",
+         "fallbackState": "default"
+        }
+       ],
+       "buttonStyle": "Secondary",
+       "eventName": "streamVisualItemClicked",
+       "clientEventsPayload": {},
+       "visualItemName": "ignoreButton"
+      },
+      {
+       "visualItemType": "Button",
+       "label": {
+        "text": "View",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "deeplink",
+         "path": "roblox://navigation/catalog",
+         "nextState": "",
+         "fallbackState": ""
+        }
+       ],
+       "buttonStyle": "Primary",
+       "eventName": "streamVisualItemClicked",
+       "clientEventsPayload": {},
+       "visualItemName": "view"
+      }
+     ],
+     "thumbnail": [
+      {
+       "visualItemType": "Thumbnail",
+       "id": "roblox",
+       "idType": "icon"
+      }
+     ],
+     "metaAction": []
+    }
+   }
+  },
+  "minVersion": "1.0",
+  "timeBeforeRefresh": "60",
+  "clientEventsPayload": {},
+  "bundleKey": ""
+ },
+ "FriendRequestAccepted": {
+  "notificationType": "FriendRequestAccepted",
+  "currentState": "default",
+  "states": {
+   "default": {
+    "layoutKey": "Default",
+    "visualItems": {
+     "textBody": [
+      {
+       "visualItemType": "TextBody",
+       "label": {
+        "text": "{{name}} accepted your friend request.",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "deeplink",
+         "path": "roblox://navigation/profile?userId={{userId}}",
+         "nextState": "",
+         "fallbackState": "default"
+        }
+       ],
+       "eventName": "FriendRequestAcceptedBody",
+       "clientEventsPayload": {}
+      }
+     ],
+     "button": [
+      {
+       "visualItemType": "Button",
+       "label": {
+        "text": "Dismiss",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "notificationAPI",
+         "path": "FriendRequestAcceptedDismissAction",
+         "nextState": "",
+         "fallbackState": "default"
+        },
+        {
+         "actionType": "dismiss",
+         "path": "",
+         "nextState": "",
+         "fallbackState": "default"
+        }
+       ],
+       "buttonStyle": "Secondary",
+       "eventName": "streamVisualItemClicked",
+       "clientEventsPayload": {},
+       "visualItemName": "FriendRequestAcceptedDismissButton"
+      },
+      {
+       "visualItemType": "Button",
+       "label": {
+        "text": "Chat",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "deeplink",
+         "path": "roblox://navigation/chat?userId={{userId}}&entryPoint=NotificationStream",
+         "nextState": "",
+         "fallbackState": "default"
+        }
+       ],
+       "buttonStyle": "Primary",
+       "eventName": "chat",
+       "clientEventsPayload": {},
+       "visualItemName": ""
+      }
+     ],
+     "thumbnail": [
+      {
+       "visualItemType": "Thumbnail",
+       "id": "{{userId}}",
+       "idType": "userThumbnail"
+      }
+     ],
+     "metaAction": []
+    }
+   },
+   "u13": {
+    "layoutKey": "Default",
+    "visualItems": {
+     "textBody": [
+      {
+       "visualItemType": "TextBody",
+       "label": {
+        "text": "{{name}} accepted your friend request.",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "deeplink",
+         "path": "roblox://navigation/profile?userId={{userId}}",
+         "nextState": "",
+         "fallbackState": "default"
+        }
+       ],
+       "eventName": "FriendRequestAcceptedBody",
+       "clientEventsPayload": {}
+      }
+     ],
+     "button": [
+      {
+       "visualItemType": "Button",
+       "label": {
+        "text": "Dismiss",
+        "styledElements": []
+       },
+       "actions": [
+        {
+         "actionType": "notificationAPI",
+         "path": "FriendRequestAcceptedDismissAction",
+         "nextState": "",
+         "fallbackState": "default"
+        },
+        {
+         "actionType": "dismiss",
+         "path": "",
+         "nextState": "",
+         "fallbackState": "default"
+        }
+       ],
+       "buttonStyle": "Secondary",
+       "eventName": "streamVisualItemClicked",
+       "clientEventsPayload": {},
+       "visualItemName": "FriendRequestAcceptedDismissButton"
+      }
+     ],
+     "thumbnail": [
+      {
+       "visualItemType": "Thumbnail",
+       "id": "{{userId}}",
+       "idType": "userThumbnail"
+      }
+     ],
+     "metaAction": []
+    }
+   }
+  },
+  "minVersion": "1.0",
+  "timeBeforeRefresh": "60",
+  "clientEventsPayload": {},
+  "bundleKey": ""
+ }
+}

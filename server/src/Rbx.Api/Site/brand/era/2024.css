@@ -1,0 +1,178 @@
+/* Website year 2024: roblox.com as of June 2024. Values from docs/era/2024.md: [SG] StyleGuide dd14ec5b, [NAV] Navigation cf3fc474,
+   [BLD] Builder e94c0adc, [GC] GameCarousel 093c9212 (Wayback /discover 20240601022915; colours/radii same in Jan and Dec 2024).
+   Dark theme existed in 2024, so both modes are styled. Font: Builder Sans (body.builder-font from late May 2024). It is not
+   redistributable, so nothing is vendored: the base Builder bundle already provides "Builder Sans"; 2024's own fallbacks follow.
+   Ryzon keeps its own logo. */
+
+/* Tokens. 2026 legacy StyleGuide: surface-0 = page, 100 = header, 200 = header border, 300 = panels/menus. [SG]/[NAV] colours. */
+html[data-era="2024"] :is(body,[class*="theme-"]){--config-text-font:"Builder Sans","Helvetica Neue",Helvetica,Arial,"Lucida Grande",sans-serif;--config-theme-text-font:var(--config-text-font);--radius-large:8px;--radius-medium:8px}
+html[data-era="2024"] :is(.light-theme,.color-mode-light){
+ --color-surface-0:#f2f4f5;--color-surface-100:#dee1e3;--color-surface-200:#c7cbce;--color-surface-300:#fff;
+ --color-content-emphasis:#393b3d;--color-content-default:#606162;--color-content-muted:rgba(0,0,0,.6);--color-content-link:#393b3d;
+ --color-stroke-default:rgba(57,59,61,.2);--color-stroke-emphasis:#606162;--color-stroke-muted:rgba(57,59,61,.2);
+ --color-shift-100:rgba(0,0,0,.05);--color-shift-200:rgba(0,0,0,.1);--color-shift-300:rgba(0,0,0,.1);--color-shift-400:rgba(0,0,0,.2); /* approx: [SG] hover fills are rgba(0,0,0,.1) */
+ --color-action-emphasis-background:#393b3d;--color-action-emphasis-border:#393b3d;--color-action-emphasis-foreground:#fff;
+ --color-action-standard-background:transparent;--color-action-standard-border:#606162;--color-action-standard-foreground:rgba(0,0,0,.6);
+ --color-system-success:#00b06f;--color-system-alert:#f74b52;--color-system-emphasis:#393b3d;
+ --inverse-surface-0:#393b3d;--inverse-content-emphasis:#fff;--color-state-hover:rgba(0,0,0,.1);--color-state-press:rgba(0,0,0,.2);--color-common-shimmer:rgba(0,0,0,.1);
+ --rz-nav:#dee1e3;--rz-search:#fdfdfe;--rz-input:hsla(0,0%,100%,.9);--rz-focus:rgba(0,0,0,.3);--rz-icon:#7b7c7d;--rz-sel:#bdbebe;--rz-shadow:rgba(0,0,0,.1)}
+html[data-era="2024"] :is(.dark-theme,.color-mode-dark){
+ --color-surface-0:#232527;--color-surface-100:#191b1d;--color-surface-200:#111214;--color-surface-300:#393b3d;
+ --color-content-emphasis:#fff;--color-content-default:#bdbebe;--color-content-muted:hsla(0,0%,100%,.7);--color-content-link:#fff;
+ --color-stroke-default:hsla(0,0%,100%,.2);--color-stroke-emphasis:#bdbebe;--color-stroke-muted:hsla(0,0%,100%,.2);
+ --color-shift-100:hsla(0,0%,100%,.05);--color-shift-200:hsla(0,0%,100%,.1);--color-shift-300:hsla(0,0%,100%,.1);--color-shift-400:hsla(0,0%,100%,.2); /* approx: as light */
+ --color-action-emphasis-background:#fff;--color-action-emphasis-border:#fff;--color-action-emphasis-foreground:#393b3d;
+ --color-action-standard-background:transparent;--color-action-standard-border:#bdbebe;--color-action-standard-foreground:hsla(0,0%,100%,.7);
+ --color-system-success:#00b06f;--color-system-alert:#f74b52;--color-system-emphasis:#fff;
+ --inverse-surface-0:#fff;--inverse-content-emphasis:#393b3d;--color-state-hover:hsla(0,0%,100%,.1);--color-state-press:hsla(0,0%,100%,.2);--color-common-shimmer:rgba(57,59,61,.5);
+ --rz-nav:#191b1d;--rz-search:#232527;--rz-input:rgba(0,0,0,.7);--rz-focus:hsla(0,0%,100%,.3);--rz-icon:#bdbebe;--rz-sel:#656668;--rz-shadow:rgba(0,0,0,.3)} /* approx: dark search fill */
+html[data-era="2024"] #content{padding-top:12px}
+/* [SG] .content max-width steps 1338/1154/970, shifted by the 175px docked nav so the column stays centred with gutters. */
+@media (max-width:1512px){html[data-era="2024"] #content{max-width:1154px}}
+@media (max-width:1328px){html[data-era="2024"] #content{max-width:970px}}
+html[data-era="2024"] #content:has(#avatar-web-app){max-width:none} /* 2026 avatar editor has fixed ~1230px columns */
+
+/* Header [NAV]: 40px, #dee1e3 / #191b1d + 1px #c7cbce / #111214 border (tokens). Links 16/500, 2px underline on hover; 28px r8 near-white search
+   (.input-field hsla(0,0%,100%,.9) on the #f2f4f5 .navbar-search = #fdfdfe). */
+html[data-era="2024"] .rbx-header .rbx-navbar li:hover{box-shadow:inset 0 -2px 0 var(--color-content-emphasis)}
+html[data-era="2024"] .rbx-header .nav-menu-title{font-weight:500;font-size:16px}
+html[data-era="2024"] .rbx-navbar a[href="/charts"]{font-size:0!important} /* [HTML0601] the first link read Discover until the Jul-Aug 2024 rename */
+html[data-era="2024"] .rbx-navbar a[href="/charts"]::after{content:"Discover";font-size:16px}
+html[data-era="2024"] .rbx-header .input-field{background-color:var(--rz-search);border-color:var(--color-stroke-default);border-radius:8px;height:28px;color:var(--color-content-emphasis)}
+
+/* 28px thin-outline sprite (navigation_light.svg 5be09c7c, 56x532, used all of 2024) as a mask so one file serves both modes. [SG] positions. */
+html[data-era="2024"] .icon-regular-house{--rz-p:0 -140px}
+html[data-era="2024"] .icon-regular-person{--rz-p:0 -168px}
+html[data-era="2024"] .icon-regular-speech-bubble-align-center{--rz-p:0 -196px}
+html[data-era="2024"] .icon-regular-two-people{--rz-p:0 -224px}
+html[data-era="2024"] .icon-regular-person-standing{--rz-p:0 -252px}
+html[data-era="2024"] .icon-regular-backpack{--rz-p:0 -280px}
+html[data-era="2024"] .icon-regular-hand-two-arrows-horizontal{--rz-p:0 -308px}
+html[data-era="2024"] .icon-regular-three-people{--rz-p:0 -336px}
+html[data-era="2024"] .icon-regular-building-store{--rz-p:0 -420px}
+html[data-era="2024"] .icon-regular-gift-card{--rz-p:0 -504px}
+html[data-era="2024"] .icon-regular-robux{--rz-p:0 -28px}
+html[data-era="2024"] .icon-regular-gear{--rz-p:0 -84px}
+html[data-era="2024"] .icon-regular-bell{--rz-p:0 -448px}
+html[data-era="2024"] :is(#left-navigation-container,.rbx-header) :is(.icon-regular-house,.icon-regular-person,.icon-regular-speech-bubble-align-center,.icon-regular-two-people,.icon-regular-person-standing,.icon-regular-backpack,.icon-regular-hand-two-arrows-horizontal,.icon-regular-three-people,.icon-regular-building-store,.icon-regular-gift-card,.icon-regular-robux,.icon-regular-gear,.icon-regular-bell){--svg:url(/brand/era/2024/nav.svg);-webkit-mask-size:56px 532px;mask-size:56px 532px;-webkit-mask-position:var(--rz-p,0 0);mask-position:var(--rz-p,0 0);width:28px;height:28px}
+
+/* Left nav [NAV] .rbx-left-col, the >=1688px docked look (2026 keeps it open; the hamburger overlay needs JS): 175px, #dee1e3 / #191b1d,
+   0 0 8px shadow, ul padding 5px 0 0 10px, li margin 5px 0 (~33px pitch), 28px icons, labels 16/500 with 3px margin, no row fill.
+   Content sits right beside it: no 2026 289px reserve, no centred gutter strip, no 1px divider. */
+@media (min-width:1141px){html[data-era="2024"] :is(body,#wrap){--left-nav-reserved-width:175px}html[data-era="2024"] .wrap:not(.has-groups-list-sidebar) #content{margin:0 12px}} /* approx: 12px gutter; community pages keep their sidebar offset */
+html[data-era="2024"] .left-nav{width:175px!important;overflow:hidden;background-color:var(--rz-nav);box-shadow:0 0 8px 0 var(--rz-shadow)}
+html[data-era="2024"] .left-nav :is(.width-\[289px\],.width-\[288px\]){width:175px}
+html[data-era="2024"] .left-nav .self-stretch{display:none}
+html[data-era="2024"] .left-nav .padding-x-large{padding:5px 0 0 10px}
+html[data-era="2024"] .left-nav ul{gap:5px}
+html[data-era="2024"] .left-nav li{width:155px}
+html[data-era="2024"] .left-nav li a{font:500 16px/1.42857 var(--config-text-font);gap:3px;height:auto;min-height:28px;padding:0;border-radius:0;background:none;color:var(--color-content-emphasis)}
+html[data-era="2024"] .left-nav li a .size-1000{width:28px;height:28px}
+html[data-era="2024"] .left-nav li a .icon{color:var(--rz-icon)}
+html[data-era="2024"] .left-nav li a:hover .icon{color:var(--color-content-emphasis)}
+html[data-era="2024"] .left-nav a>[role=presentation]{display:none}
+/* User row [NAV] .text-nav .avatar-headshot-xs 24px (margin 2px) + name .font-header-2 16/500, then an .rbx-divider. No @username or badge. */
+html[data-era="2024"] .left-nav li:first-child{padding:0 0 5px;margin-bottom:5px;border-bottom:1px solid var(--color-stroke-default)}
+html[data-era="2024"] .left-nav li:first-child a{gap:3px}
+html[data-era="2024"] .left-nav li:first-child .size-1800{width:24px!important;height:24px!important;margin:2px}
+html[data-era="2024"] .left-nav li:first-child :is(.thumbnail-2d-container,img){width:24px!important;height:24px!important}
+html[data-era="2024"] .left-nav li:first-child :is(.text-body-medium,a .icon,button){display:none} /* Switch Accounts stays in the gear menu */
+html[data-era="2024"] .left-nav li:first-child .text-title-medium{font:500 16px/1.42857 var(--config-text-font);color:var(--color-content-emphasis)}
+html[data-era="2024"] #left-navigation-container li:has(>a>img){display:none} /* Roblox event promo (Plus Days banner) from the 2026 Navigation bundle: never in 2024 */
+
+/* Type [BLD] .builder-font scale: h1 32/800, h2-h4 20/700, header-2 16/500, body 16/400, caption 12/500. */
+html[data-era="2024"] :is(#user-account,#HomeContainer) h1{font:800 32px/1.4em var(--config-text-font);padding:5px 0;margin:0}
+html[data-era="2024"] .font-header-2{font-weight:500}
+html[data-era="2024"] .text-link{color:var(--color-content-emphasis);font-weight:500}
+
+/* Buttons [SG]: monochrome, 8px. Primary charcoal (white in dark), no hover change; growth #00b06f; secondary/control outline. */
+html[data-era="2024"] :is(.btn-primary-xs,.btn-primary-sm,.btn-primary-md,.btn-primary-lg,.btn-cta-md):is(*,:hover,:focus,:visited){background-color:var(--color-action-emphasis-background);border-color:var(--color-action-emphasis-background);color:var(--color-action-emphasis-foreground);border-radius:8px}
+html[data-era="2024"] :is(.btn-growth-xs,.btn-growth-sm,.btn-growth-md,.btn-growth-lg):is(*,:hover,:focus,:visited){background-color:#00b06f;border-color:#00b06f;color:#fff;border-radius:8px}
+html[data-era="2024"] :is(.btn-secondary-xs,.btn-secondary-sm,.btn-secondary-md,.btn-secondary-lg,.btn-control-xs,.btn-control-sm,.btn-control-md,.btn-control-lg):is(*,:visited){background-color:transparent;border-color:var(--color-action-standard-border);color:var(--color-action-standard-foreground);border-radius:8px}
+html[data-era="2024"] :is(.btn-secondary-xs,.btn-secondary-sm,.btn-secondary-md,.btn-secondary-lg,.btn-control-xs,.btn-control-sm,.btn-control-md,.btn-control-lg):is(:hover,:focus){background-color:transparent;border-color:var(--color-content-emphasis);color:var(--color-content-emphasis)}
+html[data-era="2024"] .bg-action-standard{box-shadow:inset 0 0 0 1px var(--color-action-standard-border)}
+html[data-era="2024"] .bg-action-standard:hover{box-shadow:inset 0 0 0 1px var(--color-content-emphasis);color:var(--color-content-emphasis)}
+/* Chips (Trades Received/Sent/Completed/Closed, filters): 2024 had no pills; unselected = control outline, selected = primary charcoal (white in dark). */
+html[data-era="2024"] button.radius-circle:not(.foundation-web-icon-button){border-radius:8px;font-weight:500} /* [SG] buttons 500; 2026 chips used 600 */
+html[data-era="2024"] button.radius-circle.bg-shift-300{background:none;box-shadow:inset 0 0 0 1px var(--color-action-standard-border);color:var(--color-action-standard-foreground)}
+html[data-era="2024"] button.radius-circle.bg-shift-300:hover{box-shadow:inset 0 0 0 1px var(--color-content-emphasis);color:var(--color-content-emphasis)}
+html[data-era="2024"] .game-details-play-button-container>.bg-action-emphasis{background-color:#00b06f;color:#fff} /* [SG] .btn-common-play-game-lg #00b06f */
+html[data-era="2024"] .MuiButton-containedPrimary:is(*,:hover){background-color:var(--color-action-emphasis-background);color:var(--color-action-emphasis-foreground)}
+html[data-era="2024"] .MuiButton-containedSecondary:is(*,:hover){background-color:transparent;box-shadow:inset 0 0 0 1px var(--color-action-standard-border);color:var(--color-action-standard-foreground)}
+html[data-era="2024"] .btn-toggle{background-color:var(--rz-sel)}
+html[data-era="2024"] .btn-toggle.on{background-color:#00b06f}
+
+/* Inputs [SG] .input-field: 38px, padding 5px 12px, r8, no focus glow. Comboboxes: [SG] .rbx-select 38px, transparent, #bdbebe border, rgba(0,0,0,.1) hover. */
+html[data-era="2024"] :is(.input-field,.input-group .input-field){background-color:var(--rz-input);border-color:var(--color-stroke-default);color:var(--color-content-default);border-radius:8px}
+html[data-era="2024"] .input-field:focus{border-color:var(--rz-focus);box-shadow:none}
+html[data-era="2024"] .foundation-web-input{min-height:38px;height:38px;padding:0 12px;background-color:transparent;border:1px solid var(--rz-sel);border-radius:8px;box-shadow:none}
+html[data-era="2024"] div.foundation-web-input{background-color:var(--rz-input);border-color:var(--color-stroke-default)}
+html[data-era="2024"] div.foundation-web-input:focus-within{border-color:var(--rz-focus)}
+html[data-era="2024"] button.foundation-web-input:is(:hover,:focus-visible){background-color:var(--color-shift-200);border-color:var(--rz-sel)}
+html[data-era="2024"] .foundation-web-input .icon-regular-chevron-large-down{width:16px;height:16px}
+html[data-era="2024"] .select-group .select-option{border-radius:8px;height:38px;padding:0 32px 0 8px}
+
+/* Menus [SG]: .dropdown-menu/.popover r4, 0 0 8px shadow, white / #393b3d, rows 10px 6px with a rgba(0,0,0,.1) hover. */
+html[data-era="2024"] :is(.dropdown-menu,.popover,[role=listbox],[role=menu]){border-radius:4px;background-color:var(--color-surface-300);box-shadow:0 0 8px 0 var(--rz-shadow)}
+html[data-era="2024"] .dropdown-menu li a{padding:10px 6px;color:var(--color-content-default)}
+html[data-era="2024"] :is(.dropdown-menu li a,[role=option],[role=menuitem]):hover{background-color:var(--color-shift-200);color:var(--color-content-emphasis)}
+html[data-era="2024"] .foundation-web-menu{border:0} /* header gear/Robux menus, combobox lists drawn as [SG] .dropdown-menu */
+html[data-era="2024"] .foundation-web-menu>[role=group]{padding:0 6px}
+html[data-era="2024"] .foundation-web-menu-item{padding:10px 6px;border-radius:0}
+html[data-era="2024"] .foundation-web-menu-item-title{color:var(--color-content-default);font-size:16px}
+html[data-era="2024"] .foundation-web-menu-item:hover .foundation-web-menu-item-title{color:var(--color-content-emphasis)}
+html[data-era="2024"] .modal-content{border-radius:8px;background-color:var(--color-surface-300)} /* approx: modal bundle not fetched; matches 8px radii */
+html[data-era="2024"] .rbx-divider{background-color:var(--color-stroke-default)}
+
+/* Panels [SG]: .section-content flat white (#393b3d dark), square, 15px padding. Horizontal tabs: 4px inset bar. */
+html[data-era="2024"] :is(.section-content,.menu-vertical,.rbx-tabs-horizontal .nav-tabs){border-radius:0;border:0}
+html[data-era="2024"] .rbx-tabs-horizontal .rbx-tab-heading:hover{box-shadow:inset 0 -4px 0 0 var(--rz-sel)}
+html[data-era="2024"] .rbx-tabs-horizontal .rbx-tab-heading.active{box-shadow:inset 0 -4px 0 0 var(--color-content-emphasis)}
+
+/* Settings (/my/account). [SG] .menu-vertical: white square 160px column, 12/500 grey labels, 4px left bar on the active tab. */
+html[data-era="2024"] #user-account{max-width:970px;margin-left:auto;margin-right:auto} /* approx: [SG] .content 970px step; AccountSettings bundle not found */
+html[data-era="2024"] #settings-container{gap:12px} /* approx */
+html[data-era="2024"] .menu-vertical{width:160px;background-color:var(--color-surface-300)}
+html[data-era="2024"] .menu-vertical .menu-option .menu-option-content{padding:9px 5px 9px 9px;color:var(--color-content-default);background:transparent;border-radius:0}
+html[data-era="2024"] .menu-vertical .menu-option .menu-option-content:hover{color:var(--color-content-emphasis);box-shadow:inset 4px 0 0 0 var(--rz-sel)}
+html[data-era="2024"] .menu-vertical .menu-option .menu-option-content.active{color:var(--color-content-emphasis);box-shadow:inset 4px 0 0 0 var(--color-content-emphasis)}
+html[data-era="2024"] .menu-option-content .font-caption-header{font-size:12px;font-weight:500}
+html[data-era="2024"] :is(.settings-v2-header h2,h3.setting-section-header,.settings-container-v2 h3.text-title-large){font:700 20px/1.4em var(--config-text-font);color:var(--color-content-emphasis)}
+html[data-era="2024"] .setting-section{background-color:var(--color-surface-300);padding:2px 15px} /* approx: rows on a .section-content-style white panel; row layout UNVERIFIED */
+html[data-era="2024"] .account-info-inline-label{font:500 16px/1.4em var(--config-text-font);color:var(--color-content-emphasis)}
+html[data-era="2024"] .settings-text-span-visible{font:400 16px/1.4em var(--config-text-font);color:var(--color-content-default)}
+html[data-era="2024"] .account-change-settings-button.btn-generic-edit-sm:is(*,:hover,:focus){background:none;border-color:transparent;width:30px;height:30px;min-width:0;padding:5px} /* [SG] padding 5px + 20px .icon-edit */
+html[data-era="2024"] .btn-generic-edit-sm .icon-edit{display:inline-block;width:20px;height:20px;--svg:none;-webkit-mask:url(/brand/era/2024/edit.svg) 0 0/40px 20px no-repeat;mask:url(/brand/era/2024/edit.svg) 0 0/40px 20px no-repeat;background:var(--rz-icon)}
+html[data-era="2024"] .btn-generic-edit-sm:hover .icon-edit{-webkit-mask-position:-20px 0;mask-position:-20px 0;background:var(--color-content-emphasis)}
+html[data-era="2024"] :is(.passkey-upsell-banner,.settings-list-item-container,[data-testid=app-theme-card]){background-color:var(--color-surface-300);border:0;border-radius:8px} /* approx: React settings cards, 8px like 2024's other radii */
+html[data-era="2024"] .passkey-upsell-banner{padding:15px;margin:12px 0}
+html[data-era="2024"] .settings-list-item-container .setting-name{font-weight:500;color:var(--color-content-emphasis)}
+html[data-era="2024"] .gender-button{border-color:var(--rz-sel);border-radius:8px;background:transparent}
+html[data-era="2024"] .rz-era-card{background-color:var(--color-surface-300);border-color:var(--color-stroke-default)}
+html[data-era="2024"] .rz-era-card[aria-checked="true"]{border-color:var(--color-content-emphasis);box-shadow:inset 0 0 0 1px var(--color-content-emphasis)}
+html[data-era="2024"] .rz-era-label{font-weight:500}
+
+/* Game tiles [GC]/[BLD]: 8px thumbnails, name 16/700 with 6px gap; hover = .hover-game-tile.focused white panel, 12px pad, r12
+   (drawn as a ::before so nothing shifts; the year's .15s grow is left out). */
+html[data-era="2024"] .sdui-game-tile-primary{position:relative;isolation:isolate}
+html[data-era="2024"] .sdui-game-tile-primary [class*=text-title]{font:700 16px/1.4em var(--config-text-font);margin-top:6px}
+html[data-era="2024"] .sdui-game-tile-primary:hover::before{content:"";position:absolute;inset:-12px;z-index:-1;border-radius:12px;background-color:var(--color-surface-300)}
+
+/* Messages rows: 2026 bg-surface-200 is the header-border grey here, so rows use the panel colour. approx */
+html[data-era="2024"] .private-message-row{background-color:var(--color-surface-300)}
+html[data-era="2024"] .private-message-row:hover{background-color:var(--color-surface-0)}
+/* Ryzon pages (/upgrades/robux daily reward): blue accents follow 2024 monochrome / green growth. */
+html[data-era="2024"] .ryzon-daily-row{--color-extended-blue-700:var(--color-content-emphasis)}
+html[data-era="2024"] .ryzon-daily-state.go{--color-extended-blue-700:#00b06f}
+
+/* Footer: centred 970px row, #606162 links on the page colour. approx: 2024 Footer bundle not fetched. */
+html[data-era="2024"] .footer{max-width:970px}
+html[data-era="2024"] .footer .text-footer-nav{color:var(--color-content-default)}
+
+/* Count badges (left nav Messages/Friends): Roblox's .notification-blue{background-color:#00a2ff;border-radius:12px;padding:3px 5px;min-width:24px} (archived 2024 StyleGuide CSS) */
+html[data-era="2024"] :is(.foundation-web-status-indicator,.cart-number-container){background:#00a2ff!important;color:#fff!important;border-radius:12px}
+html[data-era="2024"] .foundation-web-status-indicator{min-width:24px;padding:0 5px} /* cart badge keeps its own size: widening it pushed it past the viewport (h-scroll) */
+
+/* Center the page column in the space beside the nav, as roblox.com did (owner: pages sat to the left) */
+html[data-era="2024"] #content{margin-left:auto!important;margin-right:auto!important}
+html[data-era="2024"] .has-groups-list-sidebar #content{margin-left:var(--sidebar-reserved-width)!important;max-width:none} /* community pages: keep the 327px communities list beside the nav (the centring above put the page under it) */

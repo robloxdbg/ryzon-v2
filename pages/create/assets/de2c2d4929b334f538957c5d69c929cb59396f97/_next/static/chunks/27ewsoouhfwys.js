@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="74bb9821-8f51-ae86-d368-f3aa203570b4")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,21970,(t,e,o)=>{let s="/roadmap";(window.__NEXT_P=window.__NEXT_P||[]).push([s,()=>t.r(340078)]),e.hot&&e.hot.dispose(function(){window.__NEXT_P.push([s])})},315595,t=>{"use strict";var e=t.i(599306);t.s(["f",()=>e.f])},340078,t=>{"use strict";var e=t.i(785517),o=t.i(643766),s=t.i(341260),i=t.i(315595);let r=()=>{let t=(0,s.useRouter)();return(0,o.useEffect)(()=>{t.replace("/updates/roadmap").catch(()=>{})},[t]),(0,e.jsx)(i.f,{})};r.loggerConfig={rosId:"1272"},t.s(["default",0,r])}]);
+
+//# debugId=74bb9821-8f51-ae86-d368-f3aa203570b4
+//# sourceMappingURL=2s8lga1cdzonk.js.map

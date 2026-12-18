@@ -1,0 +1,6 @@
+/* Profile About dialog additions (more-about.js). Layout only; text and colours come from the dialog's own classes. */
+[role="dialog"] [hidden] { display: none !important; }
+.rz-more-discord-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; background: var(--color-shift-200, rgba(127, 127, 127, .15)); }
+.rz-more-error { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; text-decoration: underline; }
+.rz-more-discord .section-content { display: flex; align-items: center; gap: 12px; }
+.rz-more-discord-names p { margin: 0; }

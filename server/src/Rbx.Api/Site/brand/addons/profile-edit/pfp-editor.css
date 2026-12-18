@@ -1,0 +1,61 @@
+/* Donator profile picture editor (pfp-editor.js). Ryzon's own look: Foundation 2026 tokens, so light/dark and every
+   Website year get the same modal. */
+#edit-user-profile-web-app .justify-center.padding-bottom-xlarge > .radius-circle { position: relative; cursor: pointer; }
+#edit-user-profile-web-app .justify-center.padding-bottom-xlarge > .radius-circle::after {
+  content: "Edit"; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); z-index: 2;
+  padding: 2px 10px; border-radius: 999px; font: 600 12px/18px "Builder Sans", system-ui, sans-serif;
+  background: var(--color-surface-100, #fff); color: var(--color-content-emphasis, #111);
+  border: 1px solid var(--color-stroke-default, rgba(0,0,0,.15)); box-shadow: 0 2px 6px rgba(0,0,0,.18); pointer-events: none;
+}
+#edit-user-profile-web-app .justify-center.padding-bottom-xlarge > .radius-circle:hover { filter: brightness(.92); }
+#edit-user-profile-web-app .justify-center.padding-bottom-xlarge > .radius-circle:focus-visible { outline: 2px solid var(--color-system-emphasis, #335fff); outline-offset: 4px; }
+
+.rz-pfp-backdrop { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: var(--color-common-backdrop, rgba(0,0,0,.6)); font-family: "Builder Sans", system-ui, sans-serif; }
+.rz-pfp { width: 100%; max-width: 560px; max-height: calc(100vh - 32px); overflow: auto; box-sizing: border-box; padding: 24px; border-radius: 16px;
+  background: var(--color-surface-100, #fff); color: var(--color-content-default, #333); border: 1px solid var(--color-stroke-default, rgba(0,0,0,.1));
+  box-shadow: 0 16px 48px rgba(0,0,0,.35); }
+.rz-pfp * { box-sizing: border-box; }
+.rz-pfp h2 { margin: 0 0 4px; font-size: 20px; line-height: 28px; font-weight: 700; color: var(--color-content-emphasis, #111); }
+.rz-pfp p { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-content-muted, #666); }
+.rz-pfp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.rz-pfp-x { flex: none; width: 36px; height: 36px; border-radius: 999px; border: 0; cursor: pointer; font-size: 20px; line-height: 36px;
+  background: transparent; color: var(--color-content-emphasis, #111); }
+.rz-pfp-x:hover, .rz-pfp-btn:hover:not(:disabled) { background-image: linear-gradient(var(--color-state-hover, rgba(0,0,0,.08)), var(--color-state-hover, rgba(0,0,0,.08))); }
+.rz-pfp-body { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-start; }
+.rz-pfp-stage { position: relative; width: 300px; height: 300px; max-width: 100%; flex: none; overflow: hidden; border-radius: 12px; touch-action: none;
+  user-select: none; background: var(--color-surface-0, #f2f4f5) repeating-conic-gradient(var(--color-surface-200, #e3e5e8) 0 25%, transparent 0 50%) 0 0 / 20px 20px;
+  border: 1px solid var(--color-stroke-default, rgba(0,0,0,.1)); }
+.rz-pfp-stage.rz-drop { outline: 2px dashed var(--color-system-emphasis, #335fff); outline-offset: -6px; }
+.rz-pfp-stage img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; pointer-events: none; image-rendering: auto; }
+.rz-pfp-stage[data-mode=edit] { cursor: grab; }
+.rz-pfp-stage[data-mode=edit]:active { cursor: grabbing; }
+.rz-pfp-ring { position: absolute; border-radius: 50%; box-shadow: 0 0 0 2000px rgba(0,0,0,.55); border: 2px solid #fff; pointer-events: none; }
+.rz-pfp-handle { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; border: 2px solid var(--color-system-emphasis, #335fff);
+  cursor: nwse-resize; box-shadow: 0 1px 4px rgba(0,0,0,.4); touch-action: none; }
+.rz-pfp-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; }
+.rz-pfp-side { flex: 1 1 180px; min-width: 180px; display: flex; flex-direction: column; gap: 14px; }
+.rz-pfp-preview { width: 112px; height: 112px; border-radius: 50%; overflow: hidden; position: relative; align-self: center;
+  background: var(--color-surface-200, #e3e5e8); border: 1px solid var(--color-stroke-default, rgba(0,0,0,.1)); }
+.rz-pfp-preview img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; }
+.rz-pfp-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--color-content-muted, #666); text-align: center; }
+.rz-pfp-zoom { display: flex; align-items: center; gap: 8px; color: var(--color-content-emphasis, #111); }
+.rz-pfp-zoom input { flex: 1; accent-color: var(--color-system-emphasis, #335fff); }
+.rz-pfp-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.rz-pfp-btn { height: 40px; padding: 0 16px; border-radius: 8px; font: 600 14px/40px "Builder Sans", system-ui, sans-serif; cursor: pointer; white-space: nowrap;
+  background: var(--color-shift-200, rgba(0,0,0,.08)); color: var(--color-content-emphasis, #111); border: 1px solid transparent; }
+.rz-pfp-btn.rz-primary { background: var(--color-system-emphasis, #335fff); color: #fff; }
+.rz-pfp-btn.rz-danger { background: transparent; color: var(--color-system-alert, #d63b3b); border-color: currentColor; }
+.rz-pfp-btn:disabled { opacity: .5; cursor: default; }
+.rz-pfp-btn.rz-left { margin-right: auto; }
+.rz-pfp-err { margin-top: 12px; padding: 8px 12px; border-radius: 8px; font-size: 14px; color: var(--color-system-alert, #d63b3b);
+  background: color-mix(in srgb, var(--color-system-alert, #d63b3b) 12%, transparent); }
+.rz-pfp-ok { color: var(--color-system-success, #1a7f37); background: color-mix(in srgb, var(--color-system-success, #1a7f37) 12%, transparent); }
+.rz-pfp-bar { height: 6px; border-radius: 3px; overflow: hidden; background: var(--color-shift-200, rgba(0,0,0,.08)); margin-top: 12px; }
+.rz-pfp-bar > div { height: 100%; width: 0; background: var(--color-system-emphasis, #335fff); transition: width .15s; }
+.rz-pfp-tiers { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.rz-pfp-tiers li { padding: 12px 14px; border-radius: 10px; background: var(--color-surface-200, #f2f4f5); font-size: 14px; color: var(--color-content-default, #333); }
+.rz-pfp-tiers b { color: var(--color-content-emphasis, #111); }
+.rz-pfp-tiers li.rz-have { outline: 2px solid var(--color-system-success, #1a7f37); }
+.rz-pfp-hint { font-size: 12px !important; }
+@media (max-width: 560px) { .rz-pfp { padding: 16px; } .rz-pfp-stage { width: 100%; height: auto; aspect-ratio: 1; } }

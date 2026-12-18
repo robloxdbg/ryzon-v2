@@ -1,0 +1,22 @@
+[Unit]
+Description=Ryzon Discord bot
+After=network-online.target ryzon-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ryzon
+Group=ryzon
+WorkingDirectory=/opt/ryzon/discord-bot
+EnvironmentFile=/opt/ryzon/discord-bot/bot.env
+ExecStart=/opt/ryzon/discord-bot/.venv/bin/python /opt/ryzon/discord-bot/bot.py
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/ryzon/discord-bot
+
+[Install]
+WantedBy=multi-user.target

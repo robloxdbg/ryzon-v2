@@ -1,0 +1,187 @@
+/* Website year 2023: roblox.com as of June 2023. Values from docs/era/2023.md: [SG] StyleGuide af507c64, [NAV] Navigation a0b5ba3d,
+   [GC] GameCarousel 216a4246 (Wayback /discover 20230601000831; same rules Jan and Dec 2023), [DF-…] dated DevForum screenshots.
+   Dark theme existed in 2023, so both modes are styled. Font: HCo Gotham SSm is not redistributable; Montserrat (OFL, vendored,
+   latin subset) stands in, then Gotham's own fallbacks. Ryzon keeps its own logo. */
+@font-face{font-family:Rz2023;src:url(/brand/era/2023/montserrat.woff2) format("woff2");font-weight:400 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+
+/* Tokens. 2026 legacy StyleGuide: surface-0 = page; 100 = header and 200 = header border in the legacy header, but Foundation/groups cards use 100-300 as panels, so all three = panel and the header uses --rz-nav/--rz-hb. [SG]/[NAV] colours. */
+html[data-era="2023"],html[data-era="2023"] :is(body,[class*="theme-"]){--config-text-font:Rz2023,"Helvetica Neue",Helvetica,Arial,"Lucida Grande",sans-serif;--config-theme-text-font:var(--config-text-font);--radius-large:8px;--radius-medium:8px}
+html[data-era="2023"] :is(.light-theme,.color-mode-light){
+ --color-surface-0:#f2f4f5;--color-surface-100:#fff;--color-surface-200:#fff;--color-surface-300:#fff;
+ --color-content-emphasis:#393b3d;--color-content-default:#606162;--color-content-muted:rgba(0,0,0,.6);--color-content-link:#393b3d;
+ --color-stroke-default:rgba(57,59,61,.2);--color-stroke-emphasis:#606162;--color-stroke-muted:rgba(57,59,61,.2);
+ --color-shift-100:rgba(0,0,0,.05);--color-shift-200:rgba(0,0,0,.1);--color-shift-300:rgba(0,0,0,.1);--color-shift-400:rgba(0,0,0,.2); /* approx: [SG] hover fills are rgba(0,0,0,.1) */
+ --color-action-emphasis-background:#393b3d;--color-action-emphasis-border:#393b3d;--color-action-emphasis-foreground:#fff;
+ --color-action-standard-background:transparent;--color-action-standard-border:#606162;--color-action-standard-foreground:rgba(0,0,0,.6);
+ --color-system-success:#00b06f;--color-system-alert:#f74b52;--color-system-emphasis:#393b3d;
+ --color-common-shimmer:rgba(0,0,0,.1);--color-state-hover:rgba(0,0,0,.1);--color-state-press:rgba(0,0,0,.2);--color-system-contrast:#393b3d; /* [SG] .light-theme .thumbnail-2d-container rgba(0,0,0,.1); hover fills */
+ --color-stroke-contrast-alpha:rgba(57,59,61,.5); /* approx: checkbox outline (2023 drew it from a sprite) */
+ --color-action-sub-emphasis-background:#393b3d;--color-action-sub-emphasis-foreground:#fff;--color-action-link-foreground:#393b3d;--color-action-subtle-foreground:#393b3d;--color-action-utility-foreground:#393b3d;
+ --rz-nav:#dee1e3;--rz-search:#f2f4f5;--rz-input:hsla(0,0%,100%,.9);--rz-focus:rgba(0,0,0,.3);--rz-icon:#7b7c7d;--rz-sel:#bdbebe;--rz-shadow:rgba(0,0,0,.1);--rz-hb:#c7cbce}
+html[data-era="2023"] :is(.dark-theme,.color-mode-dark){
+ --color-surface-0:#232527;--color-surface-100:#393b3d;--color-surface-200:#393b3d;--color-surface-300:#393b3d;
+ --color-content-emphasis:#fff;--color-content-default:#bdbebe;--color-content-muted:hsla(0,0%,100%,.7);--color-content-link:#fff;
+ --color-stroke-default:hsla(0,0%,100%,.2);--color-stroke-emphasis:#bdbebe;--color-stroke-muted:hsla(0,0%,100%,.2);
+ --color-shift-100:hsla(0,0%,100%,.05);--color-shift-200:hsla(0,0%,100%,.1);--color-shift-300:hsla(0,0%,100%,.1);--color-shift-400:hsla(0,0%,100%,.2); /* approx: as light */
+ --color-action-emphasis-background:#fff;--color-action-emphasis-border:#fff;--color-action-emphasis-foreground:#393b3d;
+ --color-action-standard-background:transparent;--color-action-standard-border:#bdbebe;--color-action-standard-foreground:hsla(0,0%,100%,.7);
+ --color-system-success:#00b06f;--color-system-alert:#f74b52;--color-system-emphasis:#fff;
+ --color-common-shimmer:rgba(57,59,61,.5);--color-state-hover:hsla(0,0%,100%,.1);--color-state-press:hsla(0,0%,100%,.2);--color-system-contrast:#fff;--color-stroke-contrast-alpha:hsla(0,0%,100%,.5);
+ --color-action-sub-emphasis-background:#fff;--color-action-sub-emphasis-foreground:#393b3d;--color-action-link-foreground:#fff;--color-action-subtle-foreground:#fff;--color-action-utility-foreground:#fff;--color-common-navigation-bar:#191b1d;
+ --rz-nav:#191b1d;--rz-search:#232527;--rz-input:rgba(0,0,0,.7);--rz-focus:hsla(0,0%,100%,.3);--rz-icon:#bdbebe;--rz-sel:#656668;--rz-shadow:rgba(0,0,0,.3);--rz-hb:#111214}
+html[data-era="2023"] #content{padding-top:12px}
+/* [SG] .content max-width steps 1338/1154/970 by the room beside the 175px nav (2026 let it run edge to edge). */
+@media (max-width:1512px){html[data-era="2023"] #content{max-width:1154px}}
+@media (max-width:1328px){html[data-era="2023"] #content{max-width:970px}}
+html[data-era="2023"] #content:has(#avatar-web-app){max-width:none} /* 2026 avatar editor has fixed ~1230px columns */
+
+/* Header [NAV]: 40px, #dee1e3 / #191b1d + 1px #c7cbce / #111214 border (tokens). Links 16/500, 2px underline on hover; 28px r8 search. */
+html[data-era="2023"] .rbx-header{background-color:var(--rz-nav);border-color:var(--rz-hb)}
+html[data-era="2023"] .rbx-header .rbx-navbar li:hover{box-shadow:inset 0 -2px 0 var(--color-content-emphasis)}
+html[data-era="2023"] .rbx-header .nav-menu-title{font-weight:500;font-size:16px}
+html[data-era="2023"] .rbx-navbar a[href="/charts"]{font-size:0!important} /* [HTML-0601] the first link read Discover */
+html[data-era="2023"] .rbx-navbar a[href="/charts"]::after{content:"Discover";font-size:16px}
+html[data-era="2023"] .rbx-header .input-field{background-color:var(--rz-search);border-color:var(--color-stroke-default);border-radius:8px;height:28px;color:var(--color-content-emphasis)}
+
+/* 28px thin-outline sprite (navigation_light.svg 5be09c7c, 56x532) used as a mask so one file serves both modes. [SG] positions. */
+html[data-era="2023"] .icon-regular-house{--rz-p:0 -140px}
+html[data-era="2023"] .icon-regular-person{--rz-p:0 -168px}
+html[data-era="2023"] .icon-regular-speech-bubble-align-center{--rz-p:0 -196px}
+html[data-era="2023"] .icon-regular-two-people{--rz-p:0 -224px}
+html[data-era="2023"] .icon-regular-person-standing{--rz-p:0 -252px}
+html[data-era="2023"] .icon-regular-backpack{--rz-p:0 -280px}
+html[data-era="2023"] .icon-regular-hand-two-arrows-horizontal{--rz-p:0 -308px}
+html[data-era="2023"] .icon-regular-three-people{--rz-p:0 -336px}
+html[data-era="2023"] .icon-regular-building-store{--rz-p:0 -420px}
+html[data-era="2023"] .icon-regular-gift-card{--rz-p:0 -504px}
+html[data-era="2023"] .icon-regular-robux{--rz-p:0 -28px}
+html[data-era="2023"] .icon-regular-gear{--rz-p:0 -84px}
+html[data-era="2023"] .icon-regular-bell{--rz-p:0 -448px}
+html[data-era="2023"] :is(#left-navigation-container,.rbx-header) :is(.icon-regular-house,.icon-regular-person,.icon-regular-speech-bubble-align-center,.icon-regular-two-people,.icon-regular-person-standing,.icon-regular-backpack,.icon-regular-hand-two-arrows-horizontal,.icon-regular-three-people,.icon-regular-building-store,.icon-regular-gift-card,.icon-regular-robux,.icon-regular-gear,.icon-regular-bell){--svg:url(/brand/era/2023/nav.svg);-webkit-mask-size:56px 532px;mask-size:56px 532px;-webkit-mask-position:var(--rz-p,0 0);mask-position:var(--rz-p,0 0);width:28px;height:28px;color:var(--rz-icon)}
+html[data-era="2023"] .rbx-navbar-icon-group button:is(:hover,:focus){background:transparent} /* 2023 header icons had no hover fill… */
+html[data-era="2023"] .rbx-header button:hover .icon{color:var(--color-content-emphasis)} /* …only the sprite hover column (#393b3d / #fff) */
+html[data-era="2023"] .left-nav .icon-regular-roblox-plus{width:22px;height:22px} /* approx: no Premium cell in the 2023 nav sprite; sized to the 28px cells' glyphs */
+
+/* Left nav [NAV]: the >=1688px docked look (2026 keeps it open): 175px, #dee1e3 / #191b1d, shadow, 16/500 labels, no row fill. */
+@media (min-width:1141px){html[data-era="2023"] .logged-in{--left-nav-reserved-width:175px}}
+/* 2026 wraps the list in 289px/288px boxes with 24px padding and a 1px vertical separator: shrink them, drop the line (2023 had a shadow). */
+html[data-era="2023"] .left-nav{width:175px!important;background-color:var(--rz-nav);box-shadow:0 0 8px 0 var(--rz-shadow);transition-property:transform,visibility} /* catalog bundles lack the tailwind class, so colours faded on theme switch */
+html[data-era="2023"] :is(.left-nav>div,.left-nav>div>div,.left-nav>div>div>div,.left-nav nav){width:175px!important;padding:0;gap:0}
+html[data-era="2023"] .left-nav [role=separator]{display:none}
+html[data-era="2023"] .left-nav ul{padding:5px 0 0 10px;width:165px!important;gap:5px} /* [NAV] .left-col-list 165px; [SG] ul padding 5px 0 0 10px, li margin 5px */
+html[data-era="2023"] .left-nav li{width:155px}
+html[data-era="2023"] .left-nav li a{font:500 16px/1.4em var(--config-text-font);min-height:28px;height:auto;gap:3px;padding:0!important;border-radius:0;background:none!important;color:var(--color-content-emphasis)}
+html[data-era="2023"] .left-nav li a .size-1000{width:28px;height:28px}
+html[data-era="2023"] .left-nav li a .icon{color:var(--rz-icon)}
+html[data-era="2023"] .left-nav li a:hover .icon{color:var(--color-content-emphasis)}
+html[data-era="2023"] .left-nav a>[role=presentation]{display:none}
+html[data-era="2023"] .left-nav li a>span:not([class*=size]){padding:0}
+/* Top user row [NAV]: .avatar-headshot-xs 24px (margin 2px) + display name 16/500, then an .rbx-divider. No @username. */
+html[data-era="2023"] .left-nav li:first-child{gap:0;padding:0 0 5px;box-shadow:0 1px 0 var(--color-stroke-default)}
+html[data-era="2023"] .left-nav li:first-child :is(.size-1800,.thumbnail-2d-container){width:24px!important;height:24px!important;margin:2px}
+html[data-era="2023"] .left-nav li:first-child .text-title-medium{font:500 16px/1.4em var(--config-text-font)}
+html[data-era="2023"] .left-nav li:first-child :is(.text-body-medium,.icon-regular-roblox-plus){display:none}
+html[data-era="2023"] .left-nav li:first-child button{display:none} /* [NAV] no account chevron in the 2023 nav; Switch Accounts stays in the gear menu */
+html[data-era="2023"] #left-navigation-container li:has(>a>img){display:none} /* Roblox event promo (Plus Days banner) from the 2026 Navigation bundle: never in 2023 */
+
+/* Type [SG] .gotham-font scale: h1 32/800, h2-h4 20/700, header-2 16/500, body 16/400, caption 12/500. */
+html[data-era="2023"] :is(#user-account,#HomeContainer) h1{font:800 32px/1.4em var(--config-text-font);padding:5px 0;margin:0}
+html[data-era="2023"] #user-account h1::before{content:"My "} /* [DF-2667365] the page title read "My Settings" */
+html[data-era="2023"] .font-header-2{font-weight:500}
+html[data-era="2023"] .text-link{color:var(--color-content-emphasis);font-weight:500}
+
+/* Buttons [SG]: monochrome, 8px. Primary charcoal (white in dark), no hover change; growth #00b06f; secondary/control outline. */
+html[data-era="2023"] :is(.btn-primary-xs,.btn-primary-sm,.btn-primary-md,.btn-primary-lg,.btn-cta-md):is(*,:hover,:focus,:visited){background-color:var(--color-action-emphasis-background);border-color:var(--color-action-emphasis-background);color:var(--color-action-emphasis-foreground);border-radius:8px}
+html[data-era="2023"] :is(.btn-growth-xs,.btn-growth-sm,.btn-growth-md,.btn-growth-lg):is(*,:hover,:focus,:visited){background-color:#00b06f;border-color:#00b06f;color:#fff;border-radius:8px}
+html[data-era="2023"] :is(.btn-secondary-xs,.btn-secondary-sm,.btn-secondary-md,.btn-secondary-lg,.btn-control-xs,.btn-control-sm,.btn-control-md,.btn-control-lg):is(*,:visited){background-color:transparent;border-color:var(--color-action-standard-border);color:var(--color-action-standard-foreground);border-radius:8px}
+html[data-era="2023"] :is(.btn-secondary-xs,.btn-secondary-sm,.btn-secondary-md,.btn-secondary-lg,.btn-control-xs,.btn-control-sm,.btn-control-md,.btn-control-lg):is(:hover,:focus){background-color:transparent;border-color:var(--color-content-emphasis);color:var(--color-content-emphasis)}
+html[data-era="2023"] [data-testid=play-button]{--color-action-emphasis-background:#00b06f;--color-action-emphasis-foreground:#fff} /* [SG] .light-theme .btn-common-play-game-lg #00b06f r8 */
+html[data-era="2023"] .highcharts-axis-labels text{fill:var(--color-content-muted)!important} /* inline #666 was 2:1 on dark panels */
+html[data-era="2023"] .price-chart-legend .legend-text{color:var(--color-content-muted)} /* 2026 gray-500 was 1.85:1 on white */
+html[data-era="2023"] .bg-action-standard{box-shadow:inset 0 0 0 1px var(--color-action-standard-border)}
+html[data-era="2023"] .bg-action-standard:hover{box-shadow:inset 0 0 0 1px var(--color-content-emphasis);color:var(--color-content-emphasis)}
+html[data-era="2023"] .btn-toggle{background-color:var(--rz-sel)}
+html[data-era="2023"] .btn-toggle.on{background-color:#00b06f}
+
+/* Inputs [SG] .input-field: 38px, padding 5px 12px, r8, no focus glow. Comboboxes: same 38px r8 box on the page colour ([DF-2705185] privacy selects). */
+html[data-era="2023"] .input-field{background-color:var(--rz-input);border-color:var(--color-stroke-default);color:var(--color-content-default);border-radius:8px}
+html[data-era="2023"] .input-field:focus{border-color:var(--rz-focus);box-shadow:none}
+html[data-era="2023"] .foundation-web-input{min-height:38px;height:38px;padding:0 12px;background-color:transparent;border:1px solid var(--color-stroke-default);border-radius:8px;box-shadow:none}
+html[data-era="2023"] button.foundation-web-input:is(:hover,:focus-visible){border-color:var(--rz-focus)}
+html[data-era="2023"] .foundation-web-input .icon-regular-chevron-large-down{width:16px;height:16px}
+html[data-era="2023"] .select-group .select-option{border-radius:8px;height:38px;padding:0 32px 0 8px}
+
+/* Menus [SG]: .dropdown-menu/.popover r4, shadow, white / #393b3d, rows 10px 6px with a rgba(0,0,0,.1) hover. */
+html[data-era="2023"] :is(.dropdown-menu,.popover,[role=listbox],[role=menu]){border-radius:4px;background-color:var(--color-surface-300);box-shadow:0 -5px 20px rgba(25,25,25,.15)}
+html[data-era="2023"] .dropdown-menu li a{padding:10px 6px;color:var(--color-content-default)}
+html[data-era="2023"] :is(.dropdown-menu li a,[role=option],[role=menuitem]):hover{background-color:var(--color-shift-200);color:var(--color-content-emphasis)}
+html[data-era="2023"] .modal-content{border-radius:8px;background-color:var(--color-surface-300)} /* approx: [DF-2703821] Switch Accounts modal looks ~8px */
+html[data-era="2023"] .rbx-divider{background-color:var(--color-stroke-default)}
+
+/* Panels [SG]: .section-content flat white (#393b3d dark), square, 15px padding. Horizontal tabs: 4px inset bar. */
+html[data-era="2023"] :is(.section-content,.menu-vertical,.rbx-tabs-horizontal .nav-tabs){border-radius:0;border:0}
+html[data-era="2023"] .rbx-tabs-horizontal .rbx-tab-heading:hover{box-shadow:inset 0 -4px 0 0 var(--rz-sel)}
+html[data-era="2023"] .rbx-tabs-horizontal .rbx-tab-heading.active{box-shadow:inset 0 -4px 0 0 var(--color-content-emphasis)}
+/* Foundation tabs (messages, trades, …) styled as [SG] .rbx-tabs-horizontal: panel bar, #606162 labels, 4px inset bar. */
+html[data-era="2023"] .foundation-web-tabs [role=tablist]{background:var(--color-surface-300)}
+html[data-era="2023"] .foundation-web-tabs [role=tab]{border-bottom-color:transparent!important;color:var(--color-content-default)}
+html[data-era="2023"] .foundation-web-tabs [role=tab]:hover{box-shadow:inset 0 -4px 0 0 var(--rz-sel);color:var(--color-content-emphasis)}
+html[data-era="2023"] .foundation-web-tabs [role=tab][data-state=active]{color:var(--color-content-emphasis)}
+html[data-era="2023"] .foundation-web-tabs .bg-system-contrast{height:4px!important}
+/* Trades filter chips: 2026 pills become [SG] 8px buttons, pressed = primary fill, others = secondary outline. */
+html[data-era="2023"] .trade-filter-chips button{border-radius:8px;padding:0 9px;font-weight:500;background:transparent;box-shadow:inset 0 0 0 1px var(--color-action-standard-border);color:var(--color-action-standard-foreground)}
+html[data-era="2023"] .trade-filter-chips button:hover{box-shadow:inset 0 0 0 1px var(--color-content-emphasis);color:var(--color-content-emphasis)}
+html[data-era="2023"] .trade-filter-chips button[aria-pressed=true]{background:var(--color-action-emphasis-background);box-shadow:none;color:var(--color-action-emphasis-foreground)}
+html[data-era="2023"] .MuiButton-containedPrimary:is(*,:hover){background-color:var(--color-action-emphasis-background);color:var(--color-action-emphasis-foreground);border-radius:8px;box-shadow:none} /* groups Join button was MUI blue */
+html[data-era="2023"] .MuiButton-containedSecondary:is(*,:hover){background-color:transparent;box-shadow:inset 0 0 0 1px var(--color-action-standard-border);color:var(--color-action-standard-foreground);border-radius:8px} /* groups "…" was 2026 tint */
+html[data-era="2023"] :is(#group-container .radius-circle,.medium\:radius-circle){border-radius:8px} /* 2023 had no pills */
+html[data-era="2023"] .groups-list-search-input{background-color:var(--rz-input);border:1px solid var(--color-stroke-default);border-radius:8px} /* [SG] .input-field */
+html[data-era="2023"] .reseller-buttons-container{align-items:center} /* reseller btn-buy-md was stretched to 72px */
+html[data-era="2023"] .scroller:is(*,.disabled){background-color:var(--rz-nav);border:0} /* [SG] .light-theme .scroller #dee1e3, dark #191b1d */
+html[data-era="2023"] .scroller:hover{background-color:var(--color-shift-200)}
+
+/* Settings (/my/account). [SG] .menu-vertical + [DF-2667365]/[DF-2705185]: ~970px block, 160px tab column 12px from the content. */
+html[data-era="2023"] #user-account{max-width:970px;margin-left:auto;margin-right:auto} /* approx: 160px tabs + ~794px content in DF-2667365 */
+html[data-era="2023"] #settings-container{gap:12px}
+html[data-era="2023"] .menu-vertical{width:160px;background-color:var(--color-surface-300)}
+html[data-era="2023"] .menu-vertical .menu-option .menu-option-content{padding:12px 5px 11px 9px;color:var(--color-content-default);background:transparent;border-radius:0} /* approx: 40px row pitch in DF-2667365/2705185 */
+html[data-era="2023"] .menu-vertical .menu-option .menu-option-content:hover{color:var(--color-content-emphasis);box-shadow:inset 4px 0 0 0 var(--rz-sel)}
+html[data-era="2023"] .menu-vertical .menu-option .menu-option-content.active{color:var(--color-content-emphasis);box-shadow:inset 4px 0 0 0 var(--color-content-emphasis)}
+html[data-era="2023"] .menu-option-content .font-caption-header{font-size:12px;font-weight:500}
+html[data-era="2023"] :is(.settings-v2-header h2,h3.setting-section-header,.settings-container-v2 h3.text-title-large){font:700 20px/1.4em var(--config-text-font);color:var(--color-content-emphasis)}
+html[data-era="2023"] .setting-section{background-color:var(--color-surface-300);padding:2px 15px} /* approx: rows on a white panel; 2023 Account Info CSS not archived */
+html[data-era="2023"] .account-info-inline-label{font:500 16px/1.4em var(--config-text-font);color:var(--color-content-emphasis)}
+html[data-era="2023"] .settings-text-span-visible{font:400 16px/1.4em var(--config-text-font);color:var(--color-content-default)}
+html[data-era="2023"] .account-change-settings-button.btn-generic-edit-sm:is(*,:hover,:focus){background:none;border-color:transparent;width:28px;height:28px;min-width:0;padding:0}
+html[data-era="2023"] .btn-generic-edit-sm .icon-edit{display:inline-block;width:28px;height:28px;--svg:none;-webkit-mask:url(/brand/era/2023/edit.svg) 0 0/56px 28px no-repeat;mask:url(/brand/era/2023/edit.svg) 0 0/56px 28px no-repeat;background:var(--rz-icon)}
+html[data-era="2023"] .btn-generic-edit-sm:hover .icon-edit{-webkit-mask-position:-28px 0;mask-position:-28px 0;background:var(--color-content-emphasis)}
+html[data-era="2023"] :is(.passkey-upsell-banner,.settings-list-item-container,[data-testid=app-theme-card]){background-color:var(--color-surface-300);border:0;border-radius:8px} /* approx: late-2023 React settings panels are rounded in DF-2667365 */
+html[data-era="2023"] .passkey-upsell-banner{padding:15px;margin:12px 0}
+html[data-era="2023"] .settings-list-item-container .setting-name{font-weight:500;color:var(--color-content-emphasis)}
+html[data-era="2023"] .gender-button{border-color:var(--color-stroke-default);border-radius:8px;background:transparent} /* DF-2705185: selects sit on the page colour */
+html[data-era="2023"] button.radius-circle:not(.foundation-web-icon-button){border-radius:8px} /* 2023 had no pill buttons (settings chips, catalog/charts filters) */
+html[data-era="2023"] .rz-era-card{background-color:var(--color-surface-300);border-color:var(--color-stroke-default)}
+html[data-era="2023"] .rz-era-card[aria-checked="true"]{border-color:var(--color-content-emphasis);box-shadow:inset 0 0 0 1px var(--color-content-emphasis)}
+html[data-era="2023"] .rz-era-label{font-weight:500}
+
+/* Game tiles [GC]: 8px thumbnails, name 16/500 with 6px gap; hover lifts onto a white panel (the 2023 tile grew instead; no animation). */
+html[data-era="2023"] .sdui-game-tile-primary [class*=text-title]{font:500 16px/1.4em var(--config-text-font);margin-top:6px}
+html[data-era="2023"] .sdui-game-tile-primary:hover{background-color:var(--color-surface-300);box-shadow:0 0 8px 0 var(--rz-shadow);border-radius:8px}
+
+/* Footer (Footer bundle 2023): centred 970px row, #606162 links on the page colour. */
+html[data-era="2023"] .footer{max-width:970px}
+html[data-era="2023"] .footer .text-footer-nav{color:var(--color-content-default)}
+
+/* Count badges [SG] .notification-blue: 10px/500, r12, min-width 24px; themed fill #393b3d/#f2f4f5 (light), #fff/#232527 (dark). */
+html[data-era="2023"] :is(.foundation-web-status-indicator,.cart-number-container){background:var(--color-content-emphasis)!important;color:var(--color-surface-0)!important;font:500 10px/1.4em var(--config-text-font);--color-extended-white-90:var(--color-surface-0)}
+html[data-era="2023"] .foundation-web-status-indicator{border-radius:12px;min-width:24px;padding:1px 5px} /* cart badge keeps its own 24px circle */
+html[data-era="2023"] #catalog-react-container .filter-select{border-radius:8px} /* catalog bundle makes these pills; 2023 had none */
+
+/* Ryzon pages (/upgrades/robux daily reward…): Builder Extended numerals and blue accents follow the year's font and monochrome/green buttons. */
+html[data-era="2023"] .font-builder-extended{font-family:var(--config-text-font)}
+html[data-era="2023"] .ryzon-daily-row{--color-extended-blue-700:var(--color-content-emphasis)}
+html[data-era="2023"] .ryzon-daily-state.go{--color-extended-blue-700:#00b06f}
+
+/* Center the page column in the space beside the nav, as roblox.com did (owner: pages sat to the left) */
+html[data-era="2023"] #content{margin-left:auto!important;margin-right:auto!important}
+html[data-era="2023"] .has-groups-list-sidebar #content{margin-left:var(--sidebar-reserved-width)!important;max-width:none} /* community pages: keep the 327px communities list beside the nav (the centring above put the page under it) */

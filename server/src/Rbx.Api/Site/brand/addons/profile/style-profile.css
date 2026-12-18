@@ -1,0 +1,13 @@
+/* Profile style (style-profile.js): the owner's chosen colours and fonts on the profile header name and the About text
+   (the short bio and the full one in the About dialog). The values are custom properties set from validated data. */
+html[data-rz-ps-name-color] #profile-header-title-container-name { color: var(--rz-ps-name-color) !important; }
+html[data-rz-ps-name-font] #profile-header-title-container-name { font-family: var(--rz-ps-name-font), var(--font-family-default, sans-serif) !important; font-synthesis: none; }
+html[data-rz-ps-text-color] .description-content { color: var(--rz-ps-text-color) !important; }
+html[data-rz-ps-text-font] .description-content { font-family: var(--rz-ps-text-font), var(--font-family-default, sans-serif) !important; font-synthesis: none; }
+html[data-rz-ps-same-font][data-rz-ps-name-font] .description-content { font-family: var(--rz-ps-name-font), var(--font-family-default, sans-serif) !important; font-synthesis: none; }
+/* Website year 2021 (Theme2021's archived profile): the header name and the About text. */
+html[data-rz-ps-name-color] .profile-header .header-title h2, html[data-rz-ps-name-color] .profile-header .profile-display-name { color: var(--rz-ps-name-color) !important; }
+html[data-rz-ps-name-font] .profile-header .header-title h2, html[data-rz-ps-name-font] .profile-header .profile-display-name { font-family: var(--rz-ps-name-font), "HCo Gotham SSm", "Helvetica Neue", Helvetica, Arial, sans-serif !important; font-synthesis: none; }
+html[data-rz-ps-text-color] .profile-about-content-text { color: var(--rz-ps-text-color) !important; }
+html[data-rz-ps-text-font] .profile-about-content-text { font-family: var(--rz-ps-text-font), "HCo Gotham SSm", "Helvetica Neue", Helvetica, Arial, sans-serif !important; font-synthesis: none; }
+html[data-rz-ps-same-font][data-rz-ps-name-font] .profile-about-content-text { font-family: var(--rz-ps-name-font), "HCo Gotham SSm", "Helvetica Neue", Helvetica, Arial, sans-serif !important; font-synthesis: none; }

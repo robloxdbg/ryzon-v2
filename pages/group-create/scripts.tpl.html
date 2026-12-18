@@ -1,0 +1,44 @@
+<script data-source="rbx-revival: RECONSTRUCTED create-group behaviour (ours)">
+(function () {
+  var form = document.getElementById('create-group-form'), err = document.getElementById('create-group-error');
+  [].forEach.call(document.querySelectorAll('[data-count-for]'), function (c) {
+    var el = document.getElementById(c.getAttribute('data-count-for'));
+    el.addEventListener('input', function () { c.textContent = el.value.length; });
+  });
+  [].forEach.call(document.querySelectorAll('.create-group-drop'), function (drop) {
+    var input = document.getElementById(drop.getAttribute('data-input')), img = drop.querySelector('img');
+    function show(f) {
+      if (!f || !/^image\/(png|jpeg)$/.test(f.type)) { err.textContent = 'Please choose a PNG or JPEG image.'; return; }
+      err.textContent = ''; drop.file = f;
+      var r = new FileReader(); r.onload = function () { img.src = r.result; img.hidden = false; }; r.readAsDataURL(f);
+    }
+    drop.querySelector('.create-group-drop-button').onclick = function () { input.click(); };
+    input.onchange = function () { show(input.files[0]); };
+    drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('dragover'); });
+    drop.addEventListener('dragleave', function () { drop.classList.remove('dragover'); });
+    drop.addEventListener('drop', function (e) { e.preventDefault(); drop.classList.remove('dragover'); show(e.dataTransfer.files[0]); });
+  });
+  function post(body, token) {
+    return fetch('/_h/groups/v1/groups/create', { method: 'POST', credentials: 'include', headers: { 'X-CSRF-TOKEN': token || '' }, body: body })
+      .then(function (r) { return r.status === 403 && r.headers.get('x-csrf-token') && !token ? post(body, r.headers.get('x-csrf-token')) : r; });
+  }
+  form.onsubmit = function (e) {
+    e.preventDefault(); err.textContent = '';
+    var name = document.getElementById('create-group-name').value.trim();
+    var cover = document.querySelector('.create-group-drop').file;
+    if (!name) { err.textContent = 'Name is required.'; return; }
+    if (!cover) { err.textContent = 'A cover photo is required.'; return; }
+    var fd = new FormData();
+    fd.append('name', name); fd.append('description', document.getElementById('create-group-description').value);
+    fd.append('publicGroup', document.getElementById('create-group-public').checked ? 'true' : 'false');
+    fd.append('coverPhoto', cover);
+    var btn = document.getElementById('create-group-submit'); btn.disabled = true;
+    post(fd).then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        if (x.ok) { window.location.href = '/groups/' + x.j.id; return; }
+        err.textContent = (x.j.errors && x.j.errors[0] && x.j.errors[0].message) || 'An error occurred. Please try again.'; btn.disabled = false;
+      })
+      .catch(function () { err.textContent = 'An error occurred. Please try again.'; btn.disabled = false; });
+  };
+})();
+</script>

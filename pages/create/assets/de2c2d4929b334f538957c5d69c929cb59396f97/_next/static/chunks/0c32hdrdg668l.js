@@ -1,0 +1,5 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="c512788f-4d94-97be-de05-c76666c02342")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,716146,(t,i,e)=>{let o="/dashboard/creations/experiences/[id]/notifications/content/[contentId]/update";(window.__NEXT_P=window.__NEXT_P||[]).push([o,()=>t.r(199572)]),i.hot&&i.hot.dispose(function(){window.__NEXT_P.push([o])})},199572,t=>{"use strict";var i=t.i(785517),e=t.i(79187),o=t.i(138726),n=t.i(893882),a=t.i(152917),s=t.i(110138);let d=()=>(0,i.jsx)(o.f,{children:(0,i.jsx)(s.f,{type:a.r.update})});d.getPageLayout=t=>(0,n.f)(t,{title:(0,i.jsx)(e.c,{namespace:"CreatorDashboard.Navigation",translationKey:"Heading.Notifications"})}),d.loggerConfig={rosId:"2163"},t.s(["default",0,d])}]);
+
+//# debugId=c512788f-4d94-97be-de05-c76666c02342
+//# sourceMappingURL=0dv7h_n8yl29n.js.map

@@ -1,0 +1,9 @@
+[Unit]
+Description=Ryzon app marketplace widget shim
+After=network.target
+[Service]
+ExecStart=/usr/bin/python3 /opt/ryzon/widgetshim.py
+Restart=always
+User=nobody
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,2 @@
+.oYJ8Ja_fullSummaryGrid{gap:var(--gap-large,16px);grid-template-columns:repeat(auto-fill, minmax(max(180px, calc((100% - 3 * var(--gap-large,16px)) / 4)), 1fr));display:grid}@container (min-width:376px){.oYJ8Ja_fullSummaryGrid>.oYJ8Ja_projectedRevenueImpactCard{grid-column:span 2}}@container (min-width:1280px){.oYJ8Ja_fullSummaryGrid{flex-wrap:wrap;display:flex}.oYJ8Ja_fullSummaryGrid>*{flex-grow:0;min-width:-moz-fit-content;min-width:fit-content}}
+/*# sourceMappingURL=394z5i1c2tj8w.css.map*/

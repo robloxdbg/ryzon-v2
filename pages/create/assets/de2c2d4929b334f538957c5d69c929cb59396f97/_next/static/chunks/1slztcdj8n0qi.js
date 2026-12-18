@@ -1,0 +1,22 @@
+__turbopack_load_page_chunks__("/dashboard/finance/overview", [
+  "static/chunks/0z75g5juf2j40.js",
+  "static/chunks/2xezjitmhsi-q.js",
+  "static/chunks/2jesc_xm_yzq0.js",
+  "static/chunks/3hrg7rsnze2__.js",
+  "static/chunks/2tbpe4i0piwij.js",
+  "static/chunks/1hs20yky_h3sr.js",
+  "static/chunks/29q9nn-gfahk4.js",
+  "static/chunks/0i3ouwzeaknjx.js",
+  "static/chunks/2o58v2sla7lb2.js",
+  "static/chunks/3i66g1eakbx88.js",
+  "static/chunks/38_x0sgujeib9.js",
+  "static/chunks/11_v2fbgcd05c.js",
+  "static/chunks/44ev7jw6nsv6f.js",
+  "static/chunks/0wcywkc3mt53g.js",
+  "static/chunks/23tp21a2quhmn.js",
+  "static/chunks/3dsltc_7cobmp.js",
+  "static/chunks/3q-715oitnarg.js",
+  "static/chunks/3x355821yg2y5.js",
+  "static/chunks/23h8y4lbk7f93.css",
+  "static/chunks/turbopack-2fe5vi01pu14i.js"
+])

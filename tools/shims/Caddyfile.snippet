@@ -1,0 +1,27 @@
+63-    }
+64:    # widgetshim: the app catalog tab gets its OrganicContent widget filled (survives website deploys)
+65-    @appwidgets path /marketplace-widgets/v1/widgets /v2/search/items/details /_h/catalog/v2/search/items/details /marketplace-items/v1/items/details /_h/apis/marketplace-items/v1/items/details
+66-    handle @appwidgets {
+67-        reverse_proxy 127.0.0.1:12003
+68-    }
+69:    # groupup: Party (squad) API shim
+70-    @groupup path /group-up/* /_h/apis/group-up/*
+71-    handle @groupup {
+72-        reverse_proxy 127.0.0.1:12004
+73-    }
+
+    # ftsproxy: web client mesh downloads from the Roblox fts CDN; never forward the session
+    @ftsproxy path_regexp fts ^/proxy/https:/+fts\.rbxcdn\.com(/.*)$
+    handle @ftsproxy {
+        rewrite * {re.fts.1}
+        reverse_proxy https://fts.rbxcdn.com {
+            header_up Host fts.rbxcdn.com
+            header_up -Cookie
+            header_up -Authorization
+            header_up -Referer
+            header_up -Origin
+            header_up -X-Csrf-Token
+            header_down -Set-Cookie
+            header_down Cross-Origin-Resource-Policy "cross-origin"
+        }
+    }

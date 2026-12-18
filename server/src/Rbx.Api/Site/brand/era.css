@@ -1,0 +1,7 @@
+/* Settings › Browser preferences › Website year dropdown (era.js). The trigger and menu use Foundation's own combobox/menu
+   classes (like Mode); this only places the menu under the trigger and caps its height. */
+.rz-era-field { position: relative; }
+.rz-era-menu { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 1050; }
+.rz-era-menu [role=listbox] { max-height: 320px; overflow-y: auto; }
+.rz-era-menu [role=option][aria-selected="true"] .foundation-web-menu-item-title { font-weight: 700; }
+.rz-era-error { color: var(--color-system-alert, #d63c3c); }

@@ -1,0 +1,24 @@
+/* Settings redesign, every Website year (see redesign-core.js). Frames reuse Roblox's own section classes, so each
+   year's era CSS draws them like that year's native settings sections; this file only lays out Ryzon's controls. */
+
+/* Settings Ryzon can't honour (not stored or never enforced): hidden, and their sub-pages redirect to the list. */
+#settings-container :is(a[href="#!/privacy/AdPreferences"], a[href="#!/privacy/Screentime"], a[href="#!/privacy/ContentMaturity"],
+  a[href="#!/privacy/Communication"], a[href="#!/privacy/VisibilityAndPrivateServers/PrivateServerPrivacy"]),
+#settings-container #experience-translations,
+#settings-container .radio-buttons-group:has([data-testid^="online-status"]),
+#settings-container [hidden] { display: none !important; }
+
+.rz-set-slot:empty { display: none; }
+.rz-set-card-desc { margin: 0 0 12px; }
+.rz-set-toggle { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 6px 0; }
+.rz-set-toggle-text { min-width: 0; }
+.rz-set-toggle .account-info-inline-label { width: auto; display: block; }
+.rz-set-toggle .btn-toggle { flex: none; }
+.rz-set-desc { margin: 4px 0 0; }
+.rz-set-error { margin: 6px 0 0; color: var(--color-system-alert, #d53333); }
+.rz-set-ok { margin: 6px 0 0; min-height: 1em; }
+.rz-set-discord { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
+.rz-set-discord-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; background: var(--color-shift-200, rgba(127, 127, 127, .15)); }
+.rz-set-discord-names { display: flex; flex-direction: column; min-width: 0; }
+.rz-set-discord-names > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rz-set-select { max-width: 380px; width: 100%; }

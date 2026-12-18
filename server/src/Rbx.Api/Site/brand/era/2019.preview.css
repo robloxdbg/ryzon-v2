@@ -1,0 +1,6 @@
+/* 2019: #f2f4f5 page, #eaedef header + 175px left nav (same flat grey, 1px #d8dbde rule, soft shadow), square tinted tiles (docs/era/2019.md) */
+.rz-era-card[data-year="2019"] .rz-era-prev { background: #f2f4f5; }
+.rz-era-card[data-year="2019"] .rz-era-prev .h { height: 7px; background: #eaedef; border-bottom: 1px solid #d8dbde; }
+.rz-era-card[data-year="2019"] .rz-era-prev .n { top: 8px; width: 13px; background: #eaedef; box-shadow: 0 0 2px rgba(0,0,0,.1); }
+.rz-era-card[data-year="2019"] .rz-era-prev .c { left: 19px; top: 13px; }
+.rz-era-card[data-year="2019"] .rz-era-prev .c b { height: 26px; background: rgba(216,219,222,.7); border-radius: 0; }

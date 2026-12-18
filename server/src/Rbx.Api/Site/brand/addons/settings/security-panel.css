@@ -1,0 +1,14 @@
+/* Settings › Security / Account info cards (security-panel.js). Foundation classes carry colours and type, so light/dark
+   and every Website year apply; this only lays out rows. */
+[data-rz-section^="security-"] .rz-sec { display: flex; flex-direction: column; gap: 10px; }
+[data-rz-section^="security-"] .rz-sec-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+[data-rz-section^="security-"] .rz-sec-row input { flex: 1 1 180px; min-width: 0; }
+[data-rz-section^="security-"] .rz-sec-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--color-stroke-default, rgba(127,127,127,.2)); }
+[data-rz-section^="security-"] .rz-sec-item:last-child { border-bottom: 0; }
+[data-rz-section="security-activity"] .rz-sec { max-height: 420px; overflow-y: auto; }
+[data-rz-section^="security-"] .rz-sec-qr { width: 200px; height: 200px; border-radius: 8px; background: #fff; }
+[data-rz-section^="security-"] .rz-sec-key, [data-rz-section^="security-"] .rz-sec-codes {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; letter-spacing: .04em; user-select: all;
+  padding: 8px 12px; border-radius: 8px; background: var(--color-shift-200, rgba(127,127,127,.12)); margin: 0; white-space: pre-wrap; }
+[data-rz-section^="security-"] .rz-sec-error { color: var(--color-system-alert, #d63c3c); }
+[data-rz-section^="security-"] .rz-sec-ok { color: var(--color-system-success, #2e9e4f); }

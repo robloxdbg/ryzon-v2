@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RyzonBootstrapper</AssemblyName>
+    <RootNamespace>Ryzon.Bootstrapper</RootNamespace>
+    <ApplicationIcon>Assets\ryzon.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>1.0.0</Version>
+    <Product>Ryzon Bootstrapper</Product>
+    <Company>Ryzon</Company>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- One exe that runs without .NET installed: it is published as RobloxPlayerInstaller.exe on the setup host. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="Assets\wordmark.png" />
+    <EmbeddedResource Include="Assets\Wordmark.svg" LogicalName="Wordmark.svg" />
+    <!-- The launch code players already run (tools/launcher/launcherthingy.cpp, built by tools/launcher/installer/build.sh). -->
+    <EmbeddedResource Include="..\launcher\installer\RyzonLauncher.exe" LogicalName="RyzonLauncher.exe" />
+    <Resource Include="Assets\mark.png" />
+    <EmbeddedResource Include="Assets\InExperience.rbxm" LogicalName="InExperience.rbxm" />
+    <EmbeddedResource Include="Assets\BuilderIcons-Filled.ttf" LogicalName="BuilderIcons-Filled.ttf" />
+    <EmbeddedResource Include="Assets\BuilderIcons-Regular.ttf" LogicalName="BuilderIcons-Regular.ttf" />
+    <Resource Include="Assets\ryzon.ico" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ryzon.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

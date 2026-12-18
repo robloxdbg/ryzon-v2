@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme="[[THEME]]" data-mode="[[MODE]]" data-scene="[[SCENE]]">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avatar - Ryzon</title>
+<link rel="icon" href="/brand/favicon.png">
+<link rel="stylesheet" href="/avatar-studio/studio.css">
+<script src="/avatar-studio/particleCurves.js"></script>
+<script type="importmap">{"imports":{"three":"/avatar-studio/three.module.min.js"}}</script>
+<script>window.__studio = { csrf: "[[CSRF]]" };</script>
+</head>
+<body>
+<main class="app">
+  <canvas id="view" class="view"></canvas>
+  <div class="crop" id="crop" hidden aria-hidden="true"></div>
+  <div class="busy" id="busy" role="status" aria-label="Loading"><span class="spinner"></span></div>
+
+  <header class="bar">
+    <button class="icon-button" id="back" type="button" aria-label="Back"><i class="icon">arrow-large-left</i></button>
+    <h1 class="title" id="title"></h1>
+    <span class="bar-end" id="bar-end"></span>
+  </header>
+
+  <!-- Accessory Adjustment -->
+  <aside class="rail" id="aa-rail" hidden aria-label="Equipped accessories"></aside>
+  <section class="sheet" id="aa-sheet" hidden>
+    <div class="tabs" role="tablist" id="aa-tabs">
+      <button role="tab" data-tool="position" aria-selected="true"><i class="icon">arrows-small-directional</i><span>Move</span></button>
+      <button role="tab" data-tool="rotation" aria-selected="false"><i class="icon">arrow-rotate-right</i><span>Rotate</span></button>
+      <button role="tab" data-tool="scale" aria-selected="false"><i class="icon">dual-arrows-to-corners</i><span>Scale</span></button>
+    </div>
+    <div class="sliders" id="aa-sliders"></div>
+    <div class="sheet-actions"><button class="button subtle" id="aa-reset" type="button">Reset</button></div>
+  </section>
+
+  <!-- Edit Profile Picture -->
+  <section class="panel" id="ppe" hidden>
+    <ol class="steps" id="ppe-steps">
+      <li data-step="pose">Pose</li><li data-step="frame">Frame</li>
+    </ol>
+    <div class="step" data-step="pose">
+      <p class="hint">Select an emote to pose your avatar!</p>
+      <div class="emotes" id="emotes"></div>
+      <a class="button subtle block" href="/catalog?Category=12&amp;Subcategory=39">Shop for More</a>
+    </div>
+    <div class="step" data-step="frame" hidden>
+      <div class="tabs" role="radiogroup" aria-label="Picture type">
+        <button class="framing" data-type="1" role="radio" type="button"><span>Closeup</span></button>
+        <button class="framing" data-type="2" role="radio" type="button"><span>Full Body</span></button>
+      </div>
+      <p class="hint" id="frame-hint"></p>
+      <div class="apply" id="apply">
+        <span class="apply-label">Use this pose for</span>
+        <div class="tabs" role="radiogroup" aria-label="Use this pose for">
+          <button class="apply-to" data-apply="both" role="radio" type="button">Both</button>
+          <button class="apply-to" data-apply="1" role="radio" type="button">Closeup</button>
+          <button class="apply-to" data-apply="2" role="radio" type="button">Full Body</button>
+        </div>
+      </div>
+      <div class="playback" id="playback" hidden>
+        <button class="play" id="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="play-glyph" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
+        <input type="range" id="scrub" min="0" max="1000" step="1" aria-label="Emote frame">
+        <output id="scrub-time">0.0s</output>
+      </div>
+      <label class="slider"><span>Zoom</span><input type="range" id="zoom" min="0" max="100" step="1"></label>
+      <label class="slider"><span>Rotate</span><input type="range" id="rotate" min="-60" max="60" step="1"></label>
+      <button class="button subtle block" id="camera-default" type="button">Default Position</button>
+    </div>
+    <footer class="panel-actions">
+      <button class="button subtle" id="ppe-secondary" type="button"></button>
+      <button class="button primary" id="ppe-primary" type="button"></button>
+    </footer>
+  </section>
+
+  <div class="notice" id="notice" hidden>
+    <i class="icon big" id="notice-icon"></i>
+    <p id="notice-text"></p>
+    <a class="button subtle" id="notice-action"></a>
+  </div>
+
+  <div class="scrim" id="dialog" hidden>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-body"></p>
+      <div class="dialog-actions"><button class="button subtle" id="dialog-no" type="button"></button><button class="button primary" id="dialog-yes" type="button"></button></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</main>
+<script type="module" src="/avatar-studio/studio.js"></script>
+</body>
+</html>
